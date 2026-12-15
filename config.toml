@@ -38,7 +38,6 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:starship" = "latest"
 "brew:watchman" = "latest"
 # --- cloud / deploy CLIs ---
-"brew:awscli" = "latest"
 "brew:railway" = "latest"
 # --- build / CI ---
 "brew:act" = "latest"
@@ -58,8 +57,6 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:google-chrome" = "latest"
 "brew-cask:tailscale-app" = "latest"
 "brew-cask:ngrok" = "latest"
-"brew-cask:gcloud-cli" = "latest"
-"brew-cask:session-manager-plugin" = "latest"
 "brew-cask:postman" = "latest"
 "brew-cask:tableplus" = "latest"
 "brew-cask:notion" = "latest"
