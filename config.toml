@@ -46,7 +46,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:cocoapods" = "latest"
 # --- libraries and docs tooling ---
 "brew:librsvg" = "latest"
-"brew:postgresql@16" = "latest"
+"brew:libpq" = "latest" # psql, pg_dump (client only; keg-only: add $(brew --prefix libpq)/bin to PATH)
 
 # --- apps (casks) ---
 "brew-cask:1password" = "latest"
