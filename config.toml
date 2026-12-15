@@ -16,7 +16,6 @@ uv = "latest"
 bun = "latest"
 rust = "stable"
 node = "lts"
-java = "temurin-21" # replaces brew openjdk@21
 
 # ---------------------------------------------------------------------------
 # macOS host setup
