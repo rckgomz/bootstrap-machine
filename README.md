@@ -1,0 +1,66 @@
+# bootstrap-machine
+
+My global [mise](https://mise.jdx.dev/) config. It lives at `~/.config/mise` on every Mac
+and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.html).
+
+| Repo | Role |
+| --- | --- |
+| `rckgomz/bootstrap-machine` (this one) | Global mise config: tools, brew packages, apps, SSH, shell. A plain git checkout at `~/.config/mise`. **No secrets, ever.** |
+| `rckgomz/dotfiles` (private) | `mise dot` origin: mise-owned history of tracked files (`~/.zshrc`, `~/.gitconfig`, ...). |
+
+Split of duties: **brew** (`[bootstrap.packages]`) for apps and general CLIs,
+**mise** (`[tools]`) for dev toolchains (Go, Python/uv, Bun, Rust, Node, Java).
+Projects pin their own versions in `mise.toml`.
+
+## New Mac (Studio or Air, same setup)
+
+```sh
+# 1. Install mise
+curl -fsSL https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"
+
+# 2. Adopt this repo as the global config (HTTPS: no SSH key yet) and preview
+mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git --dry-run
+mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git
+
+# 3. Open 1Password, sign in, Settings > Developer > "Use the SSH agent". Check:
+ssh -T git@github.com
+
+# 4. Switch this checkout to SSH so you can push config changes
+git -C ~/.config/mise remote set-url origin git@github.com:rckgomz/bootstrap-machine.git
+
+# 5. Restore dotfiles from the shared history
+mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git
+```
+
+## First-time dotfiles setup (Studio only, once)
+
+```sh
+mise dot track ~/.zshrc ~/.gitconfig ~/.config/starship.toml ~/.config/zed/settings.json
+mise bootstrap services apply          # starts the history watcher
+mise dot origin set git@github.com:rckgomz/dotfiles.git --sync sync
+git -C ~/.config/mise add -A && git -C ~/.config/mise commit -m "track dotfiles" && git -C ~/.config/mise push
+```
+
+Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
+
+## Day to day
+
+```sh
+mise bootstrap --update --dry-run   # pull this repo, preview
+mise bootstrap --update             # apply
+mise bootstrap status --missing     # anything drifted?
+```
+
+Adding a brew app: add a `brew-cask:` line to `config.toml`, run `mise bootstrap packages apply`,
+commit, and push. The other Mac picks it up on its next `mise bootstrap --update`.
+
+## Claude Cloud environments
+
+Cloud envs don't adopt this config. Each project's `mise.toml` declares its tools, and
+[`cloud/setup.sh`](cloud/setup.sh) installs mise and runs `mise install` per project.
+Paste it into the environment's setup script. The environment's network policy must allow
+the hosts mise downloads from (`mise.run`, `mise-versions.jdx.dev`, and the tool download hosts);
+otherwise use the "full" network policy for those environments.
+
+Secrets: on Macs, the 1Password app and its SSH agent. In cloud, a 1Password service account
+(`OP_SERVICE_ACCOUNT_TOKEN`) with fnox, only when a project needs it.

@@ -1,0 +1,106 @@
+# Global mise config. This repo is cloned into ~/.config/mise with:
+#   mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git
+# It is the Mac setup (Studio and Air are identical). Cloud envs do NOT adopt it;
+# they use each project's mise.toml (see cloud/setup.sh).
+#
+# Rule of thumb: brew = apps and general CLIs, mise [tools] = dev toolchains.
+# Never put secrets in this repo.
+
+# ---------------------------------------------------------------------------
+# Dev toolchains (global defaults; projects pin their own in mise.toml)
+# ---------------------------------------------------------------------------
+[tools]
+go = "latest"
+python = "3.13"
+uv = "latest"
+bun = "latest"
+rust = "stable"
+node = "lts"
+java = "temurin-21" # replaces brew openjdk@21
+
+# ---------------------------------------------------------------------------
+# macOS host setup
+# ---------------------------------------------------------------------------
+[bootstrap.macos]
+command_line_tools = true
+
+[bootstrap.brew]
+adopt = true # take over apps that are already in /Applications instead of replacing them
+
+[bootstrap.packages]
+# --- general CLIs ---
+"brew:bat" = "latest"
+"brew:cloc" = "latest"
+"brew:fd" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:lsd" = "latest"
+"brew:starship" = "latest"
+"brew:watchman" = "latest"
+# --- cloud / deploy CLIs ---
+"brew:awscli" = "latest"
+"brew:railway" = "latest"
+"brew:render" = "latest"
+"brew:terraform" = "latest"
+"brew:vercel" = "latest"
+# --- build / CI / codegen ---
+"brew:act" = "latest"
+"brew:actionlint" = "latest"
+"brew:cocoapods" = "latest"
+"brew:go-task" = "latest"
+"brew:goreleaser" = "latest"
+"brew:sqlc" = "latest"
+# --- libraries and docs tooling ---
+"brew:librsvg" = "latest"
+"brew:poppler" = "latest"
+"brew:postgresql@16" = "latest"
+"brew:tectonic" = "latest"
+
+# --- apps (casks) ---
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:zed" = "latest"
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:warp" = "latest"
+"brew-cask:arc" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:tailscale-app" = "latest"
+"brew-cask:ngrok" = "latest"
+"brew-cask:gcloud-cli" = "latest"
+"brew-cask:session-manager-plugin" = "latest"
+"brew-cask:postman" = "latest"
+"brew-cask:tableplus" = "latest"
+"brew-cask:coteditor" = "latest"
+"brew-cask:notion" = "latest"
+"brew-cask:notion-calendar" = "latest"
+"brew-cask:grammarly-desktop" = "latest"
+"brew-cask:whatsapp" = "latest"
+"brew-cask:anydesk" = "latest"
+"brew-cask:parallels" = "latest"
+"brew-cask:mactex-no-gui" = "latest"
+"brew-cask:font-fira-code-nerd-font" = "latest"
+"brew-cask:font-fira-mono-nerd-font" = "latest"
+
+# ---------------------------------------------------------------------------
+# SSH through the 1Password agent (sign in to 1Password and enable its SSH agent once)
+# ---------------------------------------------------------------------------
+[bootstrap.ssh.config."*"]
+identity_agent = "1password"
+
+# ---------------------------------------------------------------------------
+# Shell
+# ---------------------------------------------------------------------------
+[bootstrap.mise_shell_activate]
+zsh = true
+
+# ---------------------------------------------------------------------------
+# Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
+# `mise dot track <file>` adds entries to the [dotfiles] table here.
+# ---------------------------------------------------------------------------
+[bootstrap.services.mise-history]
+builtin = "history-watch"
+
+[history]
+git_name = "{hostname}"
+git_email = "mise@{hostname}"
