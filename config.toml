@@ -35,6 +35,8 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:gh" = "latest"
 "brew:lsd" = "latest"
 "brew:starship" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
 "brew:watchman" = "latest"
 # --- cloud / deploy CLIs ---
 "brew:railway" = "latest"
@@ -76,6 +78,18 @@ identity_agent = "1password"
 # ---------------------------------------------------------------------------
 [bootstrap.mise_shell_activate]
 zsh = true
+
+# Light zsh: no Oh My Zsh. Starship prompt + two brew plugins.
+# Managed block in ~/.zshrc; syntax-highlighting must be sourced last.
+[dotfiles."~/.zshrc/prompt-plugins"]
+block = '''
+command -v starship >/dev/null && eval "$(starship init zsh)"
+[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+'''
+
+# Global shell aliases (set by mise in any directory; projects can override)
+[shell_alias]
 
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
