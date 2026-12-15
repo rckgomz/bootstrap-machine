@@ -9,7 +9,7 @@ and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.h
 | `rckgomz/dotfiles` (private) | `mise dot` origin: mise-owned history of tracked files (`~/.zshrc`, `~/.gitconfig`, ...). |
 
 Split of duties: **brew** (`[bootstrap.packages]`) for apps and general CLIs,
-**mise** (`[tools]`) for dev toolchains (Go, Python/uv, Bun, Rust, Node, Java).
+**mise** (`[tools]`) for dev toolchains (Go, Python/uv, Bun, Rust, Node).
 Projects pin their own versions in `mise.toml`.
 
 ## New Mac (Studio or Air, same setup)
