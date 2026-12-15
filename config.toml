@@ -62,13 +62,10 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:session-manager-plugin" = "latest"
 "brew-cask:postman" = "latest"
 "brew-cask:tableplus" = "latest"
-"brew-cask:coteditor" = "latest"
 "brew-cask:notion" = "latest"
 "brew-cask:notion-calendar" = "latest"
 "brew-cask:grammarly-desktop" = "latest"
 "brew-cask:whatsapp" = "latest"
-"brew-cask:anydesk" = "latest"
-"brew-cask:parallels" = "latest"
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-fira-mono-nerd-font" = "latest"
 
