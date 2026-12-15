@@ -40,16 +40,10 @@ adopt = true # take over apps that are already in /Applications instead of repla
 # --- cloud / deploy CLIs ---
 "brew:awscli" = "latest"
 "brew:railway" = "latest"
-"brew:render" = "latest"
-"brew:terraform" = "latest"
-"brew:vercel" = "latest"
-# --- build / CI / codegen ---
+# --- build / CI ---
 "brew:act" = "latest"
 "brew:actionlint" = "latest"
 "brew:cocoapods" = "latest"
-"brew:go-task" = "latest"
-"brew:goreleaser" = "latest"
-"brew:sqlc" = "latest"
 # --- libraries and docs tooling ---
 "brew:librsvg" = "latest"
 "brew:poppler" = "latest"
