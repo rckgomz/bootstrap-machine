@@ -37,6 +37,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:starship" = "latest"
 "brew:zsh-autosuggestions" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
+"brew:zoxide" = "latest" # replaces OMZ z
 "brew:watchman" = "latest"
 # --- cloud / deploy CLIs ---
 "brew:railway" = "latest"
@@ -83,13 +84,68 @@ zsh = true
 # Managed block in ~/.zshrc; syntax-highlighting must be sourced last.
 [dotfiles."~/.zshrc/prompt-plugins"]
 block = '''
+# completions from brew-installed tools (gh, docker, ...)
+FPATH="/opt/homebrew/share/zsh/site-functions:$FPATH"
+autoload -Uz compinit && compinit
 command -v starship >/dev/null && eval "$(starship init zsh)"
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+command -v fzf >/dev/null && source <(fzf --zsh)
 [ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 [ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 '''
 
 # Global shell aliases (set by mise in any directory; projects can override)
 [shell_alias]
+# common-aliases (ls via lsd)
+ls = "lsd"
+l = "lsd -lA"
+ll = "lsd -l"
+la = "lsd -A"
+lt = "lsd --tree --depth 2"
+".." = "cd .."
+"..." = "cd ../.."
+# git
+g = "git"
+gst = "git status"
+ga = "git add"
+gaa = "git add --all"
+gc = "git commit -v"
+gcm = "git commit -m"
+gca = "git commit -v --amend"
+gco = "git checkout"
+gsw = "git switch"
+gswc = "git switch -c"
+gb = "git branch"
+gd = "git diff"
+gds = "git diff --staged"
+gl = "git pull"
+gp = "git push"
+gpf = "git push --force-with-lease"
+grb = "git rebase"
+gf = "git fetch"
+glog = "git log --oneline --decorate --graph"
+gsta = "git stash push"
+gstp = "git stash pop"
+# docker / docker compose
+d = "docker"
+dps = "docker ps"
+dpsa = "docker ps -a"
+di = "docker images"
+dex = "docker exec -it"
+dc = "docker compose"
+dcup = "docker compose up"
+dcupd = "docker compose up -d"
+dcdn = "docker compose down"
+dcl = "docker compose logs -f"
+dcps = "docker compose ps"
+# python
+py = "python3"
+venv = "uv venv"
+# small helpers (copypath, copyfile, encode64)
+copypath = "pwd | tr -d '\\n' | pbcopy"
+copyfile = "pbcopy <"
+e64 = "base64"
+d64 = "base64 --decode"
 
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
