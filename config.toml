@@ -46,9 +46,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:cocoapods" = "latest"
 # --- libraries and docs tooling ---
 "brew:librsvg" = "latest"
-"brew:poppler" = "latest"
 "brew:postgresql@16" = "latest"
-"brew:tectonic" = "latest"
 
 # --- apps (casks) ---
 "brew-cask:1password" = "latest"
@@ -57,7 +55,6 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:zed" = "latest"
 "brew-cask:docker-desktop" = "latest"
 "brew-cask:warp" = "latest"
-"brew-cask:arc" = "latest"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:tailscale-app" = "latest"
 "brew-cask:ngrok" = "latest"
@@ -72,7 +69,6 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:whatsapp" = "latest"
 "brew-cask:anydesk" = "latest"
 "brew-cask:parallels" = "latest"
-"brew-cask:mactex-no-gui" = "latest"
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-fira-mono-nerd-font" = "latest"
 

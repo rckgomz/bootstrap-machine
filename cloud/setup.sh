@@ -18,9 +18,9 @@ fi
 grep -q 'mise activate bash' "$HOME/.bashrc" 2>/dev/null || \
   echo 'eval "$(mise activate bash)"' >> "$HOME/.bashrc"
 
-# 3. Install each cloned project's tools from its mise.toml.
+# 3. Install each cloned project's tools and [bootstrap.packages] (apt in cloud) from its mise.toml.
 for dir in "$PWD" /home/user/*/; do
   if [ -f "$dir/mise.toml" ] || [ -f "$dir/.mise.toml" ]; then
-    (cd "$dir" && mise trust --yes && mise install --yes) || echo "mise install failed in $dir" >&2
+    (cd "$dir" && mise trust --yes && mise install --yes && mise bootstrap packages apply --yes) || echo "mise install failed in $dir" >&2
   fi
 done
