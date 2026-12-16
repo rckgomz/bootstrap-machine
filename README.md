@@ -35,13 +35,25 @@ mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git
 ## First-time dotfiles setup (Studio only, once)
 
 ```sh
-mise dot track ~/.zshrc ~/.gitconfig ~/.config/starship.toml ~/.config/zed/settings.json
+mise dot track ~/.gitconfig ~/.config/zed/settings.json
 mise bootstrap services apply          # starts the history watcher
 mise dot origin set git@github.com:rckgomz/dotfiles.git --sync sync
 git -C ~/.config/mise add -A && git -C ~/.config/mise commit -m "track dotfiles" && git -C ~/.config/mise push
 ```
 
 Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
+
+## Shell (zsh, no Oh My Zsh)
+
+- `~/.zshenv` gets one managed block that sets `ZDOTDIR=~/.config/zsh`.
+- `~/.config/zsh/` holds symlinks to this repo's `zsh/` (`.zshenv`, `.zprofile`, `.zshrc`, `plugins/`).
+- `~/.config/starship/starship.toml` links to `starship/starship.toml` (`STARSHIP_CONFIG` points there).
+- Plugins: brew's `zsh-autosuggestions` and `zsh-syntax-highlighting`, plus `extract`, `cp`, `copybuffer`
+  and `command-not-found` vendored from Oh My Zsh (MIT, credited in each file).
+- Aliases live in `[shell_alias]` in `config.toml`. Machine-only tweaks: `~/.config/zsh/local.zsh` (untracked).
+
+Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal
+from it into `~/.config/zsh/local.zsh`, then `rm -rf ~/.oh-my-zsh ~/.zshrc`.
 
 ## Day to day
 

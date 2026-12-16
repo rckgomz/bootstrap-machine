@@ -1,3 +1,4 @@
 *.local.toml
 inv-*.txt
 .DS_Store
+zsh/local.zsh

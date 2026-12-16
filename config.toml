@@ -38,6 +38,10 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:zsh-autosuggestions" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
 "brew:zoxide" = "latest" # replaces OMZ z
+"brew:rsync" = "latest"    # cpv (vendored cp plugin); macOS ships openrsync, which lacks some flags
+"brew:sevenzip" = "latest" # extract: .7z (7zz)
+"brew:xz" = "latest"       # extract: .xz / .lzma
+"brew:zstd" = "latest"     # extract: .zst
 "brew:watchman" = "latest"
 # --- cloud / deploy CLIs ---
 "brew:railway" = "latest"
@@ -77,22 +81,24 @@ identity_agent = "1password"
 # ---------------------------------------------------------------------------
 # Shell
 # ---------------------------------------------------------------------------
+# zsh lives in ~/.config/zsh (ZDOTDIR), no Oh My Zsh. ~/.zshenv only points zsh there;
+# the real files are symlinked from this repo's zsh/ folder. mise activation is in
+# zsh/.zprofile and zsh/.zshrc, so bootstrap must not write ~/.zshrc or ~/.zprofile.
 [bootstrap.mise_shell_activate]
-zsh = true
+zsh = false
 
-# Light zsh: no Oh My Zsh. Starship prompt + two brew plugins.
-# Managed block in ~/.zshrc; syntax-highlighting must be sourced last.
-[dotfiles."~/.zshrc/prompt-plugins"]
+[dotfiles."~/.zshenv/zdotdir"]
 block = '''
-# completions from brew-installed tools (gh, docker, ...)
-FPATH="/opt/homebrew/share/zsh/site-functions:$FPATH"
-autoload -Uz compinit && compinit
-command -v starship >/dev/null && eval "$(starship init zsh)"
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
-command -v fzf >/dev/null && source <(fzf --zsh)
-[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+export ZDOTDIR="$HOME/.config/zsh"
+[ -f "$ZDOTDIR/.zshenv" ] && source "$ZDOTDIR/.zshenv"
 '''
+
+[dotfiles."~/.config/zsh"]
+source = "zsh"
+mode = "symlink-each"
+
+[dotfiles."~/.config/starship/starship.toml"]
+source = "starship/starship.toml"
 
 # Global shell aliases (set by mise in any directory; projects can override)
 [shell_alias]
