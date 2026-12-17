@@ -70,6 +70,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:notion-calendar" = "latest"
 "brew-cask:grammarly-desktop" = "latest"
 "brew-cask:whatsapp" = "latest"
+"brew-cask:anydesk" = "latest"
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-fira-mono-nerd-font" = "latest"
 
@@ -169,7 +170,8 @@ d64 = "base64 --decode"
 # `mise hook-env` before every command, so it gets the project's tools AND [env], and
 # follows `cd` between projects. merge = true owns only the keys in claude/settings.json;
 # everything else Claude Code writes to ~/.claude/settings.json stays its own.
-# Note: arrays are replaced, so this owns the whole hooks.SessionStart list.
+# Note: arrays are replaced, so this owns the whole hooks.SessionStart list: keep every
+# SessionStart hook there (Rex's included), or the next apply drops it.
 [dotfiles."~/.claude/settings.json/mise"]
 source = "claude/settings.json"
 merge = true
