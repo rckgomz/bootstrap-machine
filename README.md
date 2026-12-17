@@ -18,9 +18,8 @@ Order: Studio first. Its first-time dotfiles setup (next section) fills `rckgomz
 the Air then restores from it in step 5.
 
 ```sh
-# 1. Install mise. Either works:
-brew install mise                                   # if Homebrew is already installed (brew upgrades mise)
-curl -fsSL https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"   # brand-new Mac, no Homebrew yet
+# 1. Install mise (no Homebrew needed: mise installs the brew:/brew-cask: packages itself)
+curl -fsSL https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"
 
 # 2. Adopt this repo as the global config (HTTPS: no SSH key yet) and preview.
 #    ~/.config/mise must be missing or empty: move an existing one aside first.
