@@ -24,7 +24,7 @@ curl -fsSL https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"
 # 2. Adopt this repo as the global config (HTTPS: no SSH key yet) and preview.
 #    ~/.config/mise must be missing or empty: move an existing one aside first.
 mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git --dry-run
-mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git
+mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git --yes
 
 # 3. Open 1Password, sign in, Settings > Developer > "Use the SSH agent". Check:
 ssh -T git@github.com
@@ -88,14 +88,20 @@ Casks keep their data in `~/Library`, but macOS may ask again for app permission
 
 ## Day to day
 
+Always preview, then apply without prompts. Aliases from `config.toml`:
+
 ```sh
-mise bootstrap --update --dry-run   # pull this repo, preview
-mise bootstrap --update             # apply
-mise bootstrap status --missing     # anything drifted?
+mbd    # mise bootstrap --update --dry-run   (pull this repo, preview)
+mb     # mise bootstrap --update --yes       (apply, no confirmation prompts)
+mbup   # mise bootstrap --update --upgrade --yes   (also upgrade packages and tools)
+mise bootstrap status --missing   # anything drifted?
 ```
 
-Adding a brew app: add a `brew-cask:` line to `config.toml`, run `mise bootstrap packages apply`,
-commit, and push. The other Mac picks it up on its next `mise bootstrap --update`.
+`--yes` is per command on purpose. The global `yes = true` setting would also auto-trust any
+project's `mise.toml` when you `cd` into a cloned repo, which can run code from it.
+
+Adding a brew app: add a `brew-cask:` line to `config.toml`, run `mb`, commit, and push.
+The other Mac picks it up on its next `mb`.
 
 ## Claude Cloud environments
 
