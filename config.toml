@@ -149,8 +149,28 @@ d64 = "base64 --decode"
 
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
-# `mise dot track <file>` adds entries to the [dotfiles] table here.
+# Declared here so every Mac tracks the same set; the watcher saves edits and
+# syncs them to the origin. Never track ~/.config/mise (this repo syncs it via git).
 # ---------------------------------------------------------------------------
+[dotfiles."~/.config/zsh"]
+mode = "track"
+exclude = ["local.zsh"] # machine-only tweaks stay local
+
+[dotfiles."~/.config/starship/starship.toml"]
+mode = "track"
+
+[dotfiles."~/.gitconfig"]
+mode = "track"
+
+[dotfiles."~/.config/git/ignore"]
+mode = "track"
+
+[dotfiles."~/.config/gh/config.yml"]
+mode = "track" # NOT hosts.yml: that one holds the gh auth token
+
+[dotfiles."~/.config/zed/settings.json"]
+mode = "track"
+
 [bootstrap.services.mise-history]
 builtin = "history-watch"
 

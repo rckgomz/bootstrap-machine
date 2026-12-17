@@ -43,20 +43,19 @@ On the Studio, skip step 5 and do the first-time setup below instead.
 
 ## First-time dotfiles setup (Studio only, once)
 
-Dotfiles are tracked in place and their history syncs to the private `rckgomz/dotfiles` repo.
-This repo never holds them.
+Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode = "track"`):
+`~/.config/zsh`, `~/.config/starship/starship.toml`, `~/.gitconfig`, `~/.config/git/ignore`,
+`~/.config/gh/config.yml`, `~/.config/zed/settings.json`. No `mise dot track` needed; to add a file,
+add an entry there and push. Their history syncs to the private `rckgomz/dotfiles` repo.
 
 ```sh
 # 1. Put the shell config in place (first time only; afterwards it comes from the dotfiles origin)
-#    ~/.config/zsh/{.zshenv,.zprofile,.zshrc,plugins/}  and  ~/.config/starship/starship.toml
+tar xzf ~/Downloads/shell-config.tgz -C ~/.config
 
-# 2. Track them, start the history watcher, connect the origin
-mise dot track ~/.config/zsh ~/.config/starship ~/.gitconfig ~/.config/zed/settings.json
+# 2. Save a first checkpoint, start the history watcher, connect the origin
+mise dot save
 mise bootstrap services apply
 mise dot origin set git@github.com:rckgomz/dotfiles.git --sync sync
-
-# 3. `mise dot track` added [dotfiles] entries to config.toml: commit them here
-git -C ~/.config/mise add -A && git -C ~/.config/mise commit -m "track dotfiles" && git -C ~/.config/mise push
 ```
 
 Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
