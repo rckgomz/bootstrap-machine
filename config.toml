@@ -144,6 +144,10 @@ dcupd = "docker compose up -d"
 dcdn = "docker compose down"
 dcl = "docker compose logs -f"
 dcps = "docker compose ps"
+# mise bootstrap: preview, then apply without prompts
+mbd = "mise bootstrap --update --dry-run"
+mb = "mise bootstrap --update --yes"
+mbup = "mise bootstrap --update --upgrade --yes"
 # claude
 cc = "claude --dangerously-skip-permissions"
 # python
