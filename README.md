@@ -6,7 +6,7 @@ and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.h
 | Repo | Role |
 | --- | --- |
 | `rckgomz/bootstrap-machine` (this one) | Global mise config: tools, brew packages, apps, SSH, shell. A plain git checkout at `~/.config/mise`. **No secrets, ever.** |
-| `rckgomz/dotfiles` (private) | `mise dot` origin: mise-owned history of tracked files (`~/.zshrc`, `~/.gitconfig`, ...). |
+| `rckgomz/dotfiles` (private) | `mise dot` origin: mise-owned history of tracked files (`~/.config/zsh/`, `~/.gitconfig`, ...). |
 
 Split of duties: **brew** (`[bootstrap.packages]`) for apps and general CLIs,
 **mise** (`[tools]`) for dev toolchains (Go, Python/uv, Bun, Rust, Node).
@@ -66,6 +66,10 @@ Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
   are tracked dotfiles. `STARSHIP_CONFIG` points at the latter.
 - Plugins: brew's `zsh-autosuggestions` and `zsh-syntax-highlighting`, plus `extract`, `cp`, `copybuffer`
   and `command-not-found` vendored from Oh My Zsh (MIT, credited in each file).
+- PATH: `~/.config/zsh/.zshenv` (read by every zsh) puts mise shims, `~/.local/bin` and `/opt/homebrew/bin`
+  first, so scripts and `zsh -c` find mise tools; `.zshrc` runs `mise activate` for interactive shells
+  (per-directory versions, `[env]`, aliases). `.zprofile` re-applies PATH after macOS `path_helper`.
+  Bash scripts started by launchd don't read zsh files: use `#!/usr/bin/env zsh` or `mise x -- cmd`.
 - Aliases live in `[shell_alias]` in `config.toml`. Machine-only tweaks: `~/.config/zsh/local.zsh`
   (keep it out of tracking).
 

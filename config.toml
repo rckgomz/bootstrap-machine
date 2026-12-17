@@ -16,6 +16,7 @@ uv = "latest"
 bun = "latest"
 rust = "stable"
 node = "lts"
+flutter = "3.44.0-stable" # was in ~/.tool-versions (asdf leftover)
 
 # ---------------------------------------------------------------------------
 # macOS host setup
@@ -83,8 +84,9 @@ identity_agent = "1password"
 # ---------------------------------------------------------------------------
 # zsh lives in ~/.config/zsh (ZDOTDIR), no Oh My Zsh. This repo only points zsh there;
 # ~/.config/zsh and ~/.config/starship are tracked with `mise dot track` and synced
-# through the dotfiles origin (rckgomz/dotfiles). mise activation is in
-# ~/.config/zsh/.zprofile and .zshrc, so bootstrap must not write ~/.zshrc or ~/.zprofile.
+# through the dotfiles origin (rckgomz/dotfiles). mise shims go on PATH in
+# ~/.config/zsh/.zshenv (every shell); .zshrc runs mise activate (interactive shells),
+# so bootstrap must not write ~/.zshrc or ~/.zprofile.
 [bootstrap.mise_shell_activate]
 zsh = false
 
@@ -166,7 +168,7 @@ d64 = "base64 --decode"
 # ---------------------------------------------------------------------------
 [dotfiles."~/.config/zsh"]
 mode = "track"
-exclude = ["local.zsh"] # machine-only tweaks stay local
+exclude = ["local.zsh", ".zsh_sessions", ".DS_Store"] # machine-only tweaks and macOS junk stay local
 
 [dotfiles."~/.config/starship/starship.toml"]
 mode = "track"
