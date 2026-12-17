@@ -72,6 +72,20 @@ Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
 Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal
 from it into `~/.config/zsh/local.zsh`, then `rm -rf ~/.oh-my-zsh ~/.zshrc`.
 
+## Moving packages from Homebrew to mise
+
+On a Mac that already has Homebrew, packages brew installed stay brew-owned (mise sees them and
+leaves them alone). To hand them to mise, before the first `mise bootstrap`:
+
+```sh
+~/.config/mise/scripts/brew-handover.sh           # dry run: what would be removed
+~/.config/mise/scripts/brew-handover.sh --apply   # brew uninstall them, then brew autoremove
+mise bootstrap                                     # reinstall them as mise-owned
+```
+
+It only touches `brew:`/`brew-cask:` packages declared in `config.toml`, and lists the rest.
+Casks keep their data in `~/Library`, but macOS may ask again for app permissions.
+
 ## Day to day
 
 ```sh
