@@ -1,0 +1,159 @@
+# Global mise config. This repo is cloned into ~/.config/mise with:
+#   mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git
+# It is the Mac setup (Studio and Air are identical). Cloud envs do NOT adopt it;
+# they use each project's mise.toml (see cloud/setup.sh).
+#
+# Rule of thumb: brew = apps and general CLIs, mise [tools] = dev toolchains.
+# Never put secrets in this repo.
+
+# ---------------------------------------------------------------------------
+# Dev toolchains (global defaults; projects pin their own in mise.toml)
+# ---------------------------------------------------------------------------
+[tools]
+go = "latest"
+python = "3.13"
+uv = "latest"
+bun = "latest"
+rust = "stable"
+node = "lts"
+
+# ---------------------------------------------------------------------------
+# macOS host setup
+# ---------------------------------------------------------------------------
+[bootstrap.macos]
+command_line_tools = true
+
+[bootstrap.brew]
+adopt = true # take over apps that are already in /Applications instead of replacing them
+
+[bootstrap.packages]
+# --- general CLIs ---
+"brew:bat" = "latest"
+"brew:cloc" = "latest"
+"brew:fd" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:lsd" = "latest"
+"brew:starship" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+"brew:zoxide" = "latest" # replaces OMZ z
+"brew:rsync" = "latest"    # cpv (vendored cp plugin); macOS ships openrsync, which lacks some flags
+"brew:sevenzip" = "latest" # extract: .7z (7zz)
+"brew:xz" = "latest"       # extract: .xz / .lzma
+"brew:zstd" = "latest"     # extract: .zst
+"brew:watchman" = "latest"
+# --- cloud / deploy CLIs ---
+"brew:railway" = "latest"
+# --- build / CI ---
+"brew:act" = "latest"
+"brew:actionlint" = "latest"
+"brew:cocoapods" = "latest"
+# --- libraries and docs tooling ---
+"brew:librsvg" = "latest"
+"brew:libpq" = "latest" # psql, pg_dump (client only; keg-only: add $(brew --prefix libpq)/bin to PATH)
+
+# --- apps (casks) ---
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:zed" = "latest"
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:rex-app" = "latest" # Rex terminal (official cask; auto-updates, links the `rex` CLI)
+"brew-cask:google-chrome" = "latest"
+"brew-cask:tailscale-app" = "latest"
+"brew-cask:ngrok" = "latest"
+"brew-cask:postman" = "latest"
+"brew-cask:tableplus" = "latest"
+"brew-cask:notion" = "latest"
+"brew-cask:notion-calendar" = "latest"
+"brew-cask:grammarly-desktop" = "latest"
+"brew-cask:whatsapp" = "latest"
+"brew-cask:font-fira-code-nerd-font" = "latest"
+"brew-cask:font-fira-mono-nerd-font" = "latest"
+
+# ---------------------------------------------------------------------------
+# SSH through the 1Password agent (sign in to 1Password and enable its SSH agent once)
+# ---------------------------------------------------------------------------
+[bootstrap.ssh.config."*"]
+identity_agent = "1password"
+
+# ---------------------------------------------------------------------------
+# Shell
+# ---------------------------------------------------------------------------
+# zsh lives in ~/.config/zsh (ZDOTDIR), no Oh My Zsh. This repo only points zsh there;
+# ~/.config/zsh and ~/.config/starship are tracked with `mise dot track` and synced
+# through the dotfiles origin (rckgomz/dotfiles). mise activation is in
+# ~/.config/zsh/.zprofile and .zshrc, so bootstrap must not write ~/.zshrc or ~/.zprofile.
+[bootstrap.mise_shell_activate]
+zsh = false
+
+[dotfiles."~/.zshenv/zdotdir"]
+block = '''
+export ZDOTDIR="$HOME/.config/zsh"
+[ -f "$ZDOTDIR/.zshenv" ] && source "$ZDOTDIR/.zshenv"
+'''
+
+# Global shell aliases (set by mise in any directory; projects can override)
+[shell_alias]
+# common-aliases (ls via lsd)
+ls = "lsd"
+l = "lsd -lA"
+ll = "lsd -l"
+la = "lsd -A"
+lt = "lsd --tree --depth 2"
+".." = "cd .."
+"..." = "cd ../.."
+# git
+g = "git"
+gst = "git status"
+ga = "git add"
+gaa = "git add --all"
+gc = "git commit -v"
+gcm = "git commit -m"
+gca = "git commit -v --amend"
+gco = "git checkout"
+gsw = "git switch"
+gswc = "git switch -c"
+gb = "git branch"
+gd = "git diff"
+gds = "git diff --staged"
+gl = "git pull"
+gp = "git push"
+gpf = "git push --force-with-lease"
+grb = "git rebase"
+gf = "git fetch"
+glog = "git log --oneline --decorate --graph"
+gsta = "git stash push"
+gstp = "git stash pop"
+# docker / docker compose
+d = "docker"
+dps = "docker ps"
+dpsa = "docker ps -a"
+di = "docker images"
+dex = "docker exec -it"
+dc = "docker compose"
+dcup = "docker compose up"
+dcupd = "docker compose up -d"
+dcdn = "docker compose down"
+dcl = "docker compose logs -f"
+dcps = "docker compose ps"
+# python
+py = "python3"
+venv = "uv venv"
+# small helpers (copypath, copyfile, encode64)
+copypath = "pwd | tr -d '\\n' | pbcopy"
+copyfile = "pbcopy <"
+e64 = "base64"
+d64 = "base64 --decode"
+
+# ---------------------------------------------------------------------------
+# Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
+# `mise dot track <file>` adds entries to the [dotfiles] table here.
+# ---------------------------------------------------------------------------
+[bootstrap.services.mise-history]
+builtin = "history-watch"
+
+[history]
+git_name = "{hostname}"
+git_email = "mise@{hostname}"
