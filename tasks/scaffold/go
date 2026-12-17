@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#MISE description="Scaffold a Go module with the standard tasks"
+#MISE dir="{{cwd}}"
+#USAGE arg "[name]" help="Directory to create (default: the current directory)"
+#USAGE flag "--version <version>" default="latest" help="Go version, pinned exactly in mise.toml"
+#USAGE flag "--module <path>" help="Module path (default: github.com/rckgomz/<name>)"
+source "$MISE_TASK_DIR/_lib.sh"
+scaffold_init "${usage_name:-}"
+scaffold_use "go@${usage_version}"
+
+if [[ ! -f go.mod ]]; then
+  mise exec -- go mod init "${usage_module:-github.com/rckgomz/$PROJECT_NAME}"
+fi
+scaffold_file main.go <<'GO'
+package main
+
+import "fmt"
+
+func greet(name string) string { return "Hello, " + name + "!" }
+
+func main() { fmt.Println(greet("world")) }
+GO
+scaffold_file main_test.go <<'GO'
+package main
+
+import "testing"
+
+func TestGreet(t *testing.T) {
+	if got := greet("world"); got != "Hello, world!" {
+		t.Fatalf("greet() = %q", got)
+	}
+}
+GO
+
+scaffold_task install -- go mod download
+scaffold_task dev -- go run .
+scaffold_task test -- go test ./...
+scaffold_task lint -- go vet ./...
+scaffold_task fmt -- go fmt ./...
+scaffold_task build -- go build -o bin/ .
+scaffold_ignore bin/
+scaffold_done

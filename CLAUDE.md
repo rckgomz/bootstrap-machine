@@ -20,8 +20,11 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 
 - `config.toml`: the whole Mac setup, in this order: `[tools]`, `[bootstrap.macos]`,
   `[bootstrap.brew]`, `[bootstrap.packages]` (grouped by comment headers: general CLIs,
-  cloud/deploy, build/CI, libraries, apps), `[bootstrap.ssh]`, shell activation and the
+  cloud/deploy, build/CI, libraries, apps), `[bootstrap.ssh]`, `[bootstrap.settings.git]`, shell activation and the
   `~/.zshenv` block, `[env]`, `[shell_alias]`, `[dotfiles]` (track entries), history watcher.
+- `tasks/scaffold/`: global file tasks `scaffold:<go|python|bun|node|rust|flutter>` that start a
+  project with one shared layout (pinned tools, standard tasks install/dev/test/lint/fmt/build/check).
+  Helpers in `_lib.sh` (keep it non-executable). New languages follow the same task names.
 - `scripts/brew-handover.sh`: one-time, dry-run-by-default handover of Homebrew-installed
   packages to mise. Writes a marker so it never runs twice without `--force`.
 - `cloud/setup.sh`: setup script for Claude Cloud envs (Linux). Cloud does **not** adopt this

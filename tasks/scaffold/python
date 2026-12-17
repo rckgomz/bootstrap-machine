@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#MISE description="Scaffold a Python package managed by uv, with the standard tasks"
+#MISE dir="{{cwd}}"
+#USAGE arg "[name]" help="Directory to create (default: the current directory)"
+#USAGE flag "--version <version>" default="3.13" help="Python version, pinned exactly in mise.toml"
+source "$MISE_TASK_DIR/_lib.sh"
+scaffold_init "${usage_name:-}"
+scaffold_use "python@${usage_version}" uv@latest
+# uv uses mise's Python (no uv-managed downloads); mise activates uv's .venv in the shell
+mise set --file mise.toml UV_PYTHON_PREFERENCE=only-system
+mise settings set --local python.uv_venv_auto source
+
+if [[ ! -f pyproject.toml ]]; then
+  # --package: src/ layout with a console script; mise.toml, not .python-version, pins Python
+  mise exec -- uv init --quiet --package --vcs none --no-pin-python --name "$PROJECT_NAME"
+  mise exec -- uv add --quiet --dev pytest ruff
+fi
+pkg="$(echo "$PROJECT_NAME" | tr '[:upper:]-.' '[:lower:]__')"
+scaffold_file "tests/test_${pkg}.py" <<PY
+from ${pkg} import main
+
+
+def test_main(capsys):
+    main()
+    assert capsys.readouterr().out.strip()
+PY
+
+scaffold_task install -- uv sync --locked
+scaffold_task dev -- uv run "$PROJECT_NAME"
+scaffold_task test -- uv run pytest
+scaffold_task lint -- uv run ruff check
+scaffold_task fmt -- uv run ruff format
+scaffold_task build -- uv build
+scaffold_ignore .venv/ dist/ __pycache__/
+scaffold_done

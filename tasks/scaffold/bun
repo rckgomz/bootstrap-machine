@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+#MISE description="Scaffold a TypeScript project on Bun, with the standard tasks"
+#MISE dir="{{cwd}}"
+#USAGE arg "[name]" help="Directory to create (default: the current directory)"
+#USAGE flag "--version <version>" default="latest" help="Bun version, pinned exactly in mise.toml"
+source "$MISE_TASK_DIR/_lib.sh"
+scaffold_init "${usage_name:-}"
+scaffold_use "bun@${usage_version}"
+
+scaffold_file package.json <<JSON
+{
+  "name": "$PROJECT_NAME",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "test": "bun test",
+    "lint": "biome check . && tsc --noEmit",
+    "fmt": "biome check --write .",
+    "build": "bun build src/index.ts --outdir dist --target bun"
+  }
+}
+JSON
+scaffold_file tsconfig.json <<'JSON'
+{
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["bun"]
+  },
+  "include": ["src"]
+}
+JSON
+scaffold_js_common
+scaffold_file src/index.test.ts <<'TS'
+import { expect, test } from "bun:test";
+import { greet } from "./index.ts";
+
+test("greet", () => {
+  expect(greet("world")).toBe("Hello, world!");
+});
+TS
+[[ -f bun.lock ]] || mise exec -- bun add --dev --silent typescript @types/bun @biomejs/biome
+
+scaffold_task install -- bun install --frozen-lockfile
+scaffold_task dev -- bun run dev
+scaffold_task test -- bun run test
+scaffold_task lint -- bun run lint
+scaffold_task fmt -- bun run fmt
+scaffold_task build -- bun run build
+scaffold_ignore node_modules/ dist/
+scaffold_done
