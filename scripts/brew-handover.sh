@@ -48,13 +48,27 @@ CASKS=$(list_keys brew-cask)
 INSTALLED_F=$("$BREW" list --formula -1 2>/dev/null || true)
 INSTALLED_C=$("$BREW" list --cask -1 2>/dev/null || true)
 
-to_f=() to_c=()
-for f in $FORMULAE; do grep -qx "${f##*/}" <<<"$INSTALLED_F" && to_f+=("$f"); done
-for c in $CASKS; do grep -qx "${c##*/}" <<<"$INSTALLED_C" && to_c+=("$c"); done
+PREFIX="$("$BREW" --prefix)"
+to_f=() to_c=() deps=()
+for f in $FORMULAE; do
+  grep -qx "${f##*/}" <<<"$INSTALLED_F" || continue
+  # Still needed by another installed formula: leave it, it is not ours to remove yet.
+  users=$("$BREW" uses --installed "$f" 2>/dev/null | tr '\n' ' ')
+  if [ -n "${users// /}" ]; then deps+=("$f (needed by: ${users% })"); else to_f+=("$f"); fi
+done
+for c in $CASKS; do
+  grep -qx "${c##*/}" <<<"$INSTALLED_C" || continue
+  # mise-installed casks share the Caskroom but have no Homebrew .metadata: skip them.
+  [ -d "$PREFIX/Caskroom/${c##*/}/.metadata" ] && to_c+=("$c")
+done
 
 echo "Config: $CONFIG"
 echo "Formulae installed by Homebrew and declared in config (${#to_f[@]}): ${to_f[*]:-none}"
 echo "Casks installed by Homebrew and declared in config (${#to_c[@]}): ${to_c[*]:-none}"
+if [ "${#deps[@]}" -gt 0 ]; then
+  echo "Skipped, still a dependency of other Homebrew formulae (mise counts them as installed):"
+  printf '  %s\n' "${deps[@]}"
+fi
 
 # Not declared in config: left alone, listed so you can decide (brew uninstall by hand)
 extra_f=$(grep -vxF -f <(printf '%s\n' $FORMULAE | sed 's#.*/##') <<<"$INSTALLED_F" || true)
