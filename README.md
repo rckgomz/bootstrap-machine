@@ -14,11 +14,16 @@ Projects pin their own versions in `mise.toml`.
 
 ## New Mac (Studio or Air, same setup)
 
-```sh
-# 1. Install mise
-curl -fsSL https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"
+Order: Studio first. Its first-time dotfiles setup (next section) fills `rckgomz/dotfiles`;
+the Air then restores from it in step 5.
 
-# 2. Adopt this repo as the global config (HTTPS: no SSH key yet) and preview
+```sh
+# 1. Install mise. Either works:
+brew install mise                                   # if Homebrew is already installed (brew upgrades mise)
+curl -fsSL https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"   # brand-new Mac, no Homebrew yet
+
+# 2. Adopt this repo as the global config (HTTPS: no SSH key yet) and preview.
+#    ~/.config/mise must be missing or empty: move an existing one aside first.
 mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git --dry-run
 mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git
 
@@ -28,9 +33,13 @@ ssh -T git@github.com
 # 4. Switch this checkout to SSH so you can push config changes
 git -C ~/.config/mise remote set-url origin git@github.com:rckgomz/bootstrap-machine.git
 
-# 5. Restore dotfiles from the shared history
+# 5. Second Mac only (the dotfiles repo must already have the Studio's history):
+#    restore tracked dotfiles. This is the dotfiles repo on purpose, not this one:
+#    step 2 already adopted this repo as the mise config.
 mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git
 ```
+
+On the Studio, skip step 5 and do the first-time setup below instead.
 
 ## First-time dotfiles setup (Studio only, once)
 
