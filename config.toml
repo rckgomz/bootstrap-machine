@@ -162,6 +162,28 @@ e64 = "base64"
 d64 = "base64 --decode"
 
 # ---------------------------------------------------------------------------
+# Coding agents (Claude Code: desktop app Code tab and CLI). See https://mise.jdx.dev/agents.html
+# ---------------------------------------------------------------------------
+# Claude Code runs each command in a non-interactive zsh, where .zshrc skips `mise activate`
+# and only the shims from .zshenv apply. A SessionStart hook makes Claude Code source
+# `mise hook-env` before every command, so it gets the project's tools AND [env], and
+# follows `cd` between projects. merge = true owns only the keys in claude/settings.json;
+# everything else Claude Code writes to ~/.claude/settings.json stays its own.
+# Note: arrays are replaced, so this owns the whole hooks.SessionStart list.
+[dotfiles."~/.claude/settings.json/mise"]
+source = "claude/settings.json"
+merge = true
+
+# mise's built-in `mise` skill (docs for the installed mise version, config rules) linked
+# into ~/.claude/skills, where Claude Code finds it in every project. Global only:
+# skills.auto_sync stays off so mise never writes skill links into project checkouts.
+[settings.skills]
+global_dirs = [".claude/skills"]
+
+[bootstrap.hooks]
+post-tools = "mise skills sync --global" # idempotent: relinks only what changed
+
+# ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
 # Declared here so every Mac tracks the same set; the watcher saves edits and
 # syncs them to the origin. Never track ~/.config/mise (this repo syncs it via git).

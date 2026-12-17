@@ -107,6 +107,22 @@ project's `mise.toml` when you `cd` into a cloned repo, which can run code from 
 Adding a brew app: add a `brew-cask:` line to `config.toml`, run `mb`, commit, and push.
 The other Mac picks it up on its next `mb`.
 
+## Claude Code
+
+Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev/agents.html):
+
+- **Tools and `[env]` in every command.** A merge entry puts a `SessionStart` hook into
+  `~/.claude/settings.json` (keys in [`claude/settings.json`](claude/settings.json); Claude Code keeps
+  owning the rest of the file). It makes Claude Code run `mise hook-env -s zsh` before each command,
+  so the agent gets the project's tool versions and `[env]`, and follows `cd` between projects,
+  without `mise x --`. Restart Claude Code sessions after the first `mb`.
+- **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
+  built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
+- **No MCP server.** `mise mcp` exposes tools, tasks and env to clients without a shell. Claude Code
+  already runs `mise` directly, so it is left out.
+
+Check in a Claude Code session: `echo $PATH | tr : '\n' | head -3` shows mise install dirs, not only shims.
+
 ## Claude Cloud environments
 
 Cloud envs don't adopt this config. Each project's `mise.toml` declares its tools, and
