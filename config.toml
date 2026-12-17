@@ -81,6 +81,12 @@ adopt = true # take over apps that are already in /Applications instead of repla
 identity_agent = "1password"
 
 # ---------------------------------------------------------------------------
+# Git (global keys; mise writes only these, the rest of ~/.gitconfig is the tracked dotfile)
+# ---------------------------------------------------------------------------
+[bootstrap.settings.git]
+init.defaultBranch = "main" # every `git init` (and the scaffold:* tasks) starts on main
+
+# ---------------------------------------------------------------------------
 # Shell
 # ---------------------------------------------------------------------------
 # zsh lives in ~/.config/zsh (ZDOTDIR), no Oh My Zsh. This repo only points zsh there;

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#MISE description="Scaffold a Flutter app with the standard tasks"
+#MISE dir="{{cwd}}"
+#USAGE arg "[name]" help="Directory to create (default: the current directory)"
+#USAGE flag "--version <version>" default="latest" help="Flutter version, pinned exactly in mise.toml"
+#USAGE flag "--org <org>" default="com.example" help="Reverse-domain org for the bundle and package IDs"
+#USAGE flag "--platforms <list>" default="ios,android" help="Platforms to create, comma-separated"
+source "$MISE_TASK_DIR/_lib.sh"
+scaffold_init "${usage_name:-}"
+scaffold_use "flutter@${usage_version}"
+
+if [[ ! -f pubspec.yaml ]]; then
+  # Dart package names are snake_case
+  pkg="$(echo "$PROJECT_NAME" | tr '[:upper:]-.' '[:lower:]__')"
+  mise exec -- flutter create --project-name "$pkg" --org "$usage_org" \
+    --platforms "$usage_platforms" .
+fi
+
+scaffold_task install -- flutter pub get --enforce-lockfile
+scaffold_task dev -- flutter run
+scaffold_task test -- flutter test
+scaffold_task lint -- flutter analyze
+scaffold_task fmt -- dart format .
+# Pass the target: mise run build apk | ios | appbundle | web
+scaffold_task build -- flutter build
+scaffold_ignore build/ .dart_tool/
+scaffold_done

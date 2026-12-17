@@ -107,6 +107,37 @@ project's `mise.toml` when you `cd` into a cloned repo, which can run code from 
 Adding a brew app: add a `brew-cask:` line to `config.toml`, run `mb`, commit, and push.
 The other Mac picks it up on its next `mb`.
 
+## New project (scaffold tasks)
+
+Global [scaffolding tasks](https://mise.jdx.dev/mise-cookbook/presets.html) in
+[`tasks/scaffold/`](tasks/scaffold) start a project in one command, in a new directory or the current one:
+
+```sh
+mise run scaffold:go my-api            # also: --module github.com/me/my-api
+mise run scaffold:python my-tool       # --version 3.14
+mise run scaffold:bun my-app
+mise run scaffold:node my-app
+mise run scaffold:rust my-cli
+mise run scaffold:flutter my_app       # --org com.mycompany --platforms ios,android
+```
+
+Every project gets the same layout: a `mise.toml` with its tools pinned to exact versions, a
+`.gitignore`, a git repo on `main`, a hello-world with one passing test, and the same tasks:
+
+| Task | Alias | Go | Python (uv) | Bun / Node | Rust | Flutter |
+| --- | --- | --- | --- | --- | --- | --- |
+| `install` | `i` | `go mod download` | `uv sync --locked` | `bun install` / `npm ci` | `cargo fetch` | `flutter pub get` |
+| `dev` | `d` | `go run .` | `uv run <name>` | watch `src/index.ts` | `cargo run` | `flutter run` |
+| `test` | `t` | `go test` | `pytest` | `bun test` / `node --test` | `cargo test` | `flutter test` |
+| `lint` | `l` | `go vet` | `ruff check` | Biome + `tsc` | `clippy` | `flutter analyze` |
+| `fmt` | `f` | `go fmt` | `ruff format` | Biome | `cargo fmt` | `dart format` |
+| `build` | `b` | `bin/` | `uv build` | `dist/` | `--release` | `mise run build ios` (or apk, ...) |
+| `check` | `c` | lint + test | | | | |
+
+Linters live in the project's lockfile where the ecosystem has one (ruff, Biome, TypeScript).
+Re-running a scaffold is safe: it keeps existing files and tasks. Shared helpers are in
+`tasks/scaffold/_lib.sh` (not executable, so it is not a task).
+
 ## Claude Code
 
 Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev/agents.html):

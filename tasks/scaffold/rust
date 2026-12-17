@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+#MISE description="Scaffold a Rust binary crate with the standard tasks"
+#MISE dir="{{cwd}}"
+#USAGE arg "[name]" help="Directory to create (default: the current directory)"
+#USAGE flag "--version <version>" default="stable" help="Rust toolchain, pinned exactly in mise.toml"
+source "$MISE_TASK_DIR/_lib.sh"
+scaffold_init "${usage_name:-}"
+scaffold_use "rust@${usage_version}"
+# clippy and rustfmt back the lint and fmt tasks, whatever rustup profile the machine uses
+mise config set --file mise.toml tools.rust.components "clippy,rustfmt"
+
+if [[ ! -f Cargo.toml ]]; then
+  mise exec -- cargo init --quiet --vcs none
+  mise exec -- cargo generate-lockfile --quiet
+  cat >src/main.rs <<'RS'
+fn greet(name: &str) -> String {
+    format!("Hello, {name}!")
+}
+
+fn main() {
+    println!("{}", greet("world"));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn greets() {
+        assert_eq!(greet("world"), "Hello, world!");
+    }
+}
+RS
+fi
+
+scaffold_task install -- cargo fetch --locked
+scaffold_task dev -- cargo run
+scaffold_task test -- cargo test
+scaffold_task lint -- cargo clippy --all-targets -- -D warnings
+scaffold_task fmt -- cargo fmt
+scaffold_task build -- cargo build --release
+scaffold_ignore /target
+scaffold_done

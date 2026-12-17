@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+#MISE description="Scaffold a TypeScript project on Node.js and npm, with the standard tasks"
+#MISE dir="{{cwd}}"
+#USAGE arg "[name]" help="Directory to create (default: the current directory)"
+#USAGE flag "--version <version>" default="lts" help="Node.js version, pinned exactly in mise.toml"
+source "$MISE_TASK_DIR/_lib.sh"
+scaffold_init "${usage_name:-}"
+scaffold_use "node@${usage_version}"
+
+# Node runs .ts files directly (type stripping); tsc only type-checks and builds dist/.
+scaffold_file package.json <<JSON
+{
+  "name": "$PROJECT_NAME",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts",
+    "test": "node --test 'src/**/*.test.ts'",
+    "lint": "biome check . && tsc --noEmit",
+    "fmt": "biome check --write .",
+    "build": "tsc"
+  }
+}
+JSON
+scaffold_file tsconfig.json <<'JSON'
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}
+JSON
+scaffold_js_common
+scaffold_file src/index.test.ts <<'TS'
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { greet } from "./index.ts";
+
+test("greet", () => {
+  assert.equal(greet("world"), "Hello, world!");
+});
+TS
+[[ -f package-lock.json ]] || mise exec -- npm install --save-dev --silent typescript @types/node @biomejs/biome
+
+scaffold_task install -- npm ci
+scaffold_task dev -- npm run dev
+scaffold_task test -- npm test
+scaffold_task lint -- npm run lint
+scaffold_task fmt -- npm run fmt
+scaffold_task build -- npm run build
+scaffold_ignore node_modules/ dist/
+scaffold_done
