@@ -81,9 +81,10 @@ identity_agent = "1password"
 # ---------------------------------------------------------------------------
 # Shell
 # ---------------------------------------------------------------------------
-# zsh lives in ~/.config/zsh (ZDOTDIR), no Oh My Zsh. ~/.zshenv only points zsh there;
-# the real files are symlinked from this repo's zsh/ folder. mise activation is in
-# zsh/.zprofile and zsh/.zshrc, so bootstrap must not write ~/.zshrc or ~/.zprofile.
+# zsh lives in ~/.config/zsh (ZDOTDIR), no Oh My Zsh. This repo only points zsh there;
+# ~/.config/zsh and ~/.config/starship are tracked with `mise dot track` and synced
+# through the dotfiles origin (rckgomz/dotfiles). mise activation is in
+# ~/.config/zsh/.zprofile and .zshrc, so bootstrap must not write ~/.zshrc or ~/.zprofile.
 [bootstrap.mise_shell_activate]
 zsh = false
 
@@ -92,13 +93,6 @@ block = '''
 export ZDOTDIR="$HOME/.config/zsh"
 [ -f "$ZDOTDIR/.zshenv" ] && source "$ZDOTDIR/.zshenv"
 '''
-
-[dotfiles."~/.config/zsh"]
-source = "zsh"
-mode = "symlink-each"
-
-[dotfiles."~/.config/starship/starship.toml"]
-source = "starship/starship.toml"
 
 # Global shell aliases (set by mise in any directory; projects can override)
 [shell_alias]

@@ -34,10 +34,19 @@ mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git
 
 ## First-time dotfiles setup (Studio only, once)
 
+Dotfiles are tracked in place and their history syncs to the private `rckgomz/dotfiles` repo.
+This repo never holds them.
+
 ```sh
-mise dot track ~/.gitconfig ~/.config/zed/settings.json
-mise bootstrap services apply          # starts the history watcher
+# 1. Put the shell config in place (first time only; afterwards it comes from the dotfiles origin)
+#    ~/.config/zsh/{.zshenv,.zprofile,.zshrc,plugins/}  and  ~/.config/starship/starship.toml
+
+# 2. Track them, start the history watcher, connect the origin
+mise dot track ~/.config/zsh ~/.config/starship ~/.gitconfig ~/.config/zed/settings.json
+mise bootstrap services apply
 mise dot origin set git@github.com:rckgomz/dotfiles.git --sync sync
+
+# 3. `mise dot track` added [dotfiles] entries to config.toml: commit them here
 git -C ~/.config/mise add -A && git -C ~/.config/mise commit -m "track dotfiles" && git -C ~/.config/mise push
 ```
 
@@ -45,12 +54,13 @@ Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
 
 ## Shell (zsh, no Oh My Zsh)
 
-- `~/.zshenv` gets one managed block that sets `ZDOTDIR=~/.config/zsh`.
-- `~/.config/zsh/` holds symlinks to this repo's `zsh/` (`.zshenv`, `.zprofile`, `.zshrc`, `plugins/`).
-- `~/.config/starship/starship.toml` links to `starship/starship.toml` (`STARSHIP_CONFIG` points there).
+- `~/.zshenv` gets one managed block from this repo that sets `ZDOTDIR=~/.config/zsh`.
+- `~/.config/zsh/` (`.zshenv`, `.zprofile`, `.zshrc`, `plugins/`) and `~/.config/starship/starship.toml`
+  are tracked dotfiles. `STARSHIP_CONFIG` points at the latter.
 - Plugins: brew's `zsh-autosuggestions` and `zsh-syntax-highlighting`, plus `extract`, `cp`, `copybuffer`
   and `command-not-found` vendored from Oh My Zsh (MIT, credited in each file).
-- Aliases live in `[shell_alias]` in `config.toml`. Machine-only tweaks: `~/.config/zsh/local.zsh` (untracked).
+- Aliases live in `[shell_alias]` in `config.toml`. Machine-only tweaks: `~/.config/zsh/local.zsh`
+  (keep it out of tracking).
 
 Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal
 from it into `~/.config/zsh/local.zsh`, then `rm -rf ~/.oh-my-zsh ~/.zshrc`.
