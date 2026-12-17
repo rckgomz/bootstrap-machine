@@ -94,6 +94,12 @@ export ZDOTDIR="$HOME/.config/zsh"
 [ -f "$ZDOTDIR/.zshenv" ] && source "$ZDOTDIR/.zshenv"
 '''
 
+# Global env (set by mise activate in every directory)
+[env]
+FZF_DEFAULT_COMMAND = "fd . {{env.HOME}}"
+FZF_CTRL_T_COMMAND = "{{env.FZF_DEFAULT_COMMAND}}"
+FZF_ALT_C_COMMAND = "fd -t d . {{env.HOME}}"
+
 # Global shell aliases (set by mise in any directory; projects can override)
 [shell_alias]
 # common-aliases (ls via lsd)
@@ -138,6 +144,8 @@ dcupd = "docker compose up -d"
 dcdn = "docker compose down"
 dcl = "docker compose logs -f"
 dcps = "docker compose ps"
+# claude
+cc = "claude --dangerously-skip-permissions"
 # python
 py = "python3"
 venv = "uv venv"
@@ -149,8 +157,28 @@ d64 = "base64 --decode"
 
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
-# `mise dot track <file>` adds entries to the [dotfiles] table here.
+# Declared here so every Mac tracks the same set; the watcher saves edits and
+# syncs them to the origin. Never track ~/.config/mise (this repo syncs it via git).
 # ---------------------------------------------------------------------------
+[dotfiles."~/.config/zsh"]
+mode = "track"
+exclude = ["local.zsh"] # machine-only tweaks stay local
+
+[dotfiles."~/.config/starship/starship.toml"]
+mode = "track"
+
+[dotfiles."~/.gitconfig"]
+mode = "track"
+
+[dotfiles."~/.config/git/ignore"]
+mode = "track"
+
+[dotfiles."~/.config/gh/config.yml"]
+mode = "track" # NOT hosts.yml: that one holds the gh auth token
+
+[dotfiles."~/.config/zed/settings.json"]
+mode = "track"
+
 [bootstrap.services.mise-history]
 builtin = "history-watch"
 

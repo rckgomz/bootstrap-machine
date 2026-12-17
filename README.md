@@ -14,11 +14,15 @@ Projects pin their own versions in `mise.toml`.
 
 ## New Mac (Studio or Air, same setup)
 
+Order: Studio first. Its first-time dotfiles setup (next section) fills `rckgomz/dotfiles`;
+the Air then restores from it in step 5.
+
 ```sh
-# 1. Install mise
+# 1. Install mise (no Homebrew needed: mise installs the brew:/brew-cask: packages itself)
 curl -fsSL https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"
 
-# 2. Adopt this repo as the global config (HTTPS: no SSH key yet) and preview
+# 2. Adopt this repo as the global config (HTTPS: no SSH key yet) and preview.
+#    ~/.config/mise must be missing or empty: move an existing one aside first.
 mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git --dry-run
 mise bootstrap --adopt https://github.com/rckgomz/bootstrap-machine.git
 
@@ -28,26 +32,29 @@ ssh -T git@github.com
 # 4. Switch this checkout to SSH so you can push config changes
 git -C ~/.config/mise remote set-url origin git@github.com:rckgomz/bootstrap-machine.git
 
-# 5. Restore dotfiles from the shared history
+# 5. Second Mac only (the dotfiles repo must already have the Studio's history):
+#    restore tracked dotfiles. This is the dotfiles repo on purpose, not this one:
+#    step 2 already adopted this repo as the mise config.
 mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git
 ```
 
+On the Studio, skip step 5 and do the first-time setup below instead.
+
 ## First-time dotfiles setup (Studio only, once)
 
-Dotfiles are tracked in place and their history syncs to the private `rckgomz/dotfiles` repo.
-This repo never holds them.
+Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode = "track"`):
+`~/.config/zsh`, `~/.config/starship/starship.toml`, `~/.gitconfig`, `~/.config/git/ignore`,
+`~/.config/gh/config.yml`, `~/.config/zed/settings.json`. No `mise dot track` needed; to add a file,
+add an entry there and push. Their history syncs to the private `rckgomz/dotfiles` repo.
 
 ```sh
 # 1. Put the shell config in place (first time only; afterwards it comes from the dotfiles origin)
-#    ~/.config/zsh/{.zshenv,.zprofile,.zshrc,plugins/}  and  ~/.config/starship/starship.toml
+tar xzf ~/Downloads/shell-config.tgz -C ~/.config
 
-# 2. Track them, start the history watcher, connect the origin
-mise dot track ~/.config/zsh ~/.config/starship ~/.gitconfig ~/.config/zed/settings.json
+# 2. Save a first checkpoint, start the history watcher, connect the origin
+mise dot save
 mise bootstrap services apply
 mise dot origin set git@github.com:rckgomz/dotfiles.git --sync sync
-
-# 3. `mise dot track` added [dotfiles] entries to config.toml: commit them here
-git -C ~/.config/mise add -A && git -C ~/.config/mise commit -m "track dotfiles" && git -C ~/.config/mise push
 ```
 
 Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
@@ -64,6 +71,20 @@ Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
 
 Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal
 from it into `~/.config/zsh/local.zsh`, then `rm -rf ~/.oh-my-zsh ~/.zshrc`.
+
+## Moving packages from Homebrew to mise
+
+On a Mac that already has Homebrew, packages brew installed stay brew-owned (mise sees them and
+leaves them alone). To hand them to mise, before the first `mise bootstrap`:
+
+```sh
+~/.config/mise/scripts/brew-handover.sh           # dry run: what would be removed
+~/.config/mise/scripts/brew-handover.sh --apply   # brew uninstall them, then brew autoremove
+mise bootstrap                                     # reinstall them as mise-owned
+```
+
+It only touches `brew:`/`brew-cask:` packages declared in `config.toml`, and lists the rest.
+Casks keep their data in `~/Library`, but macOS may ask again for app permissions.
 
 ## Day to day
 
