@@ -9,13 +9,10 @@ and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.h
 | `rckgomz/dotfiles` (private) | `mise dot` origin: mise-owned history of tracked files (`~/.config/zsh/`, `~/.gitconfig`, ...). |
 
 Split of duties: **brew** (`[bootstrap.packages]`) for apps and general CLIs,
-**mise** (`[tools]`) for dev toolchains (Go, Python/uv, Bun, Rust, Node).
+**mise** (`[tools]`) for dev toolchains (Go, Python/uv, Bun, Rust, Node, Flutter).
 Projects pin their own versions in `mise.toml`.
 
 ## New Mac (Studio or Air, same setup)
-
-Order: Studio first. Its first-time dotfiles setup (next section) fills `rckgomz/dotfiles`;
-the Air then restores from it in step 5.
 
 ```sh
 # 1. Install mise (no Homebrew needed: mise installs the brew:/brew-cask: packages itself)
@@ -32,32 +29,24 @@ ssh -T git@github.com
 # 4. Switch this checkout to SSH so you can push config changes
 git -C ~/.config/mise remote set-url origin git@github.com:rckgomz/bootstrap-machine.git
 
-# 5. Second Mac only (the dotfiles repo must already have the Studio's history):
-#    restore tracked dotfiles. This is the dotfiles repo on purpose, not this one:
-#    step 2 already adopted this repo as the mise config.
+# 5. Restore tracked dotfiles from the dotfiles origin (UNTESTED, see note below)
 mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git
 ```
 
-On the Studio, skip step 5 and do the first-time setup below instead.
+> **Step 5 is unverified.** The [mise docs](https://mise.jdx.dev/bootstrap/from-repository.html#shared-dotfile-history)
+> say adopting a setup repository requires that `~/.config/mise`, if it is a git checkout, has that
+> same repository as its `origin`. Here it is a checkout of this repo, so step 5 may refuse. Settle
+> the right command on the Air (the first Mac to need it) and update this step.
 
-## First-time dotfiles setup (Studio only, once)
+## Dotfiles
 
 Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode = "track"`):
 `~/.config/zsh`, `~/.config/starship/starship.toml`, `~/.gitconfig`, `~/.config/git/ignore`,
-`~/.config/gh/config.yml`, `~/.config/zed/settings.json`. No `mise dot track` needed; to add a file,
-add an entry there and push. Their history syncs to the private `rckgomz/dotfiles` repo.
+`~/.config/gh/config.yml`, `~/.config/zed/settings.json`. To track another file, add an entry there
+and push (no `mise dot track`). The history watcher saves edits and syncs them to the private
+`rckgomz/dotfiles` origin. `mise dot status` shows what is tracked.
 
-```sh
-# 1. Put the shell config in place (first time only; afterwards it comes from the dotfiles origin)
-tar xzf ~/Downloads/shell-config.tgz -C ~/.config
-
-# 2. Save a first checkpoint, start the history watcher, connect the origin
-mise dot save
-mise bootstrap services apply
-mise dot origin set git@github.com:rckgomz/dotfiles.git --sync sync
-```
-
-Do **not** `mise dot track ~/.config/mise`: this repo syncs it through git.
+Do **not** track `~/.config/mise`: this repo syncs it through git.
 
 ## Shell (zsh, no Oh My Zsh)
 
@@ -158,9 +147,9 @@ Check in a Claude Code session: `echo $PATH | tr : '\n' | head -3` shows mise in
 
 Cloud envs don't adopt this config. Each project's `mise.toml` declares its tools, and
 [`cloud/setup.sh`](cloud/setup.sh) installs mise and runs `mise install` per project.
-Paste it into the environment's setup script. The environment's network policy must allow
-the hosts mise downloads from (`mise.run`, `mise-versions.jdx.dev`, and the tool download hosts);
-otherwise use the "full" network policy for those environments.
+Paste it into the environment's setup script. It installs mise from `mise.run`, or from npm
+(`@jdxcode/mise`) when that host is blocked. Tools still download from their own hosts, so the
+environment's network policy must allow them (or use the "full" policy).
 
 Secrets: on Macs, the 1Password app and its SSH agent. In cloud, a 1Password service account
 (`OP_SERVICE_ACCOUNT_TOKEN`) with fnox, only when a project needs it.

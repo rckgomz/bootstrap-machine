@@ -16,7 +16,7 @@ uv = "latest"
 bun = "latest"
 rust = "stable"
 node = "lts"
-flutter = "3.44.0-stable" # was in ~/.tool-versions (asdf leftover)
+flutter = "3.50.3-stable" # latest stable (2026-12-10); bump by hand, projects pin their own
 
 # ---------------------------------------------------------------------------
 # macOS host setup
@@ -52,7 +52,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:cocoapods" = "latest"
 # --- libraries and docs tooling ---
 "brew:librsvg" = "latest"
-"brew:libpq" = "latest" # psql, pg_dump (client only; keg-only: add $(brew --prefix libpq)/bin to PATH)
+"brew:libpq" = "latest" # psql, pg_dump (client only; keg-only: ~/.config/zsh/.zshenv adds /opt/homebrew/opt/libpq/bin to PATH)
 
 # --- apps (casks) ---
 "brew-cask:1password" = "latest"
@@ -90,7 +90,7 @@ init.defaultBranch = "main" # every `git init` (and the scaffold:* tasks) starts
 # Shell
 # ---------------------------------------------------------------------------
 # zsh lives in ~/.config/zsh (ZDOTDIR), no Oh My Zsh. This repo only points zsh there;
-# ~/.config/zsh and ~/.config/starship are tracked with `mise dot track` and synced
+# ~/.config/zsh and ~/.config/starship are tracked dotfiles (see [dotfiles] below), synced
 # through the dotfiles origin (rckgomz/dotfiles). mise shims go on PATH in
 # ~/.config/zsh/.zshenv (every shell); .zshrc runs mise activate (interactive shells),
 # so bootstrap must not write ~/.zshrc or ~/.zprofile.
