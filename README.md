@@ -29,14 +29,26 @@ ssh -T git@github.com
 # 4. Switch this checkout to SSH so you can push config changes
 git -C ~/.config/mise remote set-url origin git@github.com:rckgomz/bootstrap-machine.git
 
-# 5. Restore tracked dotfiles from the dotfiles origin (UNTESTED, see note below)
-mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git
+# 5. Restore tracked dotfiles from the dotfiles origin (see the note below for why .git moves aside)
+mv ~/.config/mise/.git ~/.config/mise-git.aside
+mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git --replace-history --take-remote-all --dry-run
+mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git --replace-history --take-remote-all --yes
+mv ~/.config/mise-git.aside ~/.config/mise/.git
+git -C ~/.config/mise status   # only config.local.toml (gitignored) should be new
+mise dot status                # origin connected, no conflicts
 ```
 
-> **Step 5 is unverified.** The [mise docs](https://mise.jdx.dev/bootstrap/from-repository.html#shared-dotfile-history)
-> say adopting a setup repository requires that `~/.config/mise`, if it is a git checkout, has that
-> same repository as its `origin`. Here it is a checkout of this repo, so step 5 may refuse. Settle
-> the right command on the Air (the first Mac to need it) and update this step.
+> **Why step 5 hides `.git`.** `mise bootstrap --adopt <setup repo>` refuses when `~/.config/mise`
+> is a git checkout whose `origin` is a different repository
+> ([docs](https://mise.jdx.dev/bootstrap/from-repository.html#shared-dotfile-history)), and
+> `mise dot origin set` on a machine that already saved checkpoints of its own files fails with
+> "local and origin histories are unrelated"
+> ([docs](https://mise.jdx.dev/dotfiles/sync.html#resolve-unrelated-histories)). The guard only
+> checks that `~/.config/mise/.git` exists, and the dotfiles origin holds only `home/` paths, so
+> the checkout itself is never written. `--replace-history` drops this Mac's own local checkpoints
+> (the replaced file versions are saved first, so `mise dot undo` restores them) and
+> `--take-remote-all` takes the shared version of every file that differs. Add
+> `--keep-local <path>` for any file to keep as it is on this Mac. Put `.git` back right after.
 
 ## Dotfiles
 
