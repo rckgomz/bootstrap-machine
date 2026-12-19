@@ -185,6 +185,14 @@ d64 = "base64 --decode"
 source = "claude/settings.json"
 merge = true
 
+# Claude desktop app preferences shared by both Macs (dictation shortcut, Cowork browser and
+# web search, scheduled tasks, keep-awake, Code tab editor and PR defaults). The app writes the
+# rest of this file itself: device ids, folder grants, permission modes and internal flags stay
+# per machine. Quit the app before the first apply on a Mac so it doesn't overwrite the keys.
+[dotfiles."~/Library/Application Support/Claude/claude_desktop_config.json/mise"]
+source = "claude/desktop.json"
+merge = true
+
 # mise's built-in `mise` skill (docs for the installed mise version, config rules) linked
 # into ~/.claude/skills, where Claude Code finds it in every project. Global only:
 # skills.auto_sync stays off so mise never writes skill links into project checkouts.

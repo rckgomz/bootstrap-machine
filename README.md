@@ -160,6 +160,12 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
 - **Never synced:** `~/.claude.json` (OAuth and app state, user MCP servers), `.credentials.json`,
   `history.jsonl`, `projects/` (sessions, per-project memory). Connectors and synced skills/plugins
   follow the claude.ai account on their own.
+- **Desktop app.** A second merge entry sets the desktop app's shared preferences in
+  `~/Library/Application Support/Claude/claude_desktop_config.json` (keys in
+  [`claude/desktop.json`](claude/desktop.json)): dictation shortcut, Cowork browser and web search,
+  scheduled tasks, keep-awake, Remote Control defaults, and the Code tab's editor (Zed) and PR
+  defaults. Device ids, folder grants, permission modes and the app's internal flags stay per
+  machine. Quit the app before the first `mb` on a new Mac.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
   built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
 - **No MCP server.** `mise mcp` exposes tools, tasks and env to clients without a shell. Claude Code

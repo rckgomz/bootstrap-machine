@@ -1,0 +1,22 @@
+{
+  "coworkUserFilesPath": "/Users/erryk/Documents/Claude",
+  "preferences": {
+    "quickEntryDictationShortcut": "capslock",
+    "coworkPreferredBrowser": "built_in",
+    "coworkBrowserToolsEnabled": true,
+    "coworkWebSearchEnabled": true,
+    "coworkScheduledTasksEnabled": true,
+    "ccdScheduledTasksEnabled": true,
+    "dockBounceEnabled": true,
+    "keepAwakeEnabled": true,
+    "askWhereToSaveDownloads": true,
+    "ccAutoArchiveOnPrClose": true,
+    "ccRemoteControlDefaultEnabled": true,
+    "remoteControlStayReachable": true,
+    "epitaxyPrefs": {
+      "claude-code-preferred-editor": "zed",
+      "cc-landing-worktree-enabled": true,
+      "epitaxy-pr-create-mode": "create"
+    }
+  }
+}
