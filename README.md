@@ -36,6 +36,7 @@ mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git --replace-history --t
 mv ~/.config/mise-git.aside ~/.config/mise/.git
 git -C ~/.config/mise status   # only config.local.toml (gitignored) should be new
 mise dot status                # origin connected, no conflicts
+exec zsh -l                    # new shell: picks up ZDOTDIR, mise activate and the mb/mbd aliases
 ```
 
 > **Why step 5 hides `.git`.** `mise bootstrap --adopt <setup repo>` refuses when `~/.config/mise`
