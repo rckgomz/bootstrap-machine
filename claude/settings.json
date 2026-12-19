@@ -6,10 +6,7 @@
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
-    "grafana-mcp@claude-plugins-official": false
+    "context7@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "railway-skills": {

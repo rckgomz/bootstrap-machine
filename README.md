@@ -153,8 +153,8 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   `alwaysThinkingEnabled`, `tui`, the notification flags, `enabledPlugins` and
   `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
   enabled there; it is only turned off everywhere if `claude/settings.json` sets it to `false`.
-  Project-only plugins (grafana-mcp) are set to `false` here and enabled in that project's
-  `.claude/settings.json`, which wins over the user file.
+  Only plugins wanted in every project belong here (context7). Stack-specific ones (superpowers,
+  gopls-lsp, grafana-mcp, ...) are enabled in each project's `.claude/settings.json`.
   Keys left out on purpose: `statusLine`, `permissions`, `skipDangerousModePermissionPrompt`,
   `modelSettings` (Claude Code writes it), and everything in `settings.local.json`.
 - **Never synced:** `~/.claude.json` (OAuth and app state, user MCP servers), `.credentials.json`,
