@@ -9,20 +9,13 @@
     "superpowers@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
-    "grafana-mcp@claude-plugins-official": true,
-    "warp@claude-code-warp": true
+    "grafana-mcp@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
     "railway-skills": {
       "source": {
         "source": "github",
         "repo": "railwayapp/railway-skills"
-      }
-    },
-    "claude-code-warp": {
-      "source": {
-        "source": "github",
-        "repo": "warpdotdev/claude-code-warp"
       }
     }
   },
