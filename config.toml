@@ -175,8 +175,10 @@ d64 = "base64 --decode"
 # Claude Code runs each command in a non-interactive zsh, where .zshrc skips `mise activate`
 # and only the shims from .zshenv apply. A SessionStart hook makes Claude Code source
 # `mise hook-env` before every command, so it gets the project's tools AND [env], and
-# follows `cd` between projects. merge = true owns only the keys in claude/settings.json;
-# everything else Claude Code writes to ~/.claude/settings.json stays its own.
+# follows `cd` between projects. The same file also carries the settings shared by every Mac
+# (model, effort, thinking, TUI, notifications, enabled plugins, extra marketplaces).
+# merge = true owns only the keys in claude/settings.json; everything else Claude Code writes
+# to ~/.claude/settings.json stays its own (statusLine, permissions, modelSettings, ...).
 # Note: arrays are replaced, so this owns the whole hooks.SessionStart list: keep every
 # SessionStart hook there (Rex's included), or the next apply drops it.
 [dotfiles."~/.claude/settings.json/mise"]

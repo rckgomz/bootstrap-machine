@@ -149,6 +149,15 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   owning the rest of the file). It makes Claude Code run `mise hook-env -s zsh` before each command,
   so the agent gets the project's tool versions and `[env]`, and follows `cd` between projects,
   without `mise x --`. Restart Claude Code sessions after the first `mb`.
+- **Shared settings.** The same merge entry sets what both Macs share: `model`, `effortLevel`,
+  `alwaysThinkingEnabled`, `tui`, the notification flags, `enabledPlugins` and
+  `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
+  enabled there; it is only turned off everywhere if `claude/settings.json` sets it to `false`.
+  Keys left out on purpose: `statusLine`, `permissions`, `skipDangerousModePermissionPrompt`,
+  `modelSettings` (Claude Code writes it), and everything in `settings.local.json`.
+- **Never synced:** `~/.claude.json` (OAuth and app state, user MCP servers), `.credentials.json`,
+  `history.jsonl`, `projects/` (sessions, per-project memory). Connectors and synced skills/plugins
+  follow the claude.ai account on their own.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
   built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
 - **No MCP server.** `mise mcp` exposes tools, tasks and env to clients without a shell. Claude Code
