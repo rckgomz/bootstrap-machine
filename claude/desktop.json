@@ -17,6 +17,9 @@
       "claude-code-preferred-editor": "zed",
       "cc-landing-worktree-enabled": true,
       "epitaxy-pr-create-mode": "create"
-    }
+    },
+    "sidebarMode": "epitaxy",
+    "launchPreviewStorage": "shared",
+    "chicagoEnabled": true
   }
 }
