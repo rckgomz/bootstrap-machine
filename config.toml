@@ -116,8 +116,8 @@ EnableTiledWindowMargins = false
 # Only the choices worth sharing; window frames, servers and update state stay per Mac.
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
-darkThemeID = "merino-dark"
-lightThemeID = "merino-light"
+"Workspace.darkThemeID" = "merino-dark"
+"Workspace.lightThemeID" = "merino-light"
 
 # Security state mise can check but not set (needs a password): `mise bootstrap` fails with
 # the fix if a Mac drifts. Power (pmset) is per Mac, so it is NOT here: put it in
