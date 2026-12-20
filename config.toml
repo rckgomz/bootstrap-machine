@@ -17,6 +17,7 @@ bun = "latest"
 rust = "stable"
 node = "lts"
 flutter = "3.50.3-stable" # latest stable (2026-12-10); bump by hand, projects pin their own
+fnox = "latest" # secrets: resolves references to 1Password (see fnox/config.toml)
 
 # ---------------------------------------------------------------------------
 # macOS host setup
@@ -185,13 +186,18 @@ d64 = "base64 --decode"
 source = "claude/settings.json"
 merge = true
 
-# User-scope MCP servers in ~/.claude.json (Claude Code's own state file: merge owns only
-# mcpServers.<name>). Keys come from 1Password at connection time through
-# claude/mcp-headers.sh (headersHelper), so this file and ~/.claude.json hold no secrets.
-# Project-only servers stay in each project's .mcp.json.
+# Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
+# a few global preferences and the user-scope MCP servers. MCP keys come from fnox (1Password
+# vault "Dev") at connection time through claude/mcp-headers.sh (headersHelper), so this repo
+# and ~/.claude.json hold no secrets. Project-only servers stay in each project's .mcp.json.
 [dotfiles."~/.claude.json/mise"]
-source = "claude/mcp.json"
+source = "claude/claude.json"
 merge = true
+
+# fnox global config: references to 1Password items, no values.
+[dotfiles."~/.config/fnox/config.toml"]
+source = "fnox/config.toml"
+mode = "symlink"
 
 # Claude desktop app preferences shared by both Macs (dictation shortcut, Cowork browser and
 # web search, scheduled tasks, keep-awake, Code tab editor and PR defaults). The app writes the

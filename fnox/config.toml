@@ -1,0 +1,12 @@
+# Global fnox config, linked to ~/.config/fnox/config.toml by config.toml [dotfiles].
+# Only references live here: every value is read from 1Password (vault "Dev") when asked for.
+# Items are API Credential items; "<item>/credential" is the item's credential field.
+# Check with: fnox provider test op && fnox list
+
+[providers.op]
+type = "1password"
+vault = "Dev"
+
+[secrets]
+STITCH_API_KEY = { provider = "op", value = "Stitch API key/credential" }
+RENDER_API_KEY = { provider = "op", value = "Render API key/credential" }

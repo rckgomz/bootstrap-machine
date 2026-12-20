@@ -1,4 +1,7 @@
 {
+  "autoConnectIde": true,
+  "autoUpdates": false,
+  "showSpinnerTree": false,
   "mcpServers": {
     "stitch": {
       "type": "http",
