@@ -59,6 +59,18 @@ Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode 
 and push (no `mise dot track`). The history watcher saves edits and syncs them to the private
 `rckgomz/dotfiles` origin. `mise dot status` shows what is tracked.
 
+Spaceman's `~/Library/Application Support/Spaceman/config.toml` is tracked with a
+[machine variant](https://mise.jdx.dev/dotfiles/history.html#machine-variants): each Mac keeps
+its own version (Studio multi-monitor, Air single screen) and sync never copies one onto the
+other. Name each Mac's stream once in its `~/.config/mise/config.local.toml` (not committed):
+
+```toml
+[history]
+machine = "studio" # "air" on the MacBook Air
+```
+
+`mise dot history --path "~/Library/Application Support/Spaceman/config.toml"` shows that Mac's versions.
+
 Do **not** track `~/.config/mise`: this repo syncs it through git.
 
 ## Shell (zsh, no Oh My Zsh)

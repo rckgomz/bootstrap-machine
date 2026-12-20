@@ -240,6 +240,14 @@ mode = "track" # NOT hosts.yml: that one holds the gh auth token
 [dotfiles."~/.config/zed/settings.json"]
 mode = "track"
 
+# Spaceman (tiling WM) rewrites this file from its Settings, so it is tracked, not deployed.
+# One version per Mac: the Studio maps workspaces across several displays, the Air has one
+# screen. Sync never applies one Mac's version on the other. Stream names (studio, air) come
+# from [history] machine in each Mac's config.local.toml.
+[dotfiles."~/Library/Application Support/Spaceman/config.toml"]
+mode = "track"
+variants = [{ machine = true }]
+
 [bootstrap.services.mise-history]
 builtin = "history-watch"
 
