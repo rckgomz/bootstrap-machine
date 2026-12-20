@@ -166,6 +166,13 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   scheduled tasks, keep-awake, Remote Control defaults, and the Code tab's editor (Zed) and PR
   defaults. Device ids, folder grants, permission modes and the app's internal flags stay per
   machine. Quit the app before the first `mb` on a new Mac.
+- **MCP servers and secrets.** A merge entry declares the user-scope MCP servers in
+  `~/.claude.json` ([`claude/mcp.json`](claude/mcp.json)). Servers that need a key use
+  `headersHelper`: [`claude/mcp-headers.sh`](claude/mcp-headers.sh) runs `op read` when Claude Code
+  connects and prints the header, so no key is stored on disk. Keys live in the 1Password **Dev**
+  vault as API Credential items (field `credential`): `Stitch API key`, `Render API key`. To add
+  one: create the item in Dev, add a `case` line to the script, and add the server to
+  `claude/mcp.json` (or the project's `.mcp.json`) with the same `headersHelper`.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
   built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
 - **No MCP server.** `mise mcp` exposes tools, tasks and env to clients without a shell. Claude Code

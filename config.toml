@@ -185,6 +185,14 @@ d64 = "base64 --decode"
 source = "claude/settings.json"
 merge = true
 
+# User-scope MCP servers in ~/.claude.json (Claude Code's own state file: merge owns only
+# mcpServers.<name>). Keys come from 1Password at connection time through
+# claude/mcp-headers.sh (headersHelper), so this file and ~/.claude.json hold no secrets.
+# Project-only servers stay in each project's .mcp.json.
+[dotfiles."~/.claude.json/mise"]
+source = "claude/mcp.json"
+merge = true
+
 # Claude desktop app preferences shared by both Macs (dictation shortcut, Cowork browser and
 # web search, scheduled tasks, keep-awake, Code tab editor and PR defaults). The app writes the
 # rest of this file itself: device ids, folder grants, permission modes and internal flags stay
