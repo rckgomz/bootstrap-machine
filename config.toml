@@ -144,10 +144,12 @@ hostname = "ericks-macbook-air"
 user = "erryk"
 
 # Who may log in to each Mac: the 1Password "SSH: Mac to Mac" key in the Dev vault (public half;
-# the private key stays in 1Password). Separate from the GitHub key so each can be revoked alone. "ensure" keeps other lines; switch to "exact" once no Mac uses a file key, so the
-# old ones are removed (mise backs the file up first).
+# the private key stays in 1Password). Separate from the GitHub key so each can be revoked alone.
+# "exact": this is the ONLY key that may log in; any other line is removed (mise backs the file
+# up first). Apply it at the Mac, not over SSH: mise refuses exact mode when it could lock out
+# the session it runs in.
 [bootstrap.ssh.authorized_keys.erryk]
-mode = "ensure"
+mode = "exact"
 keys = [
   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL4WakwNwL1iUU5mHGnivg6l4RtSKR76oAtZ7MCstVm3 SSH: Mac to Mac",
 ]

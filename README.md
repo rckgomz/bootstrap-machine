@@ -88,7 +88,7 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
 
 **SSH between the Macs**: `ssh studio` / `ssh air` go over Tailscale, and both Macs trust the
 1Password "SSH: Mac to Mac" key in `authorized_keys` (`[bootstrap.ssh]`). Turn on Remote Login on each Mac.
-Once neither Mac has a key file in `~/.ssh`, switch `authorized_keys` to `mode = "exact"`.
+`authorized_keys` is in exact mode: only that key may log in. Apply it at the Mac, not over SSH.
 
 Preview just this part with `mise bootstrap macos defaults apply --dry-run`. Power settings differ
 per Mac (desktop vs laptop), so they go in that Mac's `config.local.toml`, for example on the Studio:
