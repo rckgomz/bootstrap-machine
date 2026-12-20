@@ -17,6 +17,7 @@ bun = "latest"
 rust = "stable"
 node = "lts"
 flutter = "3.50.3-stable" # latest stable (2026-12-10); bump by hand, projects pin their own
+fnox = "latest" # secrets: resolves references to 1Password (see fnox/config.toml)
 
 # ---------------------------------------------------------------------------
 # macOS host setup
@@ -175,13 +176,37 @@ d64 = "base64 --decode"
 # Claude Code runs each command in a non-interactive zsh, where .zshrc skips `mise activate`
 # and only the shims from .zshenv apply. A SessionStart hook makes Claude Code source
 # `mise hook-env` before every command, so it gets the project's tools AND [env], and
-# follows `cd` between projects. merge = true owns only the keys in claude/settings.json;
-# everything else Claude Code writes to ~/.claude/settings.json stays its own.
+# follows `cd` between projects. The same file also carries the settings shared by every Mac
+# (model, effort, thinking, TUI, notifications, enabled plugins, extra marketplaces).
+# merge = true owns only the keys in claude/settings.json; everything else Claude Code writes
+# to ~/.claude/settings.json stays its own (statusLine, permissions, modelSettings, ...).
 # Note: arrays are replaced, so this owns the whole hooks.SessionStart list: keep every
 # SessionStart hook there (Rex's included), or the next apply drops it.
 [dotfiles."~/.claude/settings.json/mise"]
 source = "claude/settings.json"
 merge = true
+
+# Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
+# a few global preferences and the user-scope MCP servers. Never put a key here: a server that
+# needs one reads it from fnox (1Password vault "Dev") at connection time, for example through
+# a headersHelper script. Project-only servers stay in each project's .mcp.json.
+[dotfiles."~/.claude.json/mise"]
+source = "claude/claude.json"
+merge = true
+
+# fnox global config: references to 1Password items, no values.
+[dotfiles."~/.config/fnox/config.toml"]
+source = "fnox/config.toml"
+mode = "symlink"
+
+# Claude desktop app preferences shared by both Macs (dictation shortcut, Cowork browser and
+# web search, scheduled tasks, keep-awake, Code tab editor and PR defaults). The app writes the
+# rest of this file itself: device ids, folder grants, permission modes and internal flags stay
+# per machine. Quit the app before the first apply on a Mac so it doesn't overwrite the keys.
+[dotfiles."~/Library/Application Support/Claude/claude_desktop_config.json/mise"]
+source = "claude/desktop.json"
+merge = true
+template = "tera" # {{ env.HOME }} in coworkUserFilesPath, so no home path is hardcoded
 
 # mise's built-in `mise` skill (docs for the installed mise version, config rules) linked
 # into ~/.claude/skills, where Claude Code finds it in every project. Global only:
