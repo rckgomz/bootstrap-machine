@@ -73,6 +73,31 @@ machine = "studio" # "air" on the MacBook Air
 
 Do **not** track `~/.config/mise`: this repo syncs it through git.
 
+## macOS settings
+
+`config.toml` declares the parts of the Mac that both Macs share, taken from the Studio:
+
+- **Login items** (`[bootstrap.settings.macos.login_items]`): 1Password, Spaceman, Rex, Tailscale,
+  Claude, Notion, Notion Calendar. Additive, so apps that register themselves stay. GUI apps go
+  here, not in launchd agents.
+- **Defaults**: Finder path bar, status bar and list view; dark mode; full keyboard navigation;
+  macOS edge-drag tiling off (Spaceman tiles); Rex's SSH agent (1Password) and themes. Rex keeps
+  its settings in the `com.superlogical.rex` prefs domain, so there is no Rex dotfile to track.
+- **Host checks** (`[bootstrap.settings.macos.expect]`): FileVault on, no automatic login, password
+  after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
+
+**SSH between the Macs**: `ssh studio` / `ssh air` go over Tailscale, and both Macs trust the
+1Password "SSH: Mac to Mac" key in `authorized_keys` (`[bootstrap.ssh]`). Turn on Remote Login on each Mac.
+Once neither Mac has a key file in `~/.ssh`, switch `authorized_keys` to `mode = "exact"`.
+
+Preview just this part with `mise bootstrap macos defaults apply --dry-run`. Power settings differ
+per Mac (desktop vs laptop), so they go in that Mac's `config.local.toml`, for example on the Studio:
+
+```toml
+[bootstrap.settings.macos.power]
+autorestart = true # come back after a power cut (Remote Control, scheduled tasks)
+```
+
 ## Shell (zsh, no Oh My Zsh)
 
 - `~/.zshenv` gets one managed block from this repo that sets `ZDOTDIR=~/.config/zsh`.
