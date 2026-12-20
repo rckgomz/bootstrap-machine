@@ -55,7 +55,7 @@ exec zsh -l                    # new shell: picks up ZDOTDIR, mise activate and 
 
 Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode = "track"`):
 `~/.config/zsh`, `~/.config/starship/starship.toml`, `~/.gitconfig`, `~/.config/git/ignore`,
-`~/.config/gh/config.yml`, `~/.config/zed/settings.json`. To track another file, add an entry there
+`~/.config/gh/config.yml`, `~/.config/zed/settings.json`, `~/.config/1Password/ssh/agent.toml`. To track another file, add an entry there
 and push (no `mise dot track`). The history watcher saves edits and syncs them to the private
 `rckgomz/dotfiles` origin. `mise dot status` shows what is tracked.
 
@@ -108,6 +108,62 @@ project's `mise.toml` when you `cd` into a cloned repo, which can run code from 
 
 Adding a brew app: add a `brew-cask:` line to `config.toml`, run `mb`, commit, and push.
 The other Mac picks it up on its next `mb`.
+
+## Commit signing (1Password SSH key)
+
+Every commit and tag on both Macs is signed with **one SSH key shared by both Macs**, kept in
+1Password (item "Git signing"). `[bootstrap.settings.git]` in `config.toml` sets `gpg.format = ssh`,
+`gpg.ssh.program` (1Password's `op-ssh-sign`), `user.signingkey` (public key) and
+`commit.gpgsign` / `tag.gpgsign`. The private key never touches disk: git asks 1Password to sign,
+which needs the app unlocked (Touch ID). [`git/allowed_signers`](git/allowed_signers) (linked to
+`~/.config/git/allowed_signers`) lets `git log --show-signature` verify locally.
+
+Why one key and not one per Mac: 1Password syncs every key in the vault to every device, so a
+per-Mac key would not keep a compromised, unlocked Mac away from the other one. The real
+boundary is the 1Password account, and that is where you cut a lost Mac off.
+
+One-time setup (already done if `user.signingkey` in `config.toml` is a real key):
+
+1. 1Password > New Item > SSH Key > Generate (Ed25519), name it "Git signing". A separate key from
+   the SSH auth key, so either can be rotated alone. The SSH agent only offers keys from the
+   Private vault unless `~/.config/1Password/ssh/agent.toml` (tracked) lists other vaults or
+   items: if `ssh -T git@github.com` says "Permission denied", check that file.
+2. Copy its public key into `user.signingkey` in `config.toml` and into `git/allowed_signers`.
+3. GitHub > Settings > SSH and GPG keys > New SSH key, **Key type: Signing Key**, paste the public key.
+4. `mbd`, then `mb`, on each Mac.
+
+Check it on a Mac:
+
+```sh
+cd "$(mktemp -d)" && git init -q && git commit --allow-empty -m test   # Touch ID prompt
+git log --show-signature -1                    # Good "git" signature
+mise bootstrap settings status git             # no drift
+```
+
+and push a commit to a branch: GitHub shows it as **Verified**.
+
+**Claude Code.** Commits Claude Code makes on a Mac (desktop app or CLI) go through the same git
+config, so they are signed too: 1Password shows its Touch ID prompt and the commit waits for it.
+When nobody is at the Mac (a Remote Control or scheduled run), the prompt times out and the commit
+fails, so approve it or rerun when you are back. Commits from Claude Cloud envs are unsigned (the
+cloud doesn't adopt this config and has no 1Password). **Squash-merge** their PRs: GitHub signs the
+squash commit with its own key, so `main` still only gets Verified commits.
+
+### Stolen or compromised Mac
+
+Do these in order, from another device:
+
+1. **Cut off 1Password.** On 1Password.com, open your account's list of authorized devices and deauthorize the Mac.
+   Change the 1Password account password (and the Secret Key if the Mac could have exposed it).
+   From here on the Mac can't sign, SSH or read secrets, even if it was left unlocked.
+2. **GitHub.** Settings > Sessions: sign the Mac out. Settings > SSH and GPG keys: delete the
+   signing key and the SSH auth key. Revoke the `GH_TOKEN` in 1Password's Dev vault (fnox) and
+   make a new one. Old commits keep their Verified badge: GitHub records it at push time.
+3. **Rotate the signing key.** Generate a new SSH key in 1Password, put its public key in
+   `user.signingkey` and `git/allowed_signers` (keep the old line in `allowed_signers` if you still
+   want old commits to verify locally), add it on GitHub as a Signing Key, commit, then `mb` on the
+   remaining Mac. Rotate the SSH auth key the same way and add it on GitHub as an Authentication Key.
+4. Lock or erase the Mac from Find My (iCloud.com).
 
 ## New project (scaffold tasks)
 

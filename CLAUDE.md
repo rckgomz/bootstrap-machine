@@ -29,6 +29,7 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
   packages to mise. Writes a marker so it never runs twice without `--force`.
 - `cloud/setup.sh`: setup script for Claude Cloud envs (Linux). Cloud does **not** adopt this
   config; it installs mise and runs `mise install` per project `mise.toml`.
+- `git/allowed_signers`: public signing key(s) for local signature checks (linked to `~/.config/git/allowed_signers`).
 - `claude/settings.json`: keys merged into `~/.claude/settings.json` (mise `hook-env` SessionStart
   hook for Claude Code). Merge entry, so Claude Code keeps the rest of that file.
 - `.gitignore`: `*.local.toml` (machine-only overrides), never committed.
