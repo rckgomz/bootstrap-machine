@@ -132,6 +132,25 @@ screen_lock = true
 [bootstrap.ssh.config."*"]
 identity_agent = "1password"
 
+# Mac to Mac over Tailscale (MagicDNS short names): `ssh studio`, `ssh air`. Remote Login must be
+# on (System Settings > General > Sharing). 1Password approves on the Mac whose agent signs.
+[bootstrap.ssh.config.studio]
+hostname = "ericks-mac-studio"
+user = "erryk"
+
+[bootstrap.ssh.config.air]
+hostname = "ericks-macbook-air"
+user = "erryk"
+
+# Who may log in to each Mac: the 1Password "Git: Auth Key" (public half; the private key stays
+# in 1Password). "ensure" keeps other lines; switch to "exact" once no Mac uses a file key, so the
+# old ones are removed (mise backs the file up first).
+[bootstrap.ssh.authorized_keys.erryk]
+mode = "ensure"
+keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGH2f7ZVYwQhcSM75tOQwHpaBQyjOKaxml9EFq9NDJ8T Git: Auth Key",
+]
+
 # ---------------------------------------------------------------------------
 # Git (global keys; mise writes only these, the rest of ~/.gitconfig is the tracked dotfile)
 # ---------------------------------------------------------------------------

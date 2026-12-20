@@ -74,6 +74,10 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
 - **Host checks** (`[bootstrap.settings.macos.expect]`): FileVault on, no automatic login, password
   after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
 
+**SSH between the Macs**: `ssh studio` / `ssh air` go over Tailscale, and both Macs trust the
+1Password "Git: Auth Key" in `authorized_keys` (`[bootstrap.ssh]`). Turn on Remote Login on each Mac.
+Once neither Mac has a key file in `~/.ssh`, switch `authorized_keys` to `mode = "exact"`.
+
 Preview just this part with `mise bootstrap macos defaults apply --dry-run`. Power settings differ
 per Mac (desktop vs laptop), so they go in that Mac's `config.local.toml`, for example on the Studio:
 
