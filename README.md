@@ -166,15 +166,15 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   scheduled tasks, keep-awake, Remote Control defaults, and the Code tab's editor (Zed) and PR
   defaults. Device ids, folder grants, permission modes and the app's internal flags stay per
   machine. Quit the app before the first `mb` on a new Mac.
-- **`~/.claude.json` and secrets.** A merge entry sets a few global preferences (`autoConnectIde`,
+- **`~/.claude.json`.** A merge entry sets a few global preferences (`autoConnectIde`,
   `autoUpdates`, `showSpinnerTree`) and the user-scope MCP servers in `~/.claude.json`
-  ([`claude/claude.json`](claude/claude.json)); the rest is Claude Code's own state. Servers that
-  need a key use `headersHelper`: [`claude/mcp-headers.sh`](claude/mcp-headers.sh) runs
-  `fnox get` when Claude Code connects. fnox's global config ([`fnox/config.toml`](fnox/config.toml),
-  linked to `~/.config/fnox/config.toml`) maps each name to an API Credential item in the
-  1Password **Dev** vault, so no key is stored on disk. To add a key: create the item in Dev, add
-  it to `fnox/config.toml`, add a `case` line to the script, and declare the server in
-  `claude/claude.json` (or the project's `.mcp.json`) with the same `headersHelper`.
+  ([`claude/claude.json`](claude/claude.json)); the rest is Claude Code's own state. No keys go
+  in it.
+- **Secrets (fnox + 1Password).** fnox's global config ([`fnox/config.toml`](fnox/config.toml),
+  linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
+  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. Use a secret only where
+  it is needed (`fnox exec -- <command>`, `fnox get GH_TOKEN`) rather than exporting it into
+  every shell. To add one: create the item in Dev and add a line under `[secrets]`.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
   built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
 - **No MCP server.** `mise mcp` exposes tools, tasks and env to clients without a shell. Claude Code

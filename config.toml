@@ -187,9 +187,9 @@ source = "claude/settings.json"
 merge = true
 
 # Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
-# a few global preferences and the user-scope MCP servers. MCP keys come from fnox (1Password
-# vault "Dev") at connection time through claude/mcp-headers.sh (headersHelper), so this repo
-# and ~/.claude.json hold no secrets. Project-only servers stay in each project's .mcp.json.
+# a few global preferences and the user-scope MCP servers. Never put a key here: a server that
+# needs one reads it from fnox (1Password vault "Dev") at connection time, for example through
+# a headersHelper script. Project-only servers stay in each project's .mcp.json.
 [dotfiles."~/.claude.json/mise"]
 source = "claude/claude.json"
 merge = true
