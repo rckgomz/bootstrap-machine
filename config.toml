@@ -217,12 +217,6 @@ global_dirs = [".claude/skills"]
 [bootstrap.hooks]
 post-tools = "mise skills sync --global" # idempotent: relinks only what changed
 
-# gh uses the GH_TOKEN from 1Password. `final` runs after tools, so fnox is installed. The
-# script skips (exit 0) until 1Password is signed in, so a fresh Mac never stalls on it.
-[bootstrap.hooks.final]
-description = "Log gh in with GH_TOKEN from 1Password (skips until signed in)"
-run = 'sh "$HOME/.config/mise/scripts/gh-login.sh"'
-
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
 # Declared here so every Mac tracks the same set; the watcher saves edits and
