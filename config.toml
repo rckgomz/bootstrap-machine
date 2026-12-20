@@ -72,6 +72,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:grammarly-desktop" = "latest"
 "brew-cask:whatsapp" = "latest"
 "brew-cask:anydesk" = "latest"
+"brew-cask:anomalyco/tap/spaceman" = "latest" # Anomaly's tiling window manager (anoma.ly/spaceman); bare `spaceman` is a different app
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-fira-mono-nerd-font" = "latest"
 
