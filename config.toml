@@ -95,7 +95,7 @@ init.defaultBranch = "main" # every `git init` (and the scaffold:* tasks) starts
 gpg.format = "ssh"
 gpg.ssh.program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
 gpg.ssh.allowedSignersFile = "~/.config/git/allowed_signers" # lets `git log --show-signature` verify locally
-user.signingkey = "ssh-ed25519 REPLACE_WITH_PUBLIC_KEY"
+user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHTumHYBPVJ3VDl5RnllnmusJ9BbIToDRGhycL8NDKoh"
 commit.gpgsign = true
 tag.gpgsign = true
 
@@ -256,6 +256,9 @@ mode = "track" # NOT hosts.yml: that one holds the gh auth token
 
 [dotfiles."~/.config/zed/settings.json"]
 mode = "track"
+
+[dotfiles."~/.config/1Password/ssh/agent.toml"]
+mode = "track" # which vaults/items the 1Password SSH agent offers (names only, no keys)
 
 [bootstrap.services.mise-history]
 builtin = "history-watch"

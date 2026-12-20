@@ -55,7 +55,7 @@ exec zsh -l                    # new shell: picks up ZDOTDIR, mise activate and 
 
 Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode = "track"`):
 `~/.config/zsh`, `~/.config/starship/starship.toml`, `~/.gitconfig`, `~/.config/git/ignore`,
-`~/.config/gh/config.yml`, `~/.config/zed/settings.json`. To track another file, add an entry there
+`~/.config/gh/config.yml`, `~/.config/zed/settings.json`, `~/.config/1Password/ssh/agent.toml`. To track another file, add an entry there
 and push (no `mise dot track`). The history watcher saves edits and syncs them to the private
 `rckgomz/dotfiles` origin. `mise dot status` shows what is tracked.
 
@@ -125,7 +125,9 @@ boundary is the 1Password account, and that is where you cut a lost Mac off.
 One-time setup (already done if `user.signingkey` in `config.toml` is a real key):
 
 1. 1Password > New Item > SSH Key > Generate (Ed25519), name it "Git signing". A separate key from
-   the SSH auth key, so either can be rotated alone.
+   the SSH auth key, so either can be rotated alone. The SSH agent only offers keys from the
+   Private vault unless `~/.config/1Password/ssh/agent.toml` (tracked) lists other vaults or
+   items: if `ssh -T git@github.com` says "Permission denied", check that file.
 2. Copy its public key into `user.signingkey` in `config.toml` and into `git/allowed_signers`.
 3. GitHub > Settings > SSH and GPG keys > New SSH key, **Key type: Signing Key**, paste the public key.
 4. `mbd`, then `mb`, on each Mac.
