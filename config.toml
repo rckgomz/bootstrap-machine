@@ -76,6 +76,57 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:font-fira-mono-nerd-font" = "latest"
 
 # ---------------------------------------------------------------------------
+# macOS settings (both Macs). Taken from the Studio on 2026-12-20: only values it sets that
+# differ from macOS defaults, so a fresh Mac ends up like the Studio. https://mise.jdx.dev/bootstrap/macos-defaults.html
+# Dock/Finder/menu bar read some of these only at start: `killall Dock Finder SystemUIServer`.
+# ---------------------------------------------------------------------------
+# Apps that open at login. GUI apps go here, not in [bootstrap.macos.launchd.agents]
+# (LaunchAgents are for background programs). Additive: apps that register themselves
+# (Dia, Puente, ...) stay as they are. Every app must be a cask above.
+[bootstrap.settings.macos.login_items]
+apps = [
+  "/Applications/1Password.app", # SSH agent and commit signing need it running
+  "/Applications/Spaceman.app",  # tiling WM (cask anomalyco/tap/spaceman)
+  "/Applications/Rex.app",
+  "/Applications/Tailscale.app",
+  "/Applications/Claude.app",    # keeps Remote Control and scheduled tasks reachable
+  "/Applications/Notion.app",
+  "/Applications/Notion Calendar.app",
+]
+
+[bootstrap.settings.macos.finder]
+show_pathbar = true
+show_status_bar = true
+preferred_view_style = "list"
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyle = "Dark"
+AppleKeyboardUIMode = 2 # Tab moves focus between all controls (keyboard navigation)
+
+# macOS window tiling off: Spaceman does the tiling, and edge-drag tiling fights it.
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+EnableTilingByEdgeDrag = false
+EnableTopTilingByEdgeDrag = false
+EnableTilingOptionAccelerator = false
+EnableTiledWindowMargins = false
+
+# Rex keeps its settings in this prefs domain (there is no ~/.config/rex, and
+# ~/Library/Application Support/rex is state, sockets and keys: never track it).
+# Only the choices worth sharing; window frames, servers and update state stay per Mac.
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+"Workspace.sshAgentChoice" = "1password"
+darkThemeID = "merino-dark"
+lightThemeID = "merino-light"
+
+# Security state mise can check but not set (needs a password): `mise bootstrap` fails with
+# the fix if a Mac drifts. Power (pmset) is per Mac, so it is NOT here: put it in
+# config.local.toml (Studio and Air differ: desktop vs laptop). https://mise.jdx.dev/bootstrap/macos-host.html
+[bootstrap.settings.macos.expect]
+filevault = true
+auto_login = false
+screen_lock = true
+
+# ---------------------------------------------------------------------------
 # SSH through the 1Password agent (sign in to 1Password and enable its SSH agent once)
 # ---------------------------------------------------------------------------
 [bootstrap.ssh.config."*"]

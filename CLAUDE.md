@@ -20,7 +20,8 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 
 - `config.toml`: the whole Mac setup, in this order: `[tools]`, `[bootstrap.macos]`,
   `[bootstrap.brew]`, `[bootstrap.packages]` (grouped by comment headers: general CLIs,
-  cloud/deploy, build/CI, libraries, apps), `[bootstrap.ssh]`, `[bootstrap.settings.git]`, shell activation and the
+  cloud/deploy, build/CI, libraries, apps), `[bootstrap.settings.macos]` (login items, defaults,
+  host checks; power is per Mac in `config.local.toml`), `[bootstrap.ssh]`, `[bootstrap.settings.git]`, shell activation and the
   `~/.zshenv` block, `[env]`, `[shell_alias]`, `[dotfiles]` (track entries), history watcher.
 - `tasks/scaffold/`: global file tasks `scaffold:<go|python|bun|node|rust|flutter>` that start a
   project with one shared layout (pinned tools, standard tasks install/dev/test/lint/fmt/build/check).
