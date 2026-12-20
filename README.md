@@ -75,7 +75,7 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
   after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
 
 **SSH between the Macs**: `ssh studio` / `ssh air` go over Tailscale, and both Macs trust the
-1Password "Git: Auth Key" in `authorized_keys` (`[bootstrap.ssh]`). Turn on Remote Login on each Mac.
+1Password "SSH: Mac to Mac" key in `authorized_keys` (`[bootstrap.ssh]`). Turn on Remote Login on each Mac.
 Once neither Mac has a key file in `~/.ssh`, switch `authorized_keys` to `mode = "exact"`.
 
 Preview just this part with `mise bootstrap macos defaults apply --dry-run`. Power settings differ
