@@ -192,6 +192,7 @@ merge = true
 [dotfiles."~/Library/Application Support/Claude/claude_desktop_config.json/mise"]
 source = "claude/desktop.json"
 merge = true
+template = "tera" # {{ env.HOME }} in coworkUserFilesPath, so no home path is hardcoded
 
 # mise's built-in `mise` skill (docs for the installed mise version, config rules) linked
 # into ~/.claude/skills, where Claude Code finds it in every project. Global only:

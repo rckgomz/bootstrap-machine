@@ -1,5 +1,5 @@
 {
-  "coworkUserFilesPath": "/Users/erryk/Documents/Claude",
+  "coworkUserFilesPath": "{{ env.HOME }}/Documents/Claude",
   "preferences": {
     "quickEntryDictationShortcut": "capslock",
     "coworkPreferredBrowser": "built_in",
