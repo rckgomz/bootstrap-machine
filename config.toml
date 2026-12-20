@@ -72,6 +72,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:grammarly-desktop" = "latest"
 "brew-cask:whatsapp" = "latest"
 "brew-cask:anydesk" = "latest"
+"brew-cask:anomalyco/tap/spaceman" = "latest" # Anomaly's tiling window manager (anoma.ly/spaceman); bare `spaceman` is a different app
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-fira-mono-nerd-font" = "latest"
 
@@ -86,6 +87,23 @@ identity_agent = "1password"
 # ---------------------------------------------------------------------------
 [bootstrap.settings.git]
 init.defaultBranch = "main" # every `git init` (and the scaffold:* tasks) starts on main
+
+# Commit and tag signing with ONE SSH key shared by both Macs, kept in 1Password ("Git signing"
+# item). The private key never leaves 1Password: op-ssh-sign asks the app to sign, so every
+# signature needs 1Password unlocked (Touch ID). Only the PUBLIC key is here. Rotating it means
+# changing it here and in git/allowed_signers (see README, "Stolen or compromised Mac").
+# Macs only: cloud envs don't adopt this config, so their commits stay unsigned.
+gpg.format = "ssh"
+gpg.ssh.program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+gpg.ssh.allowedSignersFile = "~/.config/git/allowed_signers" # lets `git log --show-signature` verify locally
+user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHTumHYBPVJ3VDl5RnllnmusJ9BbIToDRGhycL8NDKoh"
+commit.gpgsign = true
+tag.gpgsign = true
+
+# Public key(s) git trusts when it verifies signatures locally. Public only, safe to commit.
+[dotfiles."~/.config/git/allowed_signers"]
+source = "git/allowed_signers"
+mode = "symlink"
 
 # ---------------------------------------------------------------------------
 # Shell
@@ -239,6 +257,9 @@ mode = "track" # NOT hosts.yml: that one holds the gh auth token
 
 [dotfiles."~/.config/zed/settings.json"]
 mode = "track"
+
+[dotfiles."~/.config/1Password/ssh/agent.toml"]
+mode = "track" # which vaults/items the 1Password SSH agent offers (names only, no keys)
 
 # Spaceman (tiling WM) rewrites this file from its Settings, so it is tracked, not deployed.
 # One version per Mac: the Studio maps workspaces across several displays, the Air has one
