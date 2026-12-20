@@ -311,7 +311,7 @@ post-tools = "mise skills sync --global" # idempotent: relinks only what changed
 # ---------------------------------------------------------------------------
 [dotfiles."~/.config/zsh"]
 mode = "track"
-exclude = ["local.zsh", ".zsh_sessions", ".DS_Store"] # machine-only tweaks and macOS junk stay local
+exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_Store"] # machine-only tweaks, shell history (may hold pasted tokens), completion cache and macOS junk stay local
 
 [dotfiles."~/.config/starship/starship.toml"]
 mode = "track"
