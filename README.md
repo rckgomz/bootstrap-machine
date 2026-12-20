@@ -173,7 +173,7 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
 - **Secrets (fnox + 1Password).** fnox's global config ([`fnox/config.toml`](fnox/config.toml),
   linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
   **Dev** vault; it holds references, never values. No secrets are defined yet. Nothing in bootstrap reads a secret, so a fresh Mac never waits on 1Password. gh is authenticated by the 1Password shell plugin instead (`op plugin init gh`, see below). Use a secret only where
-  it is needed (`fnox exec -- <command>`, `fnox get GH_TOKEN`) rather than exporting it into
+  it is needed (`fnox exec -- <command>`, `fnox get NAME`) rather than exporting it into
   every shell. To add one: create the item in Dev and add a line under `[secrets]`.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
   built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
