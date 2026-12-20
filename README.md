@@ -172,7 +172,13 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   in it.
 - **Secrets (fnox + 1Password).** fnox's global config ([`fnox/config.toml`](fnox/config.toml),
   linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
-  **Dev** vault; it holds references, never values. No secrets are defined yet. Nothing in bootstrap reads a secret, so a fresh Mac never waits on 1Password. gh is authenticated by the 1Password shell plugin instead (`op plugin init gh`, see below). Use a secret only where
+  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. CLIs get their token per command through wrappers in
+  [`shell/secrets.zsh`](shell/secrets.zsh) (`gh() { fnox exec -- gh ...; }`), sourced from
+  `~/.zshenv` so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
+  memory for 8h, so 1Password asks for Touch ID only now and then. To add a CLI: put its token in
+  Dev, add it to `fnox/config.toml`, and add one wrapper line. Nothing in bootstrap reads a secret,
+  so a fresh Mac never waits on 1Password; before sign-in the wrapped CLI just runs without a token.
+  Plan for cloud envs: the same fnox references with `OP_SERVICE_ACCOUNT_TOKEN` (a Dev-only service account). Use a secret only where
   it is needed (`fnox exec -- <command>`, `fnox get NAME`) rather than exporting it into
   every shell. To add one: create the item in Dev and add a line under `[secrets]`.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
