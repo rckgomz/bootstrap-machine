@@ -172,7 +172,7 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   in it.
 - **Secrets (fnox + 1Password).** fnox's global config ([`fnox/config.toml`](fnox/config.toml),
   linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
-  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. Use a secret only where
+  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`, which the bootstrap `final` hook ([`scripts/gh-login.sh`](scripts/gh-login.sh)) hands to `gh auth login --with-token`, so gh keeps it in the keychain. On a fresh Mac the hook skips until 1Password is signed in; run `mb` again after signing in. Nothing in bootstrap needs a secret before that. Use a secret only where
   it is needed (`fnox exec -- <command>`, `fnox get GH_TOKEN`) rather than exporting it into
   every shell. To add one: create the item in Dev and add a line under `[secrets]`.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
