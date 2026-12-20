@@ -1,5 +1,5 @@
 # CLI wrappers that get their token from fnox (1Password vault "Dev") for that one command.
-# Sourced from ~/.zshenv, so every zsh has them: your terminal and the non-interactive shells
+# Sourced from ~/.config/zsh/.zshenv (a tracked dotfile), so every zsh has them: your terminal and the non-interactive shells
 # Claude Code runs. Keep this file to function definitions: it runs at every shell start.
 #
 # fnox's daemon caches values in memory (see fnox/config.toml), so 1Password asks for Touch ID

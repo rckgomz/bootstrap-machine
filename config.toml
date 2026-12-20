@@ -102,8 +102,6 @@ zsh = false
 block = '''
 export ZDOTDIR="$HOME/.config/zsh"
 [ -f "$ZDOTDIR/.zshenv" ] && source "$ZDOTDIR/.zshenv"
-# CLI wrappers that take their token from fnox (shell/secrets.zsh in this repo)
-[ -f "$HOME/.config/mise/shell/secrets.zsh" ] && source "$HOME/.config/mise/shell/secrets.zsh"
 '''
 
 # Global env (set by mise activate in every directory)

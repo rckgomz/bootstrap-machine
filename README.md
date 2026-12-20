@@ -174,7 +174,7 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
   **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. CLIs get their token per command through wrappers in
   [`shell/secrets.zsh`](shell/secrets.zsh) (`gh() { fnox exec -- gh ...; }`), sourced from
-  `~/.zshenv` so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
+  `~/.config/zsh/.zshenv` (tracked dotfile) so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
   memory for 8h, so 1Password asks for Touch ID only now and then. To add a CLI: put its token in
   Dev, add it to `fnox/config.toml`, and add one wrapper line. Nothing in bootstrap reads a secret,
   so a fresh Mac never waits on 1Password; before sign-in the wrapped CLI just runs without a token.
