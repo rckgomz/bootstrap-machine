@@ -1,0 +1,20 @@
+# Global fnox config, linked to ~/.config/fnox/config.toml by config.toml [dotfiles].
+# Only references live here: every value is read from 1Password (vault "Dev") when asked for.
+# Items are API Credential items; "<item>/credential" is the item's credential field.
+# Check with: fnox provider test op && fnox list
+# Use a secret only where it is needed: `fnox exec -- <command>` or `fnox get <NAME>`.
+
+[providers.op]
+type = "1password"
+vault = "Dev"
+
+[secrets]
+GH_TOKEN = { provider = "op", value = "GH_TOKEN/credential" } # gh, via the wrapper in shell/secrets.zsh
+
+# The daemon keeps resolved values in memory (never on disk), shared by every command of this
+# user, so Claude Code's shells reuse them instead of asking 1Password each time.
+[daemon]
+enabled = true
+share_across_commands = true
+socket_scope = "user"
+cache_ttl = "8h"

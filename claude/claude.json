@@ -1,0 +1,11 @@
+{
+  "autoConnectIde": true,
+  "autoUpdates": false,
+  "showSpinnerTree": false,
+  "mcpServers": {
+    "superlogical": {
+      "type": "http",
+      "url": "https://www.superlogical.com/rex/community-mcp"
+    }
+  }
+}

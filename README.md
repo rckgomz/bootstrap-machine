@@ -149,6 +149,38 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   owning the rest of the file). It makes Claude Code run `mise hook-env -s zsh` before each command,
   so the agent gets the project's tool versions and `[env]`, and follows `cd` between projects,
   without `mise x --`. Restart Claude Code sessions after the first `mb`.
+- **Shared settings.** The same merge entry sets what both Macs share: `model`, `effortLevel`,
+  `alwaysThinkingEnabled`, `tui`, the notification flags, `enabledPlugins` and
+  `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
+  enabled there; it is only turned off everywhere if `claude/settings.json` sets it to `false`.
+  Only plugins wanted in every project belong here (context7). Stack-specific ones (superpowers,
+  gopls-lsp, grafana-mcp, ...) are enabled in each project's `.claude/settings.json`.
+  Keys left out on purpose: `statusLine`, `permissions`, `skipDangerousModePermissionPrompt`,
+  `modelSettings` (Claude Code writes it), and everything in `settings.local.json`.
+- **Never synced:** `~/.claude.json` (OAuth and app state, user MCP servers), `.credentials.json`,
+  `history.jsonl`, `projects/` (sessions, per-project memory). Connectors and synced skills/plugins
+  follow the claude.ai account on their own.
+- **Desktop app.** A second merge entry sets the desktop app's shared preferences in
+  `~/Library/Application Support/Claude/claude_desktop_config.json` (keys in
+  [`claude/desktop.json`](claude/desktop.json)): dictation shortcut, Cowork browser and web search,
+  scheduled tasks, keep-awake, Remote Control defaults, and the Code tab's editor (Zed) and PR
+  defaults. Device ids, folder grants, permission modes and the app's internal flags stay per
+  machine. Quit the app before the first `mb` on a new Mac.
+- **`~/.claude.json`.** A merge entry sets a few global preferences (`autoConnectIde`,
+  `autoUpdates`, `showSpinnerTree`) and the user-scope MCP servers in `~/.claude.json`
+  ([`claude/claude.json`](claude/claude.json)); the rest is Claude Code's own state. No keys go
+  in it.
+- **Secrets (fnox + 1Password).** fnox's global config ([`fnox/config.toml`](fnox/config.toml),
+  linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
+  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. CLIs get their token per command through wrappers in
+  [`shell/secrets.zsh`](shell/secrets.zsh) (`gh() { fnox exec -- gh ...; }`), sourced from
+  `~/.config/zsh/.zshenv` (tracked dotfile) so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
+  memory for 8h, so 1Password asks for Touch ID only now and then. To add a CLI: put its token in
+  Dev, add it to `fnox/config.toml`, and add one wrapper line. Nothing in bootstrap reads a secret,
+  so a fresh Mac never waits on 1Password; before sign-in the wrapped CLI just runs without a token.
+  Plan for cloud envs: the same fnox references with `OP_SERVICE_ACCOUNT_TOKEN` (a Dev-only service account). Use a secret only where
+  it is needed (`fnox exec -- <command>`, `fnox get NAME`) rather than exporting it into
+  every shell. To add one: create the item in Dev and add a line under `[secrets]`.
 - **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
   built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
 - **No MCP server.** `mise mcp` exposes tools, tasks and env to clients without a shell. Claude Code
