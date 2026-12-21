@@ -54,7 +54,8 @@ mise bootstrap --only "$parts" --yes
 cat <<EOF
 theme: $want applied. To see it everywhere:
 - open a new shell (or exec zsh -l) for bat and delta
-- quit and reopen the Claude app (its mod) and running Claude Code sessions
-- in the Claude app, set Settings > Code theme by hand (the app keeps it where mise can't write)
+- quit and reopen the Claude app, then start a new Code session (the mod paints it then; if
+  Settings > Code still shows the old theme, click Remove colors and start another session)
+- pick the wallpaper in System Settings > Wallpaper if it didn't change (Golden Gate for macOS)
 - macOS accent and selection colors show in apps you reopen
 EOF
