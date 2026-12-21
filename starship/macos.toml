@@ -1,0 +1,16 @@
+# macOS theme for Starship: the same keys back at Starship's stock colors.
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+style = "bold cyan"
+
+[git_branch]
+style = "bold purple"
+
+[git_status]
+style = "bold red"
+
+[cmd_duration]
+style = "bold yellow"

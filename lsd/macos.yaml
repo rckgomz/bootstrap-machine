@@ -1,0 +1,3 @@
+# macOS theme for lsd: its stock colors (colors.yaml is ignored).
+color:
+  theme: default

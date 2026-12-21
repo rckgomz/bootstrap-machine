@@ -1,0 +1,5 @@
+# macOS theme for ripgrep (RIPGREP_CONFIG_PATH in config.theme-macos.toml): the same defaults as the
+# tracked ~/.config/ripgrep/config, with ripgrep's stock colors. Keep the flags in step with it.
+--smart-case
+--hidden
+--glob=!.git/

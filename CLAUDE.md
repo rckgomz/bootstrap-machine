@@ -18,7 +18,7 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 - `scripts/`: bootstrap hooks (`dotfiles-pull`, `rex-themes`, `wallpaper`, with `_theme.sh`) and one-time `brew-handover`.
 - `claude/`: sources for the merge entries (`settings.json`, `claude.json`, `desktop.json`), the mod and themes.
 - `tasks/scaffold/`: `scaffold:<lang>` tasks, helpers in `_lib.sh`. `tasks/theme`: the theme switch.
-- `bat/`, `delta/`, `rex/`, `zed/`, `git/`: theme and signer files linked or imported by `config.toml`.
+- `bat/`, `delta/`, `rex/`, `zed/`, `starship/`, `lsd/`, `ripgrep/`, `zsh/`, `git/`: theme and signer files linked or imported by `config.toml`.
 
 ## Targets
 

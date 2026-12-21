@@ -110,12 +110,12 @@ mise run theme rose-pine
 
 The macOS theme is the config environment `theme-macos` (`config.theme-macos.toml`, loaded on top of
 `config.toml`); the task selects it in `~/.config/mise/miserc.local.toml`, so `mb` keeps each Mac's
-choice. Terminal tools use ANSI color numbers so they follow Rex (Rosé Pine, or Apple System
-Colors). bat and delta use the Rosé Pine files here or bat's `ansi` theme, Claude Code uses
+choice. Rex uses Rosé Pine or Apple System Colors. fzf, lsd, Starship, zsh highlighting, rg and jq
+get Rosé Pine roles by ANSI number, or their own stock colors on the macOS theme. bat and delta use the Rosé Pine files here or bat's `ansi` theme, Claude Code uses
 `custom:rose-pine` or `auto`, the Claude apps get the Rosé Pine mod or none, Zed uses Rosé Pine or
 the Xcode themes, and macOS gets the purple or blue accent and the Rosé Pine or Golden Gate
 wallpaper. Rex themes are imported by a `final` hook, which retries on the next `mb` if Rex isn't open.
-Zed's settings sync between Macs, so give both Macs the same theme. **By hand**: the Claude app's
+Zed, Starship, lsd and `.zshrc` sync between Macs, so give both Macs the same theme. **By hand**: the Claude app's
 code theme (Settings > Code) and Chrome, once per profile
 ([rose-pine/google-chrome](https://github.com/rose-pine/google-chrome)).
 

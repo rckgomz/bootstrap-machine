@@ -431,6 +431,19 @@ exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_St
 [dotfiles."~/.config/starship/starship.toml"]
 mode = "track"
 
+# Theme keys of the tracked files above and below, each its own entry so config.theme-macos.toml
+# can swap it for the tool's stock colors. Rosé Pine sources match what the files already hold.
+# These files sync between Macs: give both Macs the same theme, or the keys flip back and forth.
+[dotfiles."~/.config/starship/starship.toml/theme"]
+source = "starship/rose-pine.toml"
+merge = true
+
+# zsh-syntax-highlighting: the Rosé Pine styles are in the tracked .zshrc; this block (appended
+# after the plugin loads) is empty for Rosé Pine and holds the stock styles for macOS.
+[dotfiles."~/.config/zsh/.zshrc/theme"]
+source = "zsh/rose-pine-highlight.zsh"
+template = "tera"
+
 [dotfiles."~/.gitconfig"]
 mode = "track"
 
@@ -459,6 +472,10 @@ mode = "track"
 [dotfiles."~/.config/lsd"]
 mode = "track"
 exclude = [".DS_Store"]
+
+[dotfiles."~/.config/lsd/config.yaml/theme"]
+source = "lsd/rose-pine.yaml"
+merge = true
 
 # fnox global config: references to 1Password items (vault "Dev"), never values.
 # Tracked because `fnox set` writes to it.

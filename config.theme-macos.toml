@@ -7,10 +7,12 @@
 # Keep every entry here an override of one in config.toml (same key, same dotfile id): switching
 # back then needs no `mise bootstrap unapply`, config.toml's values just apply again.
 #
-# Not here, because they follow on their own or live elsewhere:
+# Terminal tools go back to their own stock colors (Rosé Pine gives each one Rosé Pine roles by
+# ANSI number), shown through Rex's palette.
+#
+# Not here, because they live elsewhere:
 # - Rex: Apple System Colors (dark) / Apple System Colors Light, rex/themes/, picked by
-#   scripts/rex-themes.sh. fzf, lsd, Starship, zsh highlighting, ripgrep and jq use ANSI color
-#   numbers, so they follow Rex.
+#   scripts/rex-themes.sh.
 # - Wallpaper: the system's Golden Gate wallpaper, set by scripts/wallpaper.sh --set.
 
 # Accent and text selection back to blue. The real default is "Multicolor", which is the
@@ -27,9 +29,27 @@ delta.dark.syntax-theme = "ansi"
 delta.light.syntax-theme = "ansi"
 
 # bat's built-in "ansi" theme uses the terminal's palette, so it matches Rex in light and dark mode.
+# fzf, jq and ripgrep: stock colors (jq's are its built-in defaults; ripgrep reads ripgrep/macos,
+# the tracked config's flags without the colors).
 [env]
 BAT_THEME_DARK = "ansi"
 BAT_THEME_LIGHT = "ansi"
+FZF_DEFAULT_OPTS = ""
+JQ_COLORS = "0;90:0;39:0;39:0;39:0;32:1;39:1;39:1;34"
+RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/mise/ripgrep/macos"
+
+# Starship, lsd and zsh-syntax-highlighting: stock colors.
+[dotfiles."~/.config/starship/starship.toml/theme"]
+source = "starship/macos.toml"
+merge = true
+
+[dotfiles."~/.config/lsd/config.yaml/theme"]
+source = "lsd/macos.yaml"
+merge = true
+
+[dotfiles."~/.config/zsh/.zshrc/theme"]
+source = "zsh/macos-highlight.zsh"
+template = "tera"
 
 # Claude Code terminal UI follows the terminal's light or dark background ("auto"), and no mod:
 # the Claude apps keep their stock look.
