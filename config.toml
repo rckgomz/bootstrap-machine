@@ -14,9 +14,14 @@ go = "latest"
 python = "3.13"
 uv = "latest"
 bun = "latest"
-rust = "stable"
+rust = { version = "stable", components = ["rustfmt", "clippy"] } # rustfmt also feeds prettybat
 node = "lts"
 flutter = "3.50.3-stable" # latest stable (2026-12-10); bump by hand, projects pin their own
+# Formatters, global defaults like the toolchains above (a project's mise.toml can pin its own).
+# prettybat (bat-extras) formats code with them before showing it; yq and rustfmt cover JSON/YAML/Rust.
+prettier = "latest" # JS/TS, CSS, Markdown, HTML, JSON, YAML (npm package, runs on node above)
+shfmt = "latest"    # shell
+black = "latest"    # Python (prettybat only knows black; projects format with ruff)
 fnox = "latest" # secrets: resolves references to 1Password (see fnox/config.toml)
 
 # ---------------------------------------------------------------------------
@@ -31,10 +36,15 @@ adopt = true # take over apps that are already in /Applications instead of repla
 [bootstrap.packages]
 # --- general CLIs ---
 "brew:bat" = "latest"
+"brew:bat-extras" = "latest" # batgrep, batman, batdiff, batwatch, batpipe, prettybat (needs the four below)
+"brew:ripgrep" = "latest"    # rg; batgrep runs it. Defaults: ripgrep/config (RIPGREP_CONFIG_PATH)
+"brew:git-delta" = "latest"  # delta: git's pager (see [bootstrap.settings.git]); batdiff uses it
+"brew:entr" = "latest"       # batwatch reruns on file change through entr
 "brew:cloc" = "latest"
 "brew:fd" = "latest"
 "brew:fzf" = "latest"
 "brew:gh" = "latest"
+"brew:jq" = "latest"
 "brew:lsd" = "latest"
 "brew:starship" = "latest"
 "brew:zsh-autosuggestions" = "latest"
@@ -45,12 +55,14 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:xz" = "latest"       # extract: .xz / .lzma
 "brew:zstd" = "latest"     # extract: .zst
 "brew:watchman" = "latest"
+"brew:yq" = "latest" # YAML/TOML/XML like jq (mikefarah/yq)
 # --- cloud / deploy CLIs ---
 "brew:railway" = "latest"
 # --- build / CI ---
 "brew:act" = "latest"
 "brew:actionlint" = "latest"
 "brew:cocoapods" = "latest"
+"brew:clang-format" = "latest" # C, C++, Objective-C formatter (prettybat); not in Xcode CLT
 # --- libraries and docs tooling ---
 "brew:librsvg" = "latest"
 "brew:libpq" = "latest" # psql, pg_dump (client only; keg-only: ~/.config/zsh/.zshenv adds /opt/homebrew/opt/libpq/bin to PATH)
@@ -181,6 +193,20 @@ user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHTumHYBPVJ3VDl5RnllnmusJ
 commit.gpgsign = true
 tag.gpgsign = true
 
+# delta for every diff git prints (diff, show, log -p, add -p). Piped output (Claude Code, scripts)
+# gets plain git. delta asks the terminal for its background and picks [delta "dark"] or
+# [delta "light"]: the official Rosé Pine port (delta/rose-pine.gitconfig, included below) maps
+# those to its rose-pine / rose-pine-dawn features (diff colors), and the syntax colors are bat's
+# Rosé Pine themes (bat/themes, cached by the post-dotfiles hook).
+include.path = "~/.config/git/themes/rose-pine.gitconfig"
+core.pager = "delta"
+interactive.diffFilter = "delta --color-only"
+delta.navigate = true # n / N jump between files in a diff
+delta.dark.syntax-theme = "rose-pine"
+delta.light.syntax-theme = "rose-pine-dawn"
+merge.conflictStyle = "zdiff3"
+diff.colorMoved = "default"
+
 # Public key(s) git trusts when it verifies signatures locally. Public only, safe to commit.
 [dotfiles."~/.config/git/allowed_signers"]
 source = "git/allowed_signers"
@@ -205,15 +231,30 @@ export ZDOTDIR="$HOME/.config/zsh"
 
 # Global env (set by mise activate in every directory)
 [env]
-FZF_DEFAULT_COMMAND = "fd . {{env.HOME}}"
-FZF_CTRL_T_COMMAND = "{{env.FZF_DEFAULT_COMMAND}}"
-FZF_ALT_C_COMMAND = "fd -t d . {{env.HOME}}"
+# fzf lists from the current folder with fd: hidden files too, never .git, and .gitignore respected.
+FZF_DEFAULT_COMMAND = "fd --type f --hidden --follow --exclude .git"
+FZF_CTRL_T_COMMAND = "fd --hidden --follow --exclude .git" # files and folders
+FZF_ALT_C_COMMAND = "fd --type d --hidden --follow --exclude .git"
+# Ctrl-T previews files with bat and folders with lsd; Alt-C previews the folder tree. Ctrl-/ hides it.
+FZF_CTRL_T_OPTS = "--preview 'if [ -d {} ]; then lsd --tree --depth 2 --color=always --icon=always {}; else bat -n --color=always --line-range :500 {}; fi' --bind 'ctrl-/:toggle-preview'"
+FZF_ALT_C_OPTS = "--preview 'lsd --tree --depth 2 --color=always --icon=always {}' --bind 'ctrl-/:toggle-preview'"
 # Rosé Pine by ANSI number (1 love, 2 pine, 3 gold, 4 foam, 5 iris, 6 rose, 8 muted; -1 = terminal
 # default), so fzf follows the terminal theme: Rosé Pine in dark mode, Dawn in light.
 FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:6,fg+:15,bg+:0,hl+:6,border:8,header:2,gutter:-1,spinner:3,info:4,pointer:5,marker:1,prompt:8"
 # bat picks one by the terminal background (its default, theme "auto"). Files: bat/themes/.
 BAT_THEME_DARK = "rose-pine"
 BAT_THEME_LIGHT = "rose-pine-dawn"
+# less shows archives, folders, PDFs, images' metadata, ... through batpipe (bat-extras), in color.
+# This is what `eval "$(batpipe)"` would set. LESS keeps git's own default (FRX) for its pager.
+LESSOPEN = "|/opt/homebrew/bin/batpipe %s"
+BATPIPE = "color"
+LESS = "-FRX"
+BATDIFF_USE_DELTA = "true" # batdiff prints through delta, like git diff
+RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/ripgrep/config"
+# jq colors, Rosé Pine by ANSI number (no official port): null muted, booleans rose, numbers and
+# strings gold, arrays/objects default bold, object keys foam. Fields: null:false:true:numbers:
+# strings:arrays:objects:keys (keys need jq 1.7.1+).
+JQ_COLORS = "0;90:0;36:0;36:0;33:0;33:1;39:1;39:1;34"
 
 # Global shell aliases (set by mise in any directory; projects can override)
 [shell_alias]
@@ -223,6 +264,13 @@ l = "lsd -lA"
 ll = "lsd -l"
 la = "lsd -A"
 lt = "lsd --tree --depth 2"
+# cat via bat (pages and highlights in a terminal, plain like cat when piped); rcat is the real one
+cat = "bat"
+rcat = "/bin/cat"
+# man pages through bat with batman (bat-extras): it sets MANPAGER/MANROFFOPT for its own run, and
+# `man` with no argument searches every man page with fzf. An alias, not MANPAGER=batman in [env]:
+# batman turns an existing MANPAGER into bat's pager, which would point back at itself.
+man = "batman"
 ".." = "cd .."
 "..." = "cd ../.."
 # git
@@ -359,6 +407,16 @@ mode = "symlink"
 
 [dotfiles."~/.config/bat/themes/rose-pine-dawn.tmTheme"]
 source = "bat/themes/rose-pine-dawn.tmTheme"
+mode = "symlink"
+
+# Rosé Pine for delta (official rose-pine/delta dist file, MIT), included from ~/.gitconfig
+[dotfiles."~/.config/git/themes/rose-pine.gitconfig"]
+source = "delta/rose-pine.gitconfig"
+mode = "symlink"
+
+# ripgrep defaults (RIPGREP_CONFIG_PATH in [env]); batgrep and fzf previews inherit them
+[dotfiles."~/.config/ripgrep/config"]
+source = "ripgrep/config"
 mode = "symlink"
 
 # copy, not symlink: it replaces an old link left at the target without --force-dotfiles

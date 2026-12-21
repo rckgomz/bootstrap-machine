@@ -96,7 +96,7 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
   [`scripts/wallpaper.sh`](scripts/wallpaper.sh) downloads it once to `~/Pictures/Wallpapers` (pinned commit,
   sha256 checked) and sets it only that first time, so a wallpaper you pick later stays.
 - **Rosé Pine everywhere else**: Rosé Pine in dark mode, Dawn in light. Starship, zsh highlighting,
-  fzf and lsd use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
+  fzf, lsd, ripgrep and jq use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
   official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`
   hook rebuilds its cache. Zed installs the `rose-pine-theme` extension itself. Starship, zsh and Zed
   live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
@@ -129,6 +129,23 @@ autorestart = true # come back after a power cut (Remote Control, scheduled task
   Bash scripts started by launchd don't read zsh files: use `#!/usr/bin/env zsh` or `mise x -- cmd`.
 - Aliases live in `[shell_alias]` in `config.toml`. Machine-only tweaks: `~/.config/zsh/local.zsh`
   (keep it out of tracking).
+- **CLI tools work together** (all from `config.toml`, nothing in `.zshrc`):
+  - `ls` is `lsd` and `cat` is `bat` (`rcat` is the real `/bin/cat`). bat prints plain text when piped,
+    so scripts and Claude Code see normal `cat` output.
+  - `man` is `batman` (bat-extras): man pages render through bat, and `man` with no argument searches
+    every man page with fzf.
+  - git diffs go through `delta`, themed with the official Rosé Pine port ([`delta/`](delta), included from
+    `~/.gitconfig`) and bat's Rosé Pine syntax themes, dark or Dawn by the terminal background.
+    `batdiff` uses delta too. `n`/`N` jump between files.
+  - `less` opens archives, folders, PDFs and more through `batpipe` (`LESSOPEN`), in color.
+  - `prettybat` formats code before showing it, with global formatters in `[tools]` (prettier, shfmt,
+    black, rustfmt) plus `clang-format` from brew. A project's `mise.toml` can pin other versions.
+  - fzf lists from the current folder with `fd` (hidden files too, never `.git`); Ctrl-T previews files with bat and folders with `lsd --tree`, Alt-C previews
+    the folder tree (Ctrl-/ toggles the preview).
+  - ripgrep reads [`ripgrep/config`](ripgrep/config) (smart case, hidden files, skips `.git/`);
+    `batgrep` shows its matches through bat. ripgrep and jq (`JQ_COLORS`) have no official Rosé Pine port,
+    so they use the palette by ANSI number, like fzf, and follow the terminal.
+  - Also: `jq`, `yq`, and `entr` (used by `batwatch`).
 
 Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal
 from it into `~/.config/zsh/local.zsh`, then `rm -rf ~/.oh-my-zsh ~/.zshrc`.
