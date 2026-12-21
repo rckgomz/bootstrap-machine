@@ -8,9 +8,9 @@ and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.h
 | `rckgomz/bootstrap-machine` (this one) | Global mise config: tools, brew packages, apps, SSH, shell. A plain git checkout at `~/.config/mise`. **No secrets, ever.** |
 | `rckgomz/dotfiles` (private) | `mise dot` origin: mise-owned history of tracked files (`~/.config/zsh/`, `~/.gitconfig`, ...). |
 
-Split of duties: **brew** (`[bootstrap.packages]`) for apps and general CLIs,
-**mise** (`[tools]`) for dev toolchains (Go, Python/uv, Bun, Rust, Node, Flutter).
-Projects pin their own versions in `mise.toml`.
+**brew** (`[bootstrap.packages]`) for apps and general CLIs, **mise** (`[tools]`) for dev
+toolchains (Go, Python/uv, Bun, Rust, Node, Flutter). Projects pin their own versions in `mise.toml`.
+The `config.toml` comments explain each setting; this file covers the workflows.
 
 ## New Mac (Studio or Air, same setup)
 
@@ -29,220 +29,108 @@ ssh -T git@github.com
 # 4. Switch this checkout to SSH so you can push config changes
 git -C ~/.config/mise remote set-url origin git@github.com:rckgomz/bootstrap-machine.git
 
-# 5. Restore tracked dotfiles from the dotfiles origin (see the note below for why .git moves aside)
+# 5. Restore tracked dotfiles from the dotfiles origin (.git moves aside: see below)
 mv ~/.config/mise/.git ~/.config/mise-git.aside
 mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git --replace-history --take-remote-all --dry-run
 mise bootstrap --adopt git@github.com:rckgomz/dotfiles.git --replace-history --take-remote-all --yes
 mv ~/.config/mise-git.aside ~/.config/mise/.git
 git -C ~/.config/mise status   # only config.local.toml (gitignored) should be new
 mise dot status                # origin connected, no conflicts
-exec zsh -l                    # new shell: picks up ZDOTDIR, mise activate and the mb/mbd aliases
+exec zsh -l                    # picks up ZDOTDIR, mise activate and the mb/mbd aliases
 ```
 
-> **Why step 5 hides `.git`.** `mise bootstrap --adopt <setup repo>` refuses when `~/.config/mise`
-> is a git checkout whose `origin` is a different repository
-> ([docs](https://mise.jdx.dev/bootstrap/from-repository.html#shared-dotfile-history)), and
-> `mise dot origin set` on a machine that already saved checkpoints of its own files fails with
-> "local and origin histories are unrelated"
-> ([docs](https://mise.jdx.dev/dotfiles/sync.html#resolve-unrelated-histories)). The guard only
-> checks that `~/.config/mise/.git` exists, and the dotfiles origin holds only `home/` paths, so
-> the checkout itself is never written. `--replace-history` drops this Mac's own local checkpoints
-> (the replaced file versions are saved first, so `mise dot undo` restores them) and
-> `--take-remote-all` takes the shared version of every file that differs. Add
-> `--keep-local <path>` for any file to keep as it is on this Mac. Put `.git` back right after.
-
-## Dotfiles
-
-Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode = "track"`):
-`~/.config/zsh`, `~/.config/starship/starship.toml`, `~/.gitconfig`, `~/.config/git/ignore`,
-`~/.config/gh/config.yml`, `~/.config/zed/settings.json`, `~/.config/1Password/ssh/agent.toml`,
-`~/.config/ripgrep/config`, `~/.config/lsd`, `~/.config/fnox/config.toml`. To track another file, add an entry there
-and push (no `mise dot track`). The history watcher saves edits and syncs them to the private
-`rckgomz/dotfiles` origin. `mise dot status` shows what is tracked.
-
-Spaceman's `~/Library/Application Support/Spaceman/config.toml` is tracked with a
-[machine variant](https://mise.jdx.dev/dotfiles/history.html#machine-variants): each Mac keeps
-its own version (Studio multi-monitor, Air single screen) and sync never copies one onto the
-other. Name each Mac's stream once in its `~/.config/mise/config.local.toml` (not committed):
+Then name the Mac and set its power settings in `~/.config/mise/config.local.toml` (not committed):
 
 ```toml
 [history]
-machine = "studio" # "air" on the MacBook Air
-```
+machine = "studio" # "air" on the MacBook Air: keeps Spaceman's config per Mac
 
-`mise dot history --path "~/Library/Application Support/Spaceman/config.toml"` shows that Mac's versions.
-
-Do **not** track `~/.config/mise`: this repo syncs it through git.
-
-## macOS settings
-
-`config.toml` declares the parts of the Mac that both Macs share, taken from the Studio:
-
-- **Login items** (`[bootstrap.settings.macos.login_items]`): 1Password, Spaceman, Rex, Tailscale,
-  Claude, Notion, Notion Calendar. Additive, so apps that register themselves stay. GUI apps go
-  here, not in launchd agents.
-- **Defaults**: Finder path bar, status bar and list view; dark mode; full keyboard navigation;
-  macOS edge-drag tiling off (Spaceman tiles); Rex's SSH agent (1Password) and Remote Control on (so the `rex` CLI and agents can drive it). Rex keeps
-  its settings in the `com.superlogical.rex` prefs domain, so there is no Rex dotfile to track.
-- **Rex theme (Rosé Pine)**: [`rex/themes/`](rex/themes) holds Ghostty-format files for Rosé Pine
-  (dark) and Rosé Pine Dawn (light). mise can't write them to Rex's preferences (binary data, random id
-  per Mac), so `mb` ends with [`scripts/rex-themes.sh`](scripts/rex-themes.sh), which imports
-  the ones Rex doesn't have; an import also selects the theme. Rex must be open with Remote Control on
-  (this config turns it on). If not, `mb` says so and the next run tries again.
-- **Dotfiles from the other Mac**: before the dotfiles step, [`scripts/dotfiles-pull.sh`](scripts/dotfiles-pull.sh) runs `mise dot sync` and `mise dot pull`, so one `mb`
-  brings everything. It needs 1Password unlocked, waits up to a minute, and never overwrites a
-  conflict: it prints what to run instead.
-- **macOS (Rosé Pine)**: purple accent, iris text selection, and the dynamic "leafy" wallpaper from
-  [rose-pine/wallpapers](https://github.com/rose-pine/wallpapers) (CC0), which follows light and dark.
-  [`scripts/wallpaper.sh`](scripts/wallpaper.sh) downloads it once to `~/Pictures/Wallpapers` (pinned commit,
-  sha256 checked) and sets it only that first time, so a wallpaper you pick later stays.
-- **Rosé Pine everywhere else**: Rosé Pine in dark mode, Dawn in light. Starship, zsh highlighting,
-  fzf, lsd, ripgrep and jq use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
-  official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`
-  hook rebuilds its cache. Zed installs its extensions itself (`auto_install_extensions`: Rosé Pine,
-  icons, TOML/Tombi, Dart, Docker, git files, and `mise` from
-  [hverlin/mise-zed](https://github.com/hverlin/mise-zed), which installs itself once it is in Zed's registry). Starship, zsh, lsd, ripgrep and Zed live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
-  from the Chrome Web Store (links in [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome)).
-- **Host checks** (`[bootstrap.settings.macos.expect]`): FileVault on, no automatic login, password
-  after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
-
-**SSH between the Macs**: `ssh studio` / `ssh air` go over Tailscale, and both Macs trust the
-1Password "SSH: Mac to Mac" key in `authorized_keys` (`[bootstrap.ssh]`). Turn on Remote Login on each Mac.
-`authorized_keys` is in exact mode: only that key may log in. Apply it at the Mac, not over SSH.
-
-Preview just this part with `mise bootstrap macos defaults apply --dry-run`. Power settings differ
-per Mac (desktop vs laptop), so they go in that Mac's `config.local.toml`, for example on the Studio:
-
-```toml
 [bootstrap.settings.macos.power]
-autorestart = true # come back after a power cut (Remote Control, scheduled tasks)
+autorestart = true # Studio only: come back after a power cut
 ```
 
-## Shell (zsh, no Oh My Zsh)
-
-- `~/.zshenv` gets one managed block from this repo that sets `ZDOTDIR=~/.config/zsh`.
-- `~/.config/zsh/` (`.zshenv`, `.zprofile`, `.zshrc`, `plugins/`) and `~/.config/starship/starship.toml`
-  are tracked dotfiles. `STARSHIP_CONFIG` points at the latter.
-- Plugins: brew's `zsh-autosuggestions` and `zsh-syntax-highlighting`, plus `extract`, `cp`, `copybuffer`
-  and `command-not-found` vendored from Oh My Zsh (MIT, credited in each file).
-- PATH: `~/.config/zsh/.zshenv` (read by every zsh) puts mise shims, `~/.local/bin` and `/opt/homebrew/bin`
-  first, so scripts and `zsh -c` find mise tools; `.zshrc` runs `mise activate` for interactive shells
-  (per-directory versions, `[env]`, aliases). `.zprofile` re-applies PATH after macOS `path_helper`.
-  Bash scripts started by launchd don't read zsh files: use `#!/usr/bin/env zsh` or `mise x -- cmd`.
-- Aliases live in `[shell_alias]` in `config.toml`. Machine-only tweaks: `~/.config/zsh/local.zsh`
-  (keep it out of tracking).
-- **CLI tools work together** (all from `config.toml`, nothing in `.zshrc`):
-  - `ls` is `lsd` and `cat` is `bat` (`rcat` is the real `/bin/cat`). bat prints plain text when piped,
-    so scripts and Claude Code see normal `cat` output.
-  - `man` is `batman` (bat-extras): man pages render through bat, and `man` with no argument searches
-    every man page with fzf.
-  - git diffs go through `delta`, themed with the official Rosé Pine port ([`delta/`](delta), included from
-    `~/.gitconfig`) and bat's Rosé Pine syntax themes, dark or Dawn by the terminal background.
-    `batdiff` uses delta too. `n`/`N` jump between files.
-  - `less` opens archives, folders, PDFs and more through `batpipe` (`LESSOPEN`), in color.
-  - `prettybat` formats code before showing it, with global formatters in `[tools]` (prettier, shfmt,
-    black, rustfmt) plus `clang-format` from brew. A project's `mise.toml` can pin other versions.
-  - fzf lists from the current folder with `fd` (hidden files too, never `.git`); Ctrl-T previews files with bat and folders with `lsd --tree`, Alt-C previews
-    the folder tree (Ctrl-/ toggles the preview).
-  - ripgrep reads `~/.config/ripgrep/config`, a tracked dotfile (smart case, hidden files, skips `.git/`);
-    `batgrep` shows its matches through bat. ripgrep and jq (`JQ_COLORS`) have no official Rosé Pine port,
-    so they use the palette by ANSI number, like fzf, and follow the terminal.
-  - Also: `jq`, `yq`, and `entr` (used by `batwatch`).
-
-Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal
-from it into `~/.config/zsh/local.zsh`, then `rm -rf ~/.oh-my-zsh ~/.zshrc`.
-
-## Moving packages from Homebrew to mise
-
-On a Mac that already has Homebrew, packages brew installed stay brew-owned (mise sees them and
-leaves them alone). To hand them to mise, before the first `mise bootstrap`:
-
-```sh
-~/.config/mise/scripts/brew-handover.sh           # dry run: what would be removed
-~/.config/mise/scripts/brew-handover.sh --apply   # brew uninstall them, then brew autoremove
-mise bootstrap                                     # reinstall them as mise-owned
-```
-
-It only touches `brew:`/`brew-cask:` packages declared in `config.toml`, and lists the rest.
-Casks keep their data in `~/Library`, but macOS may ask again for app permissions.
+> **Why step 5 hides `.git`.** `--adopt` refuses when `~/.config/mise` is a checkout of another
+> repo ([docs](https://mise.jdx.dev/bootstrap/from-repository.html#shared-dotfile-history)), and
+> `mise dot origin set` fails on a second Mac with "histories are unrelated"
+> ([docs](https://mise.jdx.dev/dotfiles/sync.html#resolve-unrelated-histories)). The dotfiles
+> origin only holds `home/` paths, so the checkout is never written. `--replace-history` drops
+> this Mac's local checkpoints (`mise dot undo` restores them), `--take-remote-all` takes the shared
+> version of every file; add `--keep-local <path>` to keep one. Put `.git` back right after.
 
 ## Day to day
 
-Always preview, then apply without prompts. Aliases from `config.toml`:
-
 ```sh
-mbd    # mise bootstrap --update --dry-run   (pull this repo, preview)
-mb     # mise bootstrap --update --yes       (apply, no confirmation prompts)
-mbup   # mise bootstrap --update --upgrade --yes   (also upgrade packages and tools)
-mise bootstrap status --missing   # anything drifted?
+mbd    # mise bootstrap --update --dry-run          (pull this repo, preview)
+mb     # mise bootstrap --update --yes              (apply, no prompts)
+mbup   # mise bootstrap --update --upgrade --yes    (also upgrade packages and tools)
+mise bootstrap status --missing                     # anything drifted?
 ```
 
-`--yes` is per command on purpose. The global `yes = true` setting would also auto-trust any
-project's `mise.toml` when you `cd` into a cloned repo, which can run code from it.
+`--yes` is per command on purpose: the global `yes = true` setting would also auto-trust any
+cloned project's `mise.toml`, which can run code from it.
 
-Adding a brew app: add a `brew-cask:` line to `config.toml`, run `mb`, commit, and push.
-The other Mac picks it up on its next `mb`.
+### Changing the config
 
-## Commit signing (1Password SSH key)
+1. Branch, edit `config.toml` (the `/add-package` and `/track-dotfile` skills know where things go).
+2. On the Studio, with the branch checked out in `~/.config/mise`: `mbd`, check the preview, then `mb`.
+3. Open a PR and **squash-merge** it. The other Mac picks it up on its next `mb`.
 
-Every commit and tag on both Macs is signed with **one SSH key shared by both Macs**, kept in
-1Password (item "Git signing"). `[bootstrap.settings.git]` in `config.toml` sets `gpg.format = ssh`,
-`gpg.ssh.program` (1Password's `op-ssh-sign`), `user.signingkey` (public key) and
-`commit.gpgsign` / `tag.gpgsign`. The private key never touches disk: git asks 1Password to sign,
-which needs the app unlocked (Touch ID). [`git/allowed_signers`](git/allowed_signers) (linked to
-`~/.config/git/allowed_signers`) lets `git log --show-signature` verify locally.
+From a cloud session, where `mise bootstrap` can't run, at least check the TOML
+(`python3 -c 'import tomllib; tomllib.load(open("config.toml","rb"))'`) and run `mbd` on the
+Studio before merging.
 
-Why one key and not one per Mac: 1Password syncs every key in the vault to every device, so a
-per-Mac key would not keep a compromised, unlocked Mac away from the other one. The real
-boundary is the 1Password account, and that is where you cut a lost Mac off.
+- **Dotfiles**: declared as `[dotfiles]` entries with `mode = "track"`; `mise dot status` lists them.
+  To track another file, add an entry (no `mise dot track`). Never track `~/.config/mise`.
+  `mb` runs `mise dot sync` + `pull` first ([`scripts/dotfiles-pull.sh`](scripts/dotfiles-pull.sh)),
+  so edits from the other Mac arrive too; it never overwrites a conflict and prints what to run.
+- **Removing a package**: deleting the line doesn't uninstall it. Formulae:
+  `mise bootstrap packages prune --manager brew --dry-run` (it removes every undeclared formula).
+- **Homebrew handover** (once, on a Mac that had Homebrew):
+  [`scripts/brew-handover.sh`](scripts/brew-handover.sh) (dry run), `--apply`, then `mb`.
 
-One-time setup (already done if `user.signingkey` in `config.toml` is a real key):
+## Shell and CLI tools
 
-1. 1Password > New Item > SSH Key > Generate (Ed25519), name it "Git signing". A separate key from
-   the SSH auth key, so either can be rotated alone. The SSH agent only offers keys from the
-   Private vault unless `~/.config/1Password/ssh/agent.toml` (tracked) lists other vaults or
-   items: if `ssh -T git@github.com` says "Permission denied", check that file.
-2. Copy its public key into `user.signingkey` in `config.toml` and into `git/allowed_signers`.
-3. GitHub > Settings > SSH and GPG keys > New SSH key, **Key type: Signing Key**, paste the public key.
-4. `mbd`, then `mb`, on each Mac.
+zsh with `ZDOTDIR=~/.config/zsh`, no Oh My Zsh. `~/.zshenv` gets one managed block that sets
+`ZDOTDIR`; everything else (`.zshenv`, `.zprofile`, `.zshrc`, `plugins/`, Starship) is a tracked
+dotfile. Aliases live in `[shell_alias]`; machine-only tweaks in `~/.config/zsh/local.zsh`.
+launchd scripts don't read zsh files: use `#!/usr/bin/env zsh` or `mise x -- cmd`.
 
-Check it on a Mac:
+`ls` is `lsd`, `cat` is `bat` (`rcat` is the real one, piped output stays plain), `man` is `batman`,
+git diffs go through `delta`, `less` opens archives and PDFs through `batpipe`, and fzf uses `fd`
+with bat/lsd previews.
 
-```sh
-cd "$(mktemp -d)" && git init -q && git commit --allow-empty -m test   # Touch ID prompt
-git log --show-signature -1                    # Good "git" signature
-mise bootstrap settings status git             # no drift
-```
+**Theme: Rosé Pine (main) in dark mode, Dawn in light**, everywhere. Terminal tools use ANSI color
+numbers so they follow Rex; bat, delta, Rex, macOS (accent, wallpaper) and the Claude apps get the
+official files from this repo. Rex themes and the wallpaper are applied by `final` hooks, which
+retry on the next `mb` if Rex isn't open. **Chrome is manual**, once per profile:
+[rose-pine/google-chrome](https://github.com/rose-pine/google-chrome).
 
-and push a commit to a branch: GitHub shows it as **Verified**.
+## Mac to Mac
 
-**Claude Code.** Commits Claude Code makes on a Mac (desktop app or CLI) go through the same git
-config, so they are signed too: 1Password shows its Touch ID prompt and the commit waits for it.
-When nobody is at the Mac (a Remote Control or scheduled run), the prompt times out and the commit
-fails, so approve it or rerun when you are back. Commits from Claude Cloud envs are unsigned (the
-cloud doesn't adopt this config and has no 1Password). **Squash-merge** their PRs: GitHub signs the
-squash commit with its own key, so `main` still only gets Verified commits.
+`ssh studio` / `ssh air` go over Tailscale with the 1Password "SSH: Mac to Mac" key.
+Turn on Remote Login on each Mac. `authorized_keys` is in exact mode (only that key logs in):
+apply it at the Mac, not over SSH.
 
-### Stolen or compromised Mac
+## Commit signing and a stolen Mac
 
-Do these in order, from another device:
+Every commit and tag on both Macs is signed with one SSH key in 1Password ("Git signing"), through
+`op-ssh-sign` (Touch ID). One key, not one per Mac: 1Password syncs every key to every device, so
+the real boundary is the 1Password account. Claude Code commits on a Mac wait for the same Touch ID
+prompt (unattended runs time out). Cloud commits are unsigned: **squash-merge** their PRs so `main`
+only gets Verified commits.
 
-1. **Cut off 1Password.** On 1Password.com, open your account's list of authorized devices and deauthorize the Mac.
-   Change the 1Password account password (and the Secret Key if the Mac could have exposed it).
-   From here on the Mac can't sign, SSH or read secrets, even if it was left unlocked.
-2. **GitHub.** Settings > Sessions: sign the Mac out. Settings > SSH and GPG keys: delete the
-   signing key and the SSH auth key. Revoke the `GH_TOKEN` in 1Password's Dev vault (fnox) and
-   make a new one. Old commits keep their Verified badge: GitHub records it at push time.
-3. **Rotate the signing key.** Generate a new SSH key in 1Password, put its public key in
-   `user.signingkey` and `git/allowed_signers` (keep the old line in `allowed_signers` if you still
-   want old commits to verify locally), add it on GitHub as a Signing Key, commit, then `mb` on the
-   remaining Mac. Rotate the SSH auth key the same way and add it on GitHub as an Authentication Key.
-4. Lock or erase the Mac from Find My (iCloud.com).
+If a Mac is stolen or compromised, from another device:
+
+1. **1Password**: deauthorize the Mac on 1Password.com, change the account password (and Secret
+   Key if exposed). The Mac can no longer sign, SSH or read secrets.
+2. **GitHub**: Settings > Sessions, sign it out. Delete the signing and SSH auth keys. Revoke the
+   `GH_TOKEN` in the 1Password Dev vault and make a new one.
+3. **Rotate keys**: new signing key in 1Password, public half into `user.signingkey` in
+   `config.toml` and `git/allowed_signers`, add it on GitHub as a Signing Key, commit, `mb` on the
+   other Mac. Same for the SSH auth key (Authentication Key).
+4. Lock or erase the Mac from Find My.
 
 ## New project (scaffold tasks)
-
-Global [scaffolding tasks](https://mise.jdx.dev/mise-cookbook/presets.html) in
-[`tasks/scaffold/`](tasks/scaffold) start a project in one command, in a new directory or the current one:
 
 ```sh
 mise run scaffold:go my-api            # also: --module github.com/me/my-api
@@ -253,92 +141,31 @@ mise run scaffold:rust my-cli
 mise run scaffold:flutter my_app       # --org com.mycompany --platforms ios,android
 ```
 
-Every project gets the same layout: a `mise.toml` with its tools pinned to exact versions, a
-`.gitignore`, a git repo on `main`, a hello-world with one passing test, and the same tasks:
-
-| Task | Alias | Go | Python (uv) | Bun / Node | Rust | Flutter |
-| --- | --- | --- | --- | --- | --- | --- |
-| `install` | `i` | `go mod download` | `uv sync --locked` | `bun install` / `npm ci` | `cargo fetch` | `flutter pub get` |
-| `dev` | `d` | `go run .` | `uv run <name>` | watch `src/index.ts` | `cargo run` | `flutter run` |
-| `test` | `t` | `go test` | `pytest` | `bun test` / `node --test` | `cargo test` | `flutter test` |
-| `lint` | `l` | `go vet` | `ruff check` | Biome + `tsc` | `clippy` | `flutter analyze` |
-| `fmt` | `f` | `go fmt` | `ruff format` | Biome | `cargo fmt` | `dart format` |
-| `build` | `b` | `bin/` | `uv build` | `dist/` | `--release` | `mise run build ios` (or apk, ...) |
-| `check` | `c` | lint + test | | | | |
-
-Linters live in the project's lockfile where the ecosystem has one (ruff, Biome, TypeScript).
-Re-running a scaffold is safe: it keeps existing files and tasks. Shared helpers are in
-`tasks/scaffold/_lib.sh` (not executable, so it is not a task).
+Each gets a `mise.toml` with pinned tools, a `.gitignore`, a git repo on `main`, a hello-world with
+one test, and the same tasks: `install` (i), `dev` (d), `test` (t), `lint` (l), `fmt` (f),
+`build` (b), `check` (c). Re-running is safe: it keeps existing files and tasks.
 
 ## Claude Code
 
-Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev/agents.html):
+Following [mise's agent docs](https://mise.jdx.dev/agents.html):
 
-- **Tools and `[env]` in every command.** A merge entry puts a `SessionStart` hook into
-  `~/.claude/settings.json` (keys in [`claude/settings.json`](claude/settings.json); Claude Code keeps
-  owning the rest of the file). It makes Claude Code run `mise hook-env -s zsh` before each command,
-  so the agent gets the project's tool versions and `[env]`, and follows `cd` between projects,
-  without `mise x --`. Restart Claude Code sessions after the first `mb`.
-- **Shared settings.** The same merge entry sets what both Macs share: `model`, `effortLevel`,
-  `alwaysThinkingEnabled`, `tui`, `theme`, `env`, the notification flags and
-  `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
-  enabled there; it is only turned off everywhere if `claude/settings.json` sets it to `false`.
-  Only plugins wanted in every project belong here. Context7 is a claude.ai connector
-  instead (Settings > Connectors, OAuth sign-in), so it follows the account to Claude Code, the
-  desktop app, web and mobile with no key. The old context7 plugin is no longer declared here;
-  removing the key doesn't turn it off on a Mac that had it (merge leaves it), so uninstall it
-  once per Mac with `claude plugin uninstall context7@claude-plugins-official`. Stack-specific ones (superpowers,
-  gopls-lsp, grafana-mcp, ...) are enabled in each project's `.claude/settings.json`.
-  Keys left out on purpose: `statusLine`, `permissions`, `skipDangerousModePermissionPrompt`,
-  `modelSettings` (Claude Code writes it), and everything in `settings.local.json`.
-  `env` also sets `DISABLE_AUTOUPDATER=1`, the same choice as `autoUpdates: false` in
-  `~/.claude.json`.
-- **Global memory.** `~/.claude/CLAUDE.md` (instructions for every project) is a tracked dotfile,
-  so it syncs through the private dotfiles origin. It holds the git identity, so it never goes in
-  this public repo.
-- **Never synced:** `~/.claude.json` (OAuth and app state, user MCP servers), `.credentials.json`,
-  `history.jsonl`, `projects/` (sessions, per-project memory). Connectors and synced skills/plugins
-  follow the claude.ai account on their own.
-- **Rosé Pine.** Two parts, both switched on in `claude/settings.json`. The Claude desktop app is
-  themed by a mod, [`claude/mods/rose-pine`](claude/mods/rose-pine) (dark and Dawn, follows the
-  app's mode), loaded through `CLAUDE_CODE_PLUGIN_DIRS`; it draws nothing in a terminal. The terminal
-  UI uses [`claude/themes/`](claude/themes), linked into `~/.claude/themes`. `theme` selects the dark one and
-  doesn't follow light mode: `/theme` switches to Dawn until the next `mb`. Start a new session to see either.
-- **Desktop app.** A second merge entry sets the desktop app's shared preferences in
-  `~/Library/Application Support/Claude/claude_desktop_config.json` (keys in
-  [`claude/desktop.json`](claude/desktop.json)): dictation shortcut, Cowork browser and web search,
-  scheduled tasks, keep-awake, Remote Control defaults, and the Code tab's editor (Zed), PR
-  defaults and preview options (transcript links and file tabs open in the preview pane). Device ids, folder grants, permission modes and the app's internal flags stay per
-  machine. Quit the app before the first `mb` on a new Mac.
-- **`~/.claude.json`.** A merge entry sets a few global preferences (`autoConnectIde`,
-  `autoUpdates`, `showSpinnerTree`) and the user-scope MCP servers in `~/.claude.json`
-  ([`claude/claude.json`](claude/claude.json)); the rest is Claude Code's own state. No keys go
-  in it.
-- **Secrets (fnox + 1Password).** fnox's global config (`~/.config/fnox/config.toml`, a tracked
-  dotfile, since `fnox set` writes to it) maps names to API Credential items in the 1Password
-  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. CLIs get their token per command through wrappers in
-  `~/.config/zsh/cli-wrappers.zsh` (`gh() { fnox exec -- gh ...; }`), tracked with the rest of
-  `~/.config/zsh` and sourced from its `.zshenv` so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
-  memory for 8h, so 1Password asks for Touch ID only now and then. To add a CLI: put its token in
-  Dev, add it to `~/.config/fnox/config.toml`, and add one wrapper line. Nothing in bootstrap reads a secret,
-  so a fresh Mac never waits on 1Password; before sign-in the wrapped CLI just runs without a token.
-  Plan for cloud envs: the same fnox references with `OP_SERVICE_ACCOUNT_TOKEN` (a Dev-only service account). Use a secret only where
-  it is needed (`fnox exec -- <command>`, `fnox get NAME`) rather than exporting it into
-  every shell. To add one: create the item in Dev and add a line under `[secrets]`.
-- **The `mise` skill.** A `post-tools` hook runs `mise skills sync --global`, which links mise's
-  built-in skill (docs for the installed mise version) into `~/.claude/skills/mise`.
-- **No MCP server.** `mise mcp` exposes tools, tasks and env to clients without a shell. Claude Code
-  already runs `mise` directly, so it is left out.
-
-Check in a Claude Code session: `echo $PATH | tr : '\n' | head -3` shows mise install dirs, not only shims.
+- A `SessionStart` hook (merged into `~/.claude/settings.json` from
+  [`claude/settings.json`](claude/settings.json)) runs `mise hook-env` before each command, so the
+  agent gets the project's tools and `[env]`. Restart sessions after the first `mb`.
+- Merge entries also share settings across both Macs: [`claude/settings.json`](claude/settings.json),
+  [`claude/claude.json`](claude/claude.json) (`~/.claude.json` prefs and user MCP servers) and
+  [`claude/desktop.json`](claude/desktop.json) (desktop app). Merge owns only those keys. Quit the
+  desktop app before the first `mb` on a new Mac. Only plugins wanted in every project go here.
+- `~/.claude/CLAUDE.md` is a tracked dotfile (it holds the git identity, so not in this repo).
+  Credentials, history and sessions are never synced.
+- Secrets: fnox maps names to 1Password **Dev** vault items (`~/.config/fnox/config.toml`, a
+  tracked dotfile, references only). CLIs get tokens per command through wrappers in
+  `~/.config/zsh/cli-wrappers.zsh`. To add one: item in Dev, line in fnox config, one wrapper.
+- A `post-tools` hook links mise's own skill into `~/.claude/skills/mise`.
 
 ## Claude Cloud environments
 
-Cloud envs don't adopt this config. Each project's `mise.toml` declares its tools, and
-[`cloud/setup.sh`](cloud/setup.sh) installs mise and runs `mise install` per project.
-Paste it into the environment's setup script. It installs mise from `mise.run`, or from npm
-(`@jdxcode/mise`) when that host is blocked. Tools still download from their own hosts, so the
-environment's network policy must allow them (or use the "full" policy).
-
-Secrets: on Macs, the 1Password app and its SSH agent. In cloud, a 1Password service account
-(`OP_SERVICE_ACCOUNT_TOKEN`) with fnox, only when a project needs it.
+Cloud envs don't adopt this config. Paste [`cloud/setup.sh`](cloud/setup.sh) into the environment's
+setup script: it installs mise (from `mise.run`, or npm when that is blocked) and runs `mise install`
+per project. Tools download from their own hosts, so the network policy must allow them. Secrets,
+only when a project needs them: fnox with a Dev-only `OP_SERVICE_ACCOUNT_TOKEN`.
