@@ -71,6 +71,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:1password" = "latest"
 "brew-cask:1password-cli" = "latest"
 "brew-cask:claude" = "latest"
+"brew-cask:claude-code" = "latest" # `claude` CLI (and the `cc` alias); the desktop app keeps its own copy. Updated by mbup (DISABLE_AUTOUPDATER)
 "brew-cask:zed" = "latest"
 "brew-cask:docker-desktop" = "latest"
 "brew-cask:rex-app" = "latest" # Rex terminal (official cask; auto-updates, links the `rex` CLI)
