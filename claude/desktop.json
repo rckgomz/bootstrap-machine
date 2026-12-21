@@ -16,7 +16,9 @@
     "epitaxyPrefs": {
       "claude-code-preferred-editor": "zed",
       "cc-landing-worktree-enabled": true,
-      "epitaxy-pr-create-mode": "create"
+      "epitaxy-pr-create-mode": "create",
+      "epitaxy-transcript-links-in-preview": true,
+      "epitaxy-files-preview-tabs": true
     },
     "launchPreviewStorage": "shared",
     "chicagoEnabled": true

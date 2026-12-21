@@ -5,6 +5,7 @@
   "tui": "fullscreen",
   "theme": "custom:rose-pine",
   "env": {
+    "DISABLE_AUTOUPDATER": "1",
     "CLAUDE_CODE_PLUGIN_DIRS": "~/.config/mise/claude/mods/rose-pine"
   },
   "inputNeededNotifEnabled": true,

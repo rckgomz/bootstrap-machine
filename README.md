@@ -291,6 +291,11 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   gopls-lsp, grafana-mcp, ...) are enabled in each project's `.claude/settings.json`.
   Keys left out on purpose: `statusLine`, `permissions`, `skipDangerousModePermissionPrompt`,
   `modelSettings` (Claude Code writes it), and everything in `settings.local.json`.
+  `env` also sets `DISABLE_AUTOUPDATER=1`, the same choice as `autoUpdates: false` in
+  `~/.claude.json`.
+- **Global memory.** `~/.claude/CLAUDE.md` (instructions for every project) is a tracked dotfile,
+  so it syncs through the private dotfiles origin. It holds the git identity, so it never goes in
+  this public repo.
 - **Never synced:** `~/.claude.json` (OAuth and app state, user MCP servers), `.credentials.json`,
   `history.jsonl`, `projects/` (sessions, per-project memory). Connectors and synced skills/plugins
   follow the claude.ai account on their own.
@@ -302,8 +307,8 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
 - **Desktop app.** A second merge entry sets the desktop app's shared preferences in
   `~/Library/Application Support/Claude/claude_desktop_config.json` (keys in
   [`claude/desktop.json`](claude/desktop.json)): dictation shortcut, Cowork browser and web search,
-  scheduled tasks, keep-awake, Remote Control defaults, and the Code tab's editor (Zed) and PR
-  defaults. Device ids, folder grants, permission modes and the app's internal flags stay per
+  scheduled tasks, keep-awake, Remote Control defaults, and the Code tab's editor (Zed), PR
+  defaults and preview options (transcript links and file tabs open in the preview pane). Device ids, folder grants, permission modes and the app's internal flags stay per
   machine. Quit the app before the first `mb` on a new Mac.
 - **`~/.claude.json`.** A merge entry sets a few global preferences (`autoConnectIde`,
   `autoUpdates`, `showSpinnerTree`) and the user-scope MCP servers in `~/.claude.json`

@@ -71,6 +71,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:1password" = "latest"
 "brew-cask:1password-cli" = "latest"
 "brew-cask:claude" = "latest"
+"brew-cask:claude-code" = "latest" # `claude` CLI (and the `cc` alias); the desktop app keeps its own copy. Updated by mbup (DISABLE_AUTOUPDATER)
 "brew-cask:zed" = "latest"
 "brew-cask:docker-desktop" = "latest"
 "brew-cask:rex-app" = "latest" # Rex terminal (official cask; auto-updates, links the `rex` CLI)
@@ -441,6 +442,11 @@ exclude = [".DS_Store"]
 # fnox global config: references to 1Password items (vault "Dev"), never values.
 # Tracked because `fnox set` writes to it.
 [dotfiles."~/.config/fnox/config.toml"]
+mode = "track"
+
+# Claude Code's global memory (instructions for every project). Tracked, not deployed: it holds
+# the git identity (an email, so not in this public repo) and /memory edits it in place.
+[dotfiles."~/.claude/CLAUDE.md"]
 mode = "track"
 
 [dotfiles."~/.config/1Password/ssh/agent.toml"]
