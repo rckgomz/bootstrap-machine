@@ -419,7 +419,7 @@ source = "delta/rose-pine.gitconfig"
 mode = "symlink"
 
 [dotfiles."~/.config/zsh"]
-mode = "track" # also secrets.zsh: the fnox-wrapped CLIs (gh, ...), sourced from .zshenv
+mode = "track" # also cli-wrappers.zsh, the fnox-wrapped CLIs (gh, ...). Not "secrets.zsh": mise skips files named like credential stores
 exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_Store"] # machine-only tweaks, shell history (may hold pasted tokens), completion cache and macOS junk stay local
 
 [dotfiles."~/.config/starship/starship.toml"]
