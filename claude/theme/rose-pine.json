@@ -1,0 +1,6 @@
+{
+  "theme": "custom:rose-pine",
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/.config/mise/claude/mods/rose-pine"
+  }
+}

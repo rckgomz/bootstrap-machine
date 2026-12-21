@@ -1,0 +1,44 @@
+# macOS theme: the stock macOS Golden Gate look instead of Rosé Pine, for every tool config.toml
+# themes. A mise config environment ("module"): it loads on top of config.toml only on a Mac
+# that selects it, and each key here replaces the same key there. Switch with
+# `mise run theme macos` / `mise run theme rose-pine`, which writes the selection to
+# ~/.config/mise/miserc.local.toml (per Mac, gitignored) and applies it.
+#
+# Keep every entry here an override of one in config.toml (same key, same dotfile id): switching
+# back then needs no `mise bootstrap unapply`, config.toml's values just apply again.
+#
+# Not here, because they follow on their own or live elsewhere:
+# - Rex: Apple System Colors (dark) / Apple System Colors Light, rex/themes/, picked by
+#   scripts/rex-themes.sh. fzf, lsd, Starship, zsh highlighting, ripgrep and jq use ANSI color
+#   numbers, so they follow Rex.
+# - Wallpaper: the system's Golden Gate wallpaper, set by scripts/wallpaper.sh --set.
+
+# Accent and text selection back to blue. The real default is "Multicolor", which is the
+# preference being absent, and mise never deletes a preference: blue is what Multicolor shows in
+# most apps.
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleAccentColor = 4
+AppleHighlightColor = "0.698039 0.843137 1.000000 Blue"
+
+# delta: stock diff colors (no Rosé Pine features), syntax colors from the terminal palette.
+[bootstrap.settings.git]
+include.path = "~/.config/git/themes/macos.gitconfig"
+delta.dark.syntax-theme = "ansi"
+delta.light.syntax-theme = "ansi"
+
+# bat's built-in "ansi" theme uses the terminal's palette, so it matches Rex in light and dark mode.
+[env]
+BAT_THEME_DARK = "ansi"
+BAT_THEME_LIGHT = "ansi"
+
+# Claude Code terminal UI follows the terminal's light or dark background ("auto"), and no mod:
+# the Claude apps keep their stock look.
+[dotfiles."~/.claude/settings.json/theme"]
+source = "claude/theme/macos.json"
+merge = true
+
+# Zed: Apple's own Xcode themes (xcode-themes extension).
+[dotfiles."~/.config/zed/settings.json/theme"]
+source = "zed/macos.json"
+merge = true
+format = "jsonc"

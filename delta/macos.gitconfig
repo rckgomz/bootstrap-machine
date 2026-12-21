@@ -1,0 +1,7 @@
+# macOS theme for delta: no color features, so delta uses its stock diff colors, and the syntax
+# colors come from bat's "ansi" theme (delta.dark/light.syntax-theme in config.theme-macos.toml),
+# which uses the terminal's palette (Apple System Colors in Rex).
+[delta "dark"]
+	dark = true
+[delta "light"]
+	light = true

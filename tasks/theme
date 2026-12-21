@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+#MISE description="Switch this Mac between the Rosé Pine and macOS themes (no argument: show the current one)"
+#USAGE arg "[theme]" help="rose-pine or macos"
+#USAGE flag "-y --yes" help="Apply without asking after the preview"
+# The macOS theme is the config environment "theme-macos" (config.theme-macos.toml). This task
+# selects it, or drops it, in ~/.config/mise/miserc.local.toml (per Mac, never committed, so each
+# Mac keeps its own theme across `mb`), previews the change, then applies only the parts a theme
+# touches and picks the matching Rex theme pair and wallpaper.
+set -euo pipefail
+
+CONFIG_DIR="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
+RC="$CONFIG_DIR/miserc.local.toml"
+# `mise run` exports the environments it loaded as MISE_ENV, which would override the file below.
+unset MISE_ENV
+. "$CONFIG_DIR/scripts/_theme.sh"
+
+current="$(theme_active)"
+want="${usage_theme:-}"
+if [[ -z "$want" ]]; then
+  echo "theme: $current (switch with: mise run theme rose-pine | mise run theme macos)"
+  exit 0
+fi
+case "$want" in
+  rose-pine | macos) ;;
+  *) echo "theme: unknown theme '$want' (rose-pine or macos)" >&2; exit 2 ;;
+esac
+
+# Write env in miserc.local.toml: every other environment stays, theme-macos is added or dropped.
+backup=""
+if [[ -f "$RC" ]]; then backup="$(cat "$RC")"; fi
+restore() { if [[ -n "$backup" ]]; then printf '%s\n' "$backup" >"$RC"; else rm -f "$RC"; fi; }
+envs="$(sed -n 's/^[[:space:]]*env[[:space:]]*=[[:space:]]*\[\(.*\)\].*/\1/p' "$RC" 2>/dev/null | tr -d '"'"'"' ' | tr ',' '\n' | grep -vx -e '' -e theme-macos || true)"
+[[ "$want" == macos ]] && envs="$(printf '%s\ntheme-macos' "$envs")"
+list="$(printf '%s\n' "$envs" | grep -v '^$' | sed 's/.*/"&"/' | paste -sd, - | sed 's/,/, /g')"
+others="$(grep -v '^[[:space:]]*env[[:space:]]*=' "$RC" 2>/dev/null || true)"
+{
+  [[ -n "$others" ]] && printf '%s\n' "$others"
+  printf 'env = [%s]\n' "$list"
+} >"$RC"
+
+parts="dotfiles,settings,macos-defaults"
+echo "theme: $current -> $want. Preview:"
+if ! mise bootstrap --only "$parts" --dry-run; then
+  restore; echo "theme: preview failed, nothing changed" >&2; exit 1
+fi
+if [[ -z "${usage_yes:-}" ]]; then
+  read -r -p "Apply the $want theme? [y/N] " answer
+  if [[ ! "$answer" =~ ^[Yy] ]]; then restore; echo "theme: not applied, still $current"; exit 0; fi
+fi
+mise bootstrap --only "$parts" --yes
+"$CONFIG_DIR/scripts/rex-themes.sh" --select
+"$CONFIG_DIR/scripts/wallpaper.sh" --set
+
+cat <<EOF
+theme: $want applied. To see it everywhere:
+- open a new shell (or exec zsh -l) for bat and delta
+- quit and reopen the Claude app (its mod) and running Claude Code sessions
+- in the Claude app, set Settings > Code theme by hand (the app keeps it where mise can't write)
+- macOS accent and selection colors show in apps you reopen
+EOF

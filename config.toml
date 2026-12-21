@@ -118,7 +118,8 @@ preferred_view_style = "list"
 AppleInterfaceStyle = "Dark"
 AppleKeyboardUIMode = 2 # Tab moves focus between all controls (keyboard navigation)
 # Rosé Pine: accent purple (closest built-in to iris; macOS has no custom accent) and text
-# selection in iris #c4a7e7. Apps pick these up when they restart (or log out and in).
+# selection in iris #c4a7e7 (config.theme-macos.toml sets blue). Apps pick these up when they
+# restart (or log out and in).
 AppleAccentColor = 5
 AppleHighlightColor = "0.768627 0.654902 0.905882 Other"
 
@@ -132,8 +133,9 @@ EnableTiledWindowMargins = false
 # Rex keeps its settings in this prefs domain (there is no ~/.config/rex, and
 # ~/Library/Application Support/rex is state, sockets and keys: never track it).
 # Only the choices worth sharing; window frames, servers and update state stay per Mac.
-# Themes are NOT set here: Rosé Pine is imported once per Mac by scripts/rex-themes.sh (Rex gives each
-# import a random custom-<uuid> id and stores it as binary data, which mise can't write).
+# Themes are NOT set here: scripts/rex-themes.sh imports rex/themes/ once per Mac and picks the
+# pair for this Mac's theme (Rex gives each import a random custom-<uuid> id and stores the list
+# as binary data, which mise can't write).
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
 # Remote Control (Settings > General): lets the `rex` CLI, scripts and agents (Claude included)
@@ -339,9 +341,13 @@ d64 = "base64 --decode"
 source = "claude/settings.json"
 merge = true
 
-# Rosé Pine for the Claude Code terminal UI ("theme" in claude/settings.json picks the dark one;
-# a custom theme doesn't follow light mode). The Claude apps are themed by claude/mods/rose-pine,
-# loaded through CLAUDE_CODE_PLUGIN_DIRS in the same file.
+# Theme keys of the same file, in their own entry so config.theme-macos.toml can swap them:
+# "theme" (Rosé Pine for the Claude Code terminal UI; a custom theme doesn't follow light mode) and
+# CLAUDE_CODE_PLUGIN_DIRS, which loads claude/mods/rose-pine to theme the Claude apps.
+[dotfiles."~/.claude/settings.json/theme"]
+source = "claude/theme/rose-pine.json"
+merge = true
+
 [dotfiles."~/.claude/themes/rose-pine.json"]
 source = "claude/themes/rose-pine.json"
 mode = "symlink"
@@ -384,9 +390,10 @@ description = "Pull tracked dotfiles from the dotfiles origin"
 run = "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/dotfiles-pull.sh\""
 
 # Last, after the defaults step turned on Rex's Remote Control. Each warns, never stops the run.
-# wallpaper.sh downloads the Rosé Pine wallpaper once and sets it only that first time.
+# Both follow the theme this Mac picked (`mise run theme`): rex-themes.sh imports missing Rex themes,
+# and wallpaper.sh sets the Rosé Pine wallpaper only when it first downloads it.
 [bootstrap.hooks.final]
-description = "Rosé Pine: import missing Rex themes, first-time wallpaper"
+description = "Theme: import missing Rex themes, first-time wallpaper"
 run = [
   "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/rex-themes.sh\"",
   "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/wallpaper.sh\"",
@@ -411,6 +418,12 @@ mode = "symlink"
 source = "delta/rose-pine.gitconfig"
 mode = "symlink"
 
+# The macOS theme's delta file (included instead by config.theme-macos.toml). Deployed on every
+# Mac, so switching themes only changes include.path.
+[dotfiles."~/.config/git/themes/macos.gitconfig"]
+source = "delta/macos.gitconfig"
+mode = "symlink"
+
 [dotfiles."~/.config/zsh"]
 mode = "track" # also cli-wrappers.zsh, the fnox-wrapped CLIs (gh, ...). Not "secrets.zsh": mise skips files named like credential stores
 exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_Store"] # machine-only tweaks, shell history (may hold pasted tokens), completion cache and macOS junk stay local
@@ -429,6 +442,14 @@ mode = "track" # NOT hosts.yml: that one holds the gh auth token
 
 [dotfiles."~/.config/zed/settings.json"]
 mode = "track"
+
+# Zed's theme keys (JSONC: mise keeps the file's comments). Its own entry, so the macOS theme can
+# swap it. The file is synced between Macs, so give both Macs the same theme or this key flips
+# back and forth in its history.
+[dotfiles."~/.config/zed/settings.json/theme"]
+source = "zed/rose-pine.json"
+merge = true
+format = "jsonc"
 
 # ripgrep defaults (RIPGREP_CONFIG_PATH in [env]); batgrep and fzf previews inherit them
 [dotfiles."~/.config/ripgrep/config"]

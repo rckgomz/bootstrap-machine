@@ -1,0 +1,6 @@
+rex/themes/ holds Ghostty-format theme files that scripts/rex-themes.sh imports into Rex.
+Each file's name is the theme's name in Rex, so the files carry no comment header.
+
+- "Rosé Pine", "Rosé Pine Dawn": the Rosé Pine palette (https://rosepinetheme.com, MIT).
+- "Apple System Colors", "Apple System Colors Light": https://github.com/mbadolato/iTerm2-Color-Schemes
+  ghostty/ at 81b76079 (MIT, Copyright (c) 2011 to Present Mark Badolato).

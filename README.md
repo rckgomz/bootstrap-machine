@@ -99,11 +99,25 @@ launchd scripts don't read zsh files: use `#!/usr/bin/env zsh` or `mise x -- cmd
 git diffs go through `delta`, `less` opens archives and PDFs through `batpipe`, and fzf uses `fd`
 with bat/lsd previews.
 
-**Theme: Rosé Pine (main) in dark mode, Dawn in light**, everywhere. Terminal tools use ANSI color
-numbers so they follow Rex; bat, delta, Rex, macOS (accent, wallpaper) and the Claude apps get the
-official files from this repo. Rex themes and the wallpaper are applied by `final` hooks, which
-retry on the next `mb` if Rex isn't open. **Chrome is manual**, once per profile:
-[rose-pine/google-chrome](https://github.com/rose-pine/google-chrome).
+**Theme: Rosé Pine (main) in dark mode, Dawn in light**, everywhere, or **the stock macOS
+Golden Gate look**, picked per Mac:
+
+```sh
+mise run theme            # which one this Mac uses
+mise run theme macos      # preview, confirm, apply (-y skips the question)
+mise run theme rose-pine
+```
+
+The macOS theme is the config environment `theme-macos` (`config.theme-macos.toml`, loaded on top of
+`config.toml`); the task selects it in `~/.config/mise/miserc.local.toml`, so `mb` keeps each Mac's
+choice. Terminal tools use ANSI color numbers so they follow Rex (Rosé Pine, or Apple System
+Colors). bat and delta use the Rosé Pine files here or bat's `ansi` theme, Claude Code uses
+`custom:rose-pine` or `auto`, the Claude apps get the Rosé Pine mod or none, Zed uses Rosé Pine or
+the Xcode themes, and macOS gets the purple or blue accent and the Rosé Pine or Golden Gate
+wallpaper. Rex themes are imported by a `final` hook, which retries on the next `mb` if Rex isn't open.
+Zed's settings sync between Macs, so give both Macs the same theme. **By hand**: the Claude app's
+code theme (Settings > Code) and Chrome, once per profile
+([rose-pine/google-chrome](https://github.com/rose-pine/google-chrome)).
 
 ## Mac to Mac
 

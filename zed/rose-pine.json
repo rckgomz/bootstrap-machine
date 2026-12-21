@@ -1,0 +1,11 @@
+{
+  "auto_install_extensions": {
+    "rose-pine-theme": true,
+    "xcode-themes": true
+  },
+  "theme": {
+    "mode": "system",
+    "dark": "Rosé Pine",
+    "light": "Rosé Pine Dawn"
+  }
+}
