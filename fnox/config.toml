@@ -10,7 +10,6 @@ vault = "Dev"
 
 [secrets]
 GH_TOKEN = { provider = "op", value = "GH_TOKEN/credential" } # gh, via the wrapper in shell/secrets.zsh
-CONTEXT7_API_KEY = { provider = "op", value = "Contex7 API Key/credential" } # Context7 MCP, via claude/context7-mcp.sh (item title spelled as in 1Password)
 
 # The daemon keeps resolved values in memory (never on disk), shared by every command of this
 # user, so Claude Code's shells reuse them instead of asking 1Password each time.

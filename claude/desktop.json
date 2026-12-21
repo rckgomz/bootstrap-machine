@@ -1,13 +1,5 @@
 {
   "coworkUserFilesPath": "{{ env.HOME }}/Documents/Claude",
-  "mcpServers": {
-    "context7": {
-      "command": "{{ env.HOME }}/.config/mise/claude/context7-mcp.sh",
-      "args": [
-        "stdio"
-      ]
-    }
-  },
   "preferences": {
     "quickEntryDictationShortcut": "capslock",
     "coworkPreferredBrowser": "built_in",
