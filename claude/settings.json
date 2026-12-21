@@ -5,9 +5,6 @@
   "tui": "fullscreen",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "enabledPlugins": {
-    "context7@claude-plugins-official": true
-  },
   "extraKnownMarketplaces": {
     "railway-skills": {
       "source": {
