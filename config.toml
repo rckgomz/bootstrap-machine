@@ -14,9 +14,14 @@ go = "latest"
 python = "3.13"
 uv = "latest"
 bun = "latest"
-rust = "stable"
+rust = { version = "stable", components = ["rustfmt", "clippy"] } # rustfmt also feeds prettybat
 node = "lts"
 flutter = "3.50.3-stable" # latest stable (2026-12-10); bump by hand, projects pin their own
+# Formatters, global defaults like the toolchains above (a project's mise.toml can pin its own).
+# prettybat (bat-extras) formats code with them before showing it; yq and rustfmt cover JSON/YAML/Rust.
+prettier = "latest" # JS/TS, CSS, Markdown, HTML, JSON, YAML (npm package, runs on node above)
+shfmt = "latest"    # shell
+black = "latest"    # Python (prettybat only knows black; projects format with ruff)
 fnox = "latest" # secrets: resolves references to 1Password (see fnox/config.toml)
 
 # ---------------------------------------------------------------------------
@@ -57,6 +62,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew:act" = "latest"
 "brew:actionlint" = "latest"
 "brew:cocoapods" = "latest"
+"brew:clang-format" = "latest" # C, C++, Objective-C formatter (prettybat); not in Xcode CLT
 # --- libraries and docs tooling ---
 "brew:librsvg" = "latest"
 "brew:libpq" = "latest" # psql, pg_dump (client only; keg-only: ~/.config/zsh/.zshenv adds /opt/homebrew/opt/libpq/bin to PATH)
@@ -225,9 +231,10 @@ export ZDOTDIR="$HOME/.config/zsh"
 
 # Global env (set by mise activate in every directory)
 [env]
-FZF_DEFAULT_COMMAND = "fd . {{env.HOME}}"
-FZF_CTRL_T_COMMAND = "{{env.FZF_DEFAULT_COMMAND}}"
-FZF_ALT_C_COMMAND = "fd -t d . {{env.HOME}}"
+# fzf lists from the current folder with fd: hidden files too, never .git, and .gitignore respected.
+FZF_DEFAULT_COMMAND = "fd --type f --hidden --follow --exclude .git"
+FZF_CTRL_T_COMMAND = "fd --hidden --follow --exclude .git" # files and folders
+FZF_ALT_C_COMMAND = "fd --type d --hidden --follow --exclude .git"
 # Ctrl-T previews files with bat and folders with lsd; Alt-C previews the folder tree. Ctrl-/ hides it.
 FZF_CTRL_T_OPTS = "--preview 'if [ -d {} ]; then lsd --tree --depth 2 --color=always --icon=always {}; else bat -n --color=always --line-range :500 {}; fi' --bind 'ctrl-/:toggle-preview'"
 FZF_ALT_C_OPTS = "--preview 'lsd --tree --depth 2 --color=always --icon=always {}' --bind 'ctrl-/:toggle-preview'"
@@ -241,6 +248,11 @@ BAT_THEME_LIGHT = "rose-pine-dawn"
 # `batman` with no argument searches every man page with fzf.
 MANPAGER = "sh -c 'col -bx | bat -l man -p'"
 MANROFFOPT = "-c"
+# less shows archives, folders, PDFs, images' metadata, ... through batpipe (bat-extras), in color.
+# This is what `eval "$(batpipe)"` would set. LESS keeps git's own default (FRX) for its pager.
+LESSOPEN = "|/opt/homebrew/bin/batpipe %s"
+BATPIPE = "color"
+LESS = "-FRX"
 BATDIFF_USE_DELTA = "true" # batdiff prints through delta, like git diff
 RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/ripgrep/config"
 # jq colors, Rosé Pine by ANSI number (no official port): null muted, booleans rose, numbers and
