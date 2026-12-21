@@ -291,7 +291,7 @@ mode = "symlink"
 # Claude desktop app preferences shared by both Macs (dictation shortcut, Cowork browser and
 # web search, scheduled tasks, keep-awake, Code tab editor and PR defaults). The app writes the
 # rest of this file itself: device ids, folder grants, permission modes and internal flags stay
-# per machine. Quit the app before the first apply on a Mac so it doesn't overwrite the keys.
+# per machine, and so does sidebarMode (the app rewrites it when you switch views). Quit the app before the first apply on a Mac so it doesn't overwrite the keys.
 [dotfiles."~/Library/Application Support/Claude/claude_desktop_config.json/mise"]
 source = "claude/desktop.json"
 merge = true
