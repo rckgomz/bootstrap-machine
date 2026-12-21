@@ -2,6 +2,6 @@ rex/themes/ holds Ghostty-format theme files that scripts/rex-themes.sh imports 
 Each file's name is the theme's name in Rex, so the files carry no comment header.
 
 - "Rosé Pine", "Rosé Pine Dawn": the Rosé Pine palette (https://rosepinetheme.com, MIT).
-- "macOS", "macOS Light": Apple's system colors (dark mode; increased-contrast light mode), laid
-  out in config.theme-macos.toml. Bright slots hold the sibling system colors (9 pink, 11 orange,
-  12 cyan, 13 indigo, 14 mint), so tools can use them by ANSI number.
+- "macOS Classic Dark", "macOS Classic Light": the terminal colors of huacnlee/zed-theme-macos-classic
+  (MIT, Copyright (c) 2023 Jason Lee), with readable neutrals in slots 0, 7, 8 and 15 (its dark
+  terminal swaps black and white). See config.theme-macos.toml.

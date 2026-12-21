@@ -1,8 +1,7 @@
-# macOS theme for lsd, by ANSI name so it follows Rex (macOS / macOS Light). lsd's dark_* names
-# are slots 1-6, the plain names 9-14: dark_red red, dark_green green, dark_yellow yellow,
-# dark_blue blue, dark_magenta purple, dark_cyan teal, red pink, yellow orange, blue cyan,
-# magenta indigo, cyan mint, grey label, dark_grey gray.
-user: blue
+# macOS theme for lsd, by ANSI name so it follows Rex (macOS Classic Dark / Light). Slots carry
+# the theme's syntax roles: dark_red errors, dark_green strings, dark_yellow attributes, dark_blue
+# keywords, dark_magenta types, dark_cyan functions, grey text, dark_grey comments.
+user: dark_blue
 group: dark_cyan
 permission:
   read: dark_green
@@ -10,20 +9,20 @@ permission:
   exec: dark_red
   exec-sticky: dark_magenta
   no-access: dark_grey
-  octal: magenta
-  acl: magenta
-  context: dark_cyan
+  octal: dark_cyan
+  acl: dark_cyan
+  context: dark_blue
 date:
-  hour-old: dark_blue
-  day-old: blue
+  hour-old: dark_cyan
+  day-old: dark_blue
   older: dark_grey
 size:
   none: dark_grey
   small: dark_green
-  medium: yellow
+  medium: dark_yellow
   large: dark_red
 inode:
-  valid: magenta
+  valid: dark_magenta
   invalid: dark_grey
 links:
   valid: dark_magenta
@@ -38,5 +37,5 @@ git-status:
   typechange: dark_yellow
   deleted: dark_red
   renamed: dark_magenta
-  modified: yellow
-  conflicted: red
+  modified: dark_yellow
+  conflicted: dark_red

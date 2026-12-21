@@ -1,6 +1,7 @@
-# macOS theme: a palette built from Apple's system colors (the macOS Golden Gate look), applied to
-# every tool config.toml themes with Rosé Pine, the same way: Rex holds the palette, and the
-# terminal tools pick colors by ANSI number so they follow it in dark and light mode.
+# macOS theme: the macOS default dark and light look, from the macOS Classic Zed theme
+# (huacnlee/zed-theme-macos-classic, MIT), applied to every tool config.toml themes with Rosé Pine,
+# the same way: Rex holds the palette, and the terminal tools pick colors by ANSI number so they
+# follow it in dark and light mode.
 # A mise config environment ("module"): it loads on top of config.toml only on a Mac that selects
 # it, and each key here replaces the same key there. Switch with `mise run theme macos` /
 # `mise run theme rose-pine`, which writes the selection to ~/.config/mise/miserc.local.toml (per
@@ -9,17 +10,15 @@
 # Keep every entry here an override of one in config.toml (same key, same dotfile id): switching
 # back then needs no `mise bootstrap unapply`, config.toml's values just apply again.
 #
-# The palette (rex/themes/macOS, macOS Light): Apple's dark-mode system colors, and the
-# increased-contrast light ones so text stays readable on white. ANSI slots:
-#   0 surface (systemGray5)  1 red     2 green   3 yellow  4 blue    5 purple  6 teal
-#   7 label                  8 gray (secondaryLabel)                 9 pink    10 green
-#   11 orange                12 cyan   13 indigo 14 mint   15 white (black in light)
-# Roles follow Xcode and macOS: blue accent (prompt, pointer, links), cyan commands, pink
-# keywords, red strings and errors, yellow matches (like Find), orange changes, gray secondary.
+# The palette (rex/themes/macOS Classic Dark, macOS Classic Light) is the Zed theme's terminal
+# colors, whose slots carry its syntax roles: amber/gold in dark mode, blue/navy in light.
+#   1 red (errors)  2 strings  3 attributes, constants  4 keywords  5 types  6 functions
+#   9-14 the lighter versions. 0, 7, 8 and 15 are readable neutrals (surface, text, comment gray,
+#   bright text): the Zed theme's own dark terminal swaps black and white.
 #
 # Not here, because they live elsewhere:
 # - Rex: picked by scripts/rex-themes.sh.
-# - Wallpaper: the system's Golden Gate wallpaper, set by scripts/wallpaper.sh --set.
+# - Wallpaper: the system's Golden Gate wallpaper (by hand: macOS doesn't expose it as a file).
 
 # Accent and text selection back to blue. The real default is "Multicolor", which is the
 # preference being absent, and mise never deletes a preference: blue is what Multicolor shows in
@@ -28,7 +27,7 @@
 AppleAccentColor = 4
 AppleHighlightColor = "0.698039 0.843137 1.000000 Blue"
 
-# delta: the macOS palette's diff colors (delta/macos.gitconfig), syntax colors from bat's "ansi"
+# delta: the macOS Classic diff colors (delta/macos.gitconfig), syntax colors from bat's "ansi"
 # theme, which uses the terminal palette.
 [bootstrap.settings.git]
 include.path = "~/.config/git/themes/macos.gitconfig"
@@ -36,17 +35,17 @@ delta.dark.syntax-theme = "ansi"
 delta.light.syntax-theme = "ansi"
 
 # bat's built-in "ansi" theme uses the terminal's palette, so it matches Rex in light and dark mode.
-# fzf, jq and ripgrep by ANSI number (slots above). fzf: matches yellow, pointer blue, marker pink.
-# jq: null gray, booleans pink, numbers yellow, strings red, keys purple (Xcode's roles).
-# ripgrep reads ripgrep/macos: the tracked config's flags with macOS colors.
+# fzf, jq and ripgrep by ANSI number (slots above). fzf: matches keyword color, pointer function
+# color. jq: null gray, booleans/numbers constant color, strings green, keys keyword color.
+# ripgrep reads ripgrep/macos: the tracked config's flags with macOS Classic colors.
 [env]
 BAT_THEME_DARK = "ansi"
 BAT_THEME_LIGHT = "ansi"
-FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:3,fg+:15,bg+:0,hl+:3,border:8,header:6,gutter:-1,spinner:11,info:12,pointer:4,marker:9,prompt:4"
-JQ_COLORS = "0;90:0;91:0;91:0;33:0;31:1;39:1;39:0;35"
+FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:4,fg+:15,bg+:0,hl+:4,border:8,header:2,gutter:-1,spinner:3,info:6,pointer:6,marker:1,prompt:8"
+JQ_COLORS = "0;90:0;33:0;33:0;33:0;32:1;39:1;39:0;34"
 RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/mise/ripgrep/macos"
 
-# Starship, lsd and zsh-syntax-highlighting: macOS roles by ANSI number.
+# Starship, lsd and zsh-syntax-highlighting: macOS Classic roles by ANSI number.
 [dotfiles."~/.config/starship/starship.toml/theme"]
 source = "starship/macos.toml"
 merge = true
@@ -59,13 +58,13 @@ merge = true
 source = "zsh/macos-highlight.zsh"
 template = "tera"
 
-# Claude Code terminal UI: claude/themes/macos.json (dark; like Rosé Pine, a custom theme doesn't
-# follow light mode). The Claude apps: the claude/mods/macos mod (the same palette, dark and light).
+# Claude Code terminal UI: claude/themes/macos.json (macOS Classic Dark; like Rosé Pine, a custom
+# theme doesn't follow light mode). The Claude apps: claude/mods/macos (dark and light).
 [dotfiles."~/.claude/settings.json/theme"]
 source = "claude/theme/macos.json"
 merge = true
 
-# Zed: Apple's own Xcode themes (xcode-themes extension).
+# Zed: the macOS Classic themes themselves (macos-classic extension).
 [dotfiles."~/.config/zed/settings.json/theme"]
 source = "zed/macos.json"
 merge = true

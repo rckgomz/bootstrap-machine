@@ -99,8 +99,9 @@ launchd scripts don't read zsh files: use `#!/usr/bin/env zsh` or `mise x -- cmd
 git diffs go through `delta`, `less` opens archives and PDFs through `batpipe`, and fzf uses `fd`
 with bat/lsd previews.
 
-**Theme: Rosé Pine (main) in dark mode, Dawn in light**, everywhere, or **macOS**: a palette from
-Apple's system colors (the Golden Gate look), applied the same way. Picked per Mac:
+**Theme: Rosé Pine (main) in dark mode, Dawn in light**, everywhere, or **macOS**: the macOS default
+dark and light look, from the [macOS Classic](https://github.com/huacnlee/zed-theme-macos-classic)
+Zed theme, applied the same way. Picked per Mac:
 
 ```sh
 mise run theme            # which one this Mac uses
@@ -110,14 +111,13 @@ mise run theme rose-pine
 
 The macOS theme is the config environment `theme-macos` (`config.theme-macos.toml`, loaded on top of
 `config.toml`); the task selects it in `~/.config/mise/miserc.local.toml`, so `mb` keeps each Mac's
-choice. Rex holds each palette (Rosé Pine / Dawn, or macOS / macOS Light), and fzf, lsd, Starship,
+choice. Rex holds each palette (Rosé Pine / Dawn, or macOS Classic Dark / Light), and fzf, lsd, Starship,
 zsh highlighting, rg and jq pick colors by ANSI number with each theme's roles, so they follow it
 in dark and light mode. bat uses the Rosé Pine files or its `ansi` theme, delta, Claude Code and
-macOS (accent, wallpaper) get each theme's colors, the Claude apps get the Rosé Pine or macOS mod, and Zed uses Rosé Pine or the Xcode themes. The macOS palette and roles are listed at
+macOS (accent, wallpaper) get each theme's colors, the Claude apps get the Rosé Pine or macOS mod, and Zed uses Rosé Pine or macOS Classic. The macOS palette and roles are listed at
 the top of `config.theme-macos.toml`. Rex themes are imported by a `final` hook, which retries on
 the next `mb` if Rex isn't open. Zed, Starship, lsd and `.zshrc` sync between Macs, so give both
-Macs the same theme. **By hand** after switching: the Claude app's code theme (Settings > Code), and
-Chrome once per profile: [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome),
+Macs the same theme. **By hand** after switching: the wallpaper (Golden Gate) and Chrome once per profile: [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome),
 or Settings > Appearance > Reset to default for macOS (Chrome then follows the system).
 
 ## Mac to Mac

@@ -1,52 +1,50 @@
 import { makeColors } from './make-colors.js'
 
-// macOS: Apple's system colors, the same palette as rex/themes/macOS and macOS Light
-// (config.theme-macos.toml lists it). Dark mode: macOS dark window grays and the dark-mode
-// system colors. Light mode: the light grays and the increased-contrast system colors, which
-// read on white. Blue is the macOS accent.
+// macOS Classic (huacnlee/zed-theme-macos-classic, MIT): the macOS default look, dark and light,
+// the same palette as rex/themes/macOS Classic Dark and Light (config.theme-macos.toml).
 export const { theme, problems } = makeColors({
-  label: 'macOS',
-  // Code blocks: GitHub's light/dark code themes, the closest built-in to Xcode's defaults.
+  label: 'macOS Classic',
+  // Code blocks: the app only offers built-in code themes; GitHub's are the closest.
   codeTheme: { light: 'github-light', dark: 'github-dark' },
   dark: {
     gray: {
       anchors: {
-        'surface-0': '#1e1e1e', // window background
-        'surface-1': '#252527',
-        'surface-2': '#2c2c2e', // systemGray5
-        'surface-3': '#2c2c2e', // same as surface-2, as in the Rosé Pine mod
-        'text-primary': '#e5e5e5', // label
-        'text-secondary': '#c7c7cc',
-        'text-muted': '#98989d', // secondaryLabel
+        'surface-0': '#131313', // editor background
+        'surface-1': '#1e1d1e', // panels
+        'surface-2': '#232323', // tab bar
+        'surface-3': '#232323',
+        'text-primary': '#caccca', // text
+        'text-secondary': '#b4b4b4',
+        'text-muted': '#9e9e9e', // muted, comments
       },
     },
     roles: {
-      accent: '#0a84ff', // blue
-      danger: '#ff453a', // red
-      success: '#32d74b', // green
-      warning: '#ff9f0a', // orange
-      pro: '#bf5af2', // purple
+      accent: '#72cffe', // cursor
+      danger: '#c74028', // red
+      success: '#62ba46', // strings
+      warning: '#c28b12', // keywords
+      pro: '#efb0c2',
     },
-    git: { added: '#32d74b', removed: '#ff453a', modified: '#ff9f0a', merged: '#bf5af2' },
+    git: { added: '#6d94e9', removed: '#c74028', modified: '#b0a878', merged: '#efb0c2' },
   },
   light: {
     gray: {
       anchors: {
-        'surface-0': '#f5f5f7', // window background
-        'surface-1': '#ffffff', // content (text views, cards)
-        'surface-2': '#ffffff', // the design system paints 2 and 3 with one gray in light mode
-        'text-primary': '#1d1d1f', // label
-        'text-secondary': '#3a3a3c',
-        'text-muted': '#6c6c70', // secondaryLabel, increased contrast
+        'surface-0': '#f9f9f9', // panels
+        'surface-1': '#ffffff', // editor background
+        'surface-2': '#ffffff',
+        'text-primary': '#000000', // text
+        'text-secondary': '#333333', // properties, variables
+        'text-muted': '#505050', // muted
       },
     },
     roles: {
-      accent: '#0040dd', // blue, increased contrast
-      danger: '#d70015', // red
-      success: '#248a3d', // green
-      warning: '#c93400', // orange
-      pro: '#8944ab', // purple
+      accent: '#1f6ae2', // accent
+      danger: '#d21f07', // red
+      success: '#036a07', // strings
+      warning: '#9e7008', // modified
+      pro: '#6f42c1', // types
     },
-    git: { added: '#248a3d', removed: '#d70015', modified: '#c93400', merged: '#8944ab' },
+    git: { added: '#1642ff', removed: '#d21f07', modified: '#9e7008', merged: '#6f42c1' },
   },
 })

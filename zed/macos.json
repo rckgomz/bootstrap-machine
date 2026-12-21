@@ -1,11 +1,11 @@
 {
   "auto_install_extensions": {
     "rose-pine-theme": true,
-    "xcode-themes": true
+    "macos-classic": true
   },
   "theme": {
     "mode": "system",
-    "dark": "Xcode Default Dark",
-    "light": "Xcode Default Light"
+    "dark": "macOS Classic Dark",
+    "light": "macOS Classic Light"
   }
 }
