@@ -280,16 +280,15 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   so the agent gets the project's tool versions and `[env]`, and follows `cd` between projects,
   without `mise x --`. Restart Claude Code sessions after the first `mb`.
 - **Shared settings.** The same merge entry sets what both Macs share: `model`, `effortLevel`,
-  `alwaysThinkingEnabled`, `tui`, `theme`, `env`, the notification flags,
-  `enabledPlugins` and `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
+  `alwaysThinkingEnabled`, `tui`, `theme`, `env`, the notification flags and
+  `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
   enabled there; it is only turned off everywhere if `claude/settings.json` sets it to `false`.
   Only plugins wanted in every project belong here. Context7 is a claude.ai connector
   instead (Settings > Connectors, OAuth sign-in), so it follows the account to Claude Code, the
   desktop app, web and mobile with no key. The old context7 plugin is no longer declared here;
   removing the key doesn't turn it off on a Mac that had it (merge leaves it), so uninstall it
   once per Mac with `claude plugin uninstall context7@claude-plugins-official`. Stack-specific ones (superpowers,
-  gopls-lsp, grafana-mcp, ...) are enabled in each project's `.claude/settings.json`; superpowers is
-  set to `false` here so it stays off globally (a project's own setting wins over this one).
+  gopls-lsp, grafana-mcp, ...) are enabled in each project's `.claude/settings.json`.
   Keys left out on purpose: `statusLine`, `permissions`, `skipDangerousModePermissionPrompt`,
   `modelSettings` (Claude Code writes it), and everything in `settings.local.json`.
   `env` also sets `DISABLE_AUTOUPDATER=1`, the same choice as `autoUpdates: false` in

@@ -10,9 +10,6 @@
   },
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": false
-  },
   "extraKnownMarketplaces": {
     "railway-skills": {
       "source": {
