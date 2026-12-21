@@ -244,10 +244,6 @@ FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:6,fg+:15,bg+:0,hl+:6,border:8,header:
 # bat picks one by the terminal background (its default, theme "auto"). Files: bat/themes/.
 BAT_THEME_DARK = "rose-pine"
 BAT_THEME_LIGHT = "rose-pine-dawn"
-# man pages through bat (zsh-bat plugin behavior, #17). batman (bat-extras) is still there by hand:
-# `batman` with no argument searches every man page with fzf.
-MANPAGER = "sh -c 'col -bx | bat -l man -p'"
-MANROFFOPT = "-c"
 # less shows archives, folders, PDFs, images' metadata, ... through batpipe (bat-extras), in color.
 # This is what `eval "$(batpipe)"` would set. LESS keeps git's own default (FRX) for its pager.
 LESSOPEN = "|/opt/homebrew/bin/batpipe %s"
@@ -271,6 +267,10 @@ lt = "lsd --tree --depth 2"
 # cat via bat (pages and highlights in a terminal, plain like cat when piped); rcat is the real one
 cat = "bat"
 rcat = "/bin/cat"
+# man pages through bat with batman (bat-extras): it sets MANPAGER/MANROFFOPT for its own run, and
+# `man` with no argument searches every man page with fzf. An alias, not MANPAGER=batman in [env]:
+# batman turns an existing MANPAGER into bat's pager, which would point back at itself.
+man = "batman"
 ".." = "cd .."
 "..." = "cd ../.."
 # git

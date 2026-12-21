@@ -132,7 +132,8 @@ autorestart = true # come back after a power cut (Remote Control, scheduled task
 - **CLI tools work together** (all from `config.toml`, nothing in `.zshrc`):
   - `ls` is `lsd` and `cat` is `bat` (`rcat` is the real `/bin/cat`). bat prints plain text when piped,
     so scripts and Claude Code see normal `cat` output.
-  - `man` pages render through bat (`MANPAGER`). `batman` (bat-extras) searches all man pages with fzf.
+  - `man` is `batman` (bat-extras): man pages render through bat, and `man` with no argument searches
+    every man page with fzf.
   - git diffs go through `delta`, themed with the official Rosé Pine port ([`delta/`](delta), included from
     `~/.gitconfig`) and bat's Rosé Pine syntax themes, dark or Dawn by the terminal background.
     `batdiff` uses delta too. `n`/`N` jump between files.
