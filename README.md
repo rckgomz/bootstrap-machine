@@ -81,8 +81,12 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
   Claude, Notion, Notion Calendar. Additive, so apps that register themselves stay. GUI apps go
   here, not in launchd agents.
 - **Defaults**: Finder path bar, status bar and list view; dark mode; full keyboard navigation;
-  macOS edge-drag tiling off (Spaceman tiles); Rex's SSH agent (1Password) and themes. Rex keeps
+  macOS edge-drag tiling off (Spaceman tiles); Rex's SSH agent (1Password) and Remote Control on (so the `rex` CLI and agents can drive it). Rex keeps
   its settings in the `com.superlogical.rex` prefs domain, so there is no Rex dotfile to track.
+- **Rex theme (Rosé Pine)**: [`rex/themes/`](rex/themes) holds Ghostty-format files for Rosé Pine
+  (dark) and Rosé Pine Dawn (light). Import them once per Mac in Rex > Settings > Theme > Import;
+  importing selects each for its mode. mise can't do this: Rex stores imported themes as binary data
+  under a random id per Mac. Import each file once only, or Rex lists it twice.
 - **Host checks** (`[bootstrap.settings.macos.expect]`): FileVault on, no automatic login, password
   after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
 

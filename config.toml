@@ -114,10 +114,14 @@ EnableTiledWindowMargins = false
 # Rex keeps its settings in this prefs domain (there is no ~/.config/rex, and
 # ~/Library/Application Support/rex is state, sockets and keys: never track it).
 # Only the choices worth sharing; window frames, servers and update state stay per Mac.
+# Themes are NOT set here: Rosé Pine is imported once per Mac from rex/themes/ (Rex gives each
+# import a random custom-<uuid> id and stores it as binary data, which mise can't write).
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
-"Workspace.darkThemeID" = "merino-dark"
-"Workspace.lightThemeID" = "merino-light"
+# Remote Control (Settings > General): lets the `rex` CLI, scripts and agents (Claude included)
+# drive the app: import themes, change settings, split panes, open files. Off by default in Rex.
+# mise turns it back on if it's switched off by hand.
+"rex.client.remoteControl" = true
 
 # Security state mise can check but not set (needs a password): `mise bootstrap` fails with
 # the fix if a Mac drifts. Power (pmset) is per Mac, so it is NOT here: put it in
