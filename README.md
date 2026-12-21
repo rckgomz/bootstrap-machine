@@ -246,7 +246,7 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   `alwaysThinkingEnabled`, `tui`, the notification flags, `enabledPlugins` and
   `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
   enabled there; it is only turned off everywhere if `claude/settings.json` sets it to `false`.
-  Only plugins wanted in every project belong here (context7). Stack-specific ones (superpowers,
+  Only plugins wanted in every project belong here. Stack-specific ones (superpowers,
   gopls-lsp, grafana-mcp, ...) are enabled in each project's `.claude/settings.json`.
   Keys left out on purpose: `statusLine`, `permissions`, `skipDangerousModePermissionPrompt`,
   `modelSettings` (Claude Code writes it), and everything in `settings.local.json`.
@@ -263,9 +263,18 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   `autoUpdates`, `showSpinnerTree`) and the user-scope MCP servers in `~/.claude.json`
   ([`claude/claude.json`](claude/claude.json)); the rest is Claude Code's own state. No keys go
   in it.
+- **Context7 (docs lookup) with its key from 1Password.** The key is the API Credential item
+  "Contex7 API Key" in Dev, read through fnox as `CONTEXT7_API_KEY` by
+  [`claude/context7-mcp.sh`](claude/context7-mcp.sh) each time a client connects; it is never on
+  disk. Claude Code (CLI and the desktop Code tab) gets a user-scope `context7` HTTP server whose
+  `headersHelper` sends `Authorization: Bearer <key>`. The desktop app's chat and Cowork get a
+  local stdio server in `claude_desktop_config.json` (pinned `@upstash/context7-mcp`, run with
+  mise's node). The official `context7@claude-plugins-official` plugin is set to `false`: it
+  connects without a key. Check: `~/.config/mise/claude/context7-mcp.sh headers | cut -c1-24`,
+  then `/mcp` in Claude Code shows `context7` connected; restart the desktop app after `mb`.
 - **Secrets (fnox + 1Password).** fnox's global config ([`fnox/config.toml`](fnox/config.toml),
   linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
-  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. CLIs get their token per command through wrappers in
+  **Dev** vault; it holds references, never values. Today: `GH_TOKEN`, `CONTEXT7_API_KEY`. CLIs get their token per command through wrappers in
   [`shell/secrets.zsh`](shell/secrets.zsh) (`gh() { fnox exec -- gh ...; }`), sourced from
   `~/.config/zsh/.zshenv` (tracked dotfile) so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
   memory for 8h, so 1Password asks for Touch ID only now and then. To add a CLI: put its token in

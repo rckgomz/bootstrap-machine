@@ -6,7 +6,7 @@
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "enabledPlugins": {
-    "context7@claude-plugins-official": true
+    "context7@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
     "railway-skills": {
