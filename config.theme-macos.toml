@@ -20,7 +20,6 @@
 # Not here, because they live elsewhere:
 # - Rex: picked by scripts/rex-themes.sh.
 # - Wallpaper: the system's Golden Gate wallpaper, set by scripts/wallpaper.sh --set.
-# - The Claude app keeps its stock (native macOS) look: no mod.
 
 # Accent and text selection back to blue. The real default is "Multicolor", which is the
 # preference being absent, and mise never deletes a preference: blue is what Multicolor shows in
@@ -61,7 +60,7 @@ source = "zsh/macos-highlight.zsh"
 template = "tera"
 
 # Claude Code terminal UI: claude/themes/macos.json (dark; like Rosé Pine, a custom theme doesn't
-# follow light mode). No mod: the Claude apps keep their native look.
+# follow light mode). The Claude apps: the claude/mods/macos mod (the same palette, dark and light).
 [dotfiles."~/.claude/settings.json/theme"]
 source = "claude/theme/macos.json"
 merge = true

@@ -113,12 +113,12 @@ The macOS theme is the config environment `theme-macos` (`config.theme-macos.tom
 choice. Rex holds each palette (Rosé Pine / Dawn, or macOS / macOS Light), and fzf, lsd, Starship,
 zsh highlighting, rg and jq pick colors by ANSI number with each theme's roles, so they follow it
 in dark and light mode. bat uses the Rosé Pine files or its `ansi` theme, delta, Claude Code and
-macOS (accent, wallpaper) get each theme's colors, the Claude apps get the Rosé Pine mod or their
-native look, and Zed uses Rosé Pine or the Xcode themes. The macOS palette and roles are listed at
+macOS (accent, wallpaper) get each theme's colors, the Claude apps get the Rosé Pine or macOS mod, and Zed uses Rosé Pine or the Xcode themes. The macOS palette and roles are listed at
 the top of `config.theme-macos.toml`. Rex themes are imported by a `final` hook, which retries on
 the next `mb` if Rex isn't open. Zed, Starship, lsd and `.zshrc` sync between Macs, so give both
-Macs the same theme. **By hand**: the Claude app's code theme (Settings > Code) and Chrome, once per profile
-([rose-pine/google-chrome](https://github.com/rose-pine/google-chrome)).
+Macs the same theme. **By hand** after switching: the Claude app's code theme (Settings > Code), and
+Chrome once per profile: [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome),
+or Settings > Appearance > Reset to default for macOS (Chrome then follows the system).
 
 ## Mac to Mac
 
