@@ -96,7 +96,7 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
   [`scripts/wallpaper.sh`](scripts/wallpaper.sh) downloads it once to `~/Pictures/Wallpapers` (pinned commit,
   sha256 checked) and sets it only that first time, so a wallpaper you pick later stays.
 - **Rosé Pine everywhere else**: Rosé Pine in dark mode, Dawn in light. Starship, zsh highlighting,
-  fzf and lsd use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
+  fzf, lsd, ripgrep and jq use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
   official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`
   hook rebuilds its cache. Zed installs the `rose-pine-theme` extension itself. Starship, zsh and Zed
   live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
@@ -133,12 +133,14 @@ autorestart = true # come back after a power cut (Remote Control, scheduled task
   - `ls` is `lsd` and `cat` is `bat` (`rcat` is the real `/bin/cat`). bat prints plain text when piped,
     so scripts and Claude Code see normal `cat` output.
   - `man` pages render through bat (`MANPAGER`). `batman` (bat-extras) searches all man pages with fzf.
-  - git diffs go through `delta`, with bat's Rosé Pine syntax themes, dark or Dawn by the terminal
-    background. `batdiff` uses delta too. `n`/`N` jump between files.
+  - git diffs go through `delta`, themed with the official Rosé Pine port ([`delta/`](delta), included from
+    `~/.gitconfig`) and bat's Rosé Pine syntax themes, dark or Dawn by the terminal background.
+    `batdiff` uses delta too. `n`/`N` jump between files.
   - fzf lists with `fd`; Ctrl-T previews files with bat and folders with `lsd --tree`, Alt-C previews
     the folder tree (Ctrl-/ toggles the preview).
   - ripgrep reads [`ripgrep/config`](ripgrep/config) (smart case, hidden files, skips `.git/`);
-    `batgrep` shows its matches through bat.
+    `batgrep` shows its matches through bat. ripgrep and jq (`JQ_COLORS`) have no official Rosé Pine port,
+    so they use the palette by ANSI number, like fzf, and follow the terminal.
   - Also: `jq`, `yq`, and `entr` (used by `batwatch`).
 
 Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal

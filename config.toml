@@ -187,9 +187,12 @@ user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHTumHYBPVJ3VDl5RnllnmusJ
 commit.gpgsign = true
 tag.gpgsign = true
 
-# delta for every diff git prints (diff, show, log -p, add -p). Syntax colors are bat's Rosé Pine
-# themes (bat/themes, cached by the post-dotfiles hook): delta asks the terminal for its background
-# and picks [delta "dark"] or [delta "light"]. Piped output (Claude Code, scripts) gets plain git.
+# delta for every diff git prints (diff, show, log -p, add -p). Piped output (Claude Code, scripts)
+# gets plain git. delta asks the terminal for its background and picks [delta "dark"] or
+# [delta "light"]: the official Rosé Pine port (delta/rose-pine.gitconfig, included below) maps
+# those to its rose-pine / rose-pine-dawn features (diff colors), and the syntax colors are bat's
+# Rosé Pine themes (bat/themes, cached by the post-dotfiles hook).
+include.path = "~/.config/git/themes/rose-pine.gitconfig"
 core.pager = "delta"
 interactive.diffFilter = "delta --color-only"
 delta.navigate = true # n / N jump between files in a diff
@@ -240,6 +243,10 @@ MANPAGER = "sh -c 'col -bx | bat -l man -p'"
 MANROFFOPT = "-c"
 BATDIFF_USE_DELTA = "true" # batdiff prints through delta, like git diff
 RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/ripgrep/config"
+# jq colors, Rosé Pine by ANSI number (no official port): null muted, booleans rose, numbers and
+# strings gold, arrays/objects default bold, object keys foam. Fields: null:false:true:numbers:
+# strings:arrays:objects:keys (keys need jq 1.7.1+).
+JQ_COLORS = "0;90:0;36:0;36:0;33:0;33:1;39:1;39:1;34"
 
 # Global shell aliases (set by mise in any directory; projects can override)
 [shell_alias]
@@ -388,6 +395,11 @@ mode = "symlink"
 
 [dotfiles."~/.config/bat/themes/rose-pine-dawn.tmTheme"]
 source = "bat/themes/rose-pine-dawn.tmTheme"
+mode = "symlink"
+
+# Rosé Pine for delta (official rose-pine/delta dist file, MIT), included from ~/.gitconfig
+[dotfiles."~/.config/git/themes/rose-pine.gitconfig"]
+source = "delta/rose-pine.gitconfig"
 mode = "symlink"
 
 # ripgrep defaults (RIPGREP_CONFIG_PATH in [env]); batgrep and fzf previews inherit them

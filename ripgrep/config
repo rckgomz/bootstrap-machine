@@ -1,5 +1,12 @@
 # ripgrep defaults, read through RIPGREP_CONFIG_PATH (config.toml [env]). One flag per line.
-# Colors stay rg's defaults (ANSI magenta/green/red), which are Rosé Pine iris/pine/love in Rex.
 --smart-case
 --hidden
 --glob=!.git/
+# Rosé Pine by ANSI number (no official port), so it follows the terminal: Rosé Pine in dark
+# mode, Dawn in light. Same roles as fzf: matches rose, file paths iris, line/column numbers muted.
+--colors=match:none
+--colors=match:fg:6
+--colors=match:style:bold
+--colors=path:fg:5
+--colors=line:fg:8
+--colors=column:fg:8
