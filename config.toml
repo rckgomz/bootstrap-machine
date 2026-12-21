@@ -142,6 +142,11 @@ EnableTiledWindowMargins = false
 # drive the app: import themes, change settings, split panes, open files. Off by default in Rex.
 # mise turns it back on if it's switched off by hand.
 "rex.client.remoteControl" = true
+# Fonts: FiraCode Nerd Font Mono at 13, like Zed (the font-fira-code-nerd-font cask above). Rex
+# has no font choice for its sidebar, tabs or menus, only the sidebar text size.
+"Workspace.terminalFontName" = "FiraCode Nerd Font Mono"
+"Workspace.terminalFontPointSize" = 13.0
+"Workspace.sidebarTextPointSize" = 13.0
 
 # Security state mise can check but not set (needs a password): `mise bootstrap` fails with
 # the fix if a Mac drifts. Power (pmset) is per Mac, so it is NOT here: put it in
