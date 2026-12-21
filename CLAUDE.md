@@ -11,6 +11,14 @@ Erryk's **global mise config**, cloned into `~/.config/mise` on every Mac
 
 Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 
+## Key files
+
+- `config.toml`: everything, in run order. `config.local.toml`: per Mac, gitignored.
+- `scripts/`: bootstrap hooks (`dotfiles-pull`, `rex-themes`, `wallpaper`) and one-time `brew-handover`.
+- `claude/`: sources for the merge entries (`settings.json`, `claude.json`, `desktop.json`), the mod and themes.
+- `tasks/scaffold/`: `scaffold:<lang>` tasks, helpers in `_lib.sh`.
+- `bat/`, `delta/`, `rex/`, `git/`: theme and signer files linked or imported by `config.toml`.
+
 ## Targets
 
 - Mac Studio (primary) and MacBook Air: identical, both use `config.toml`. Per-Mac values
@@ -29,6 +37,8 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
   `scripts/` must always exit 0.
 - **Shell.** `[bootstrap.mise_shell_activate] zsh = false` on purpose: the tracked
   `~/.config/zsh/.zshrc` activates mise. Never let bootstrap write `~/.zshrc` or `~/.zprofile`.
+- **Merge entries replace arrays.** `merge = true` owns only its keys, but a list such as
+  `hooks.SessionStart` is replaced whole: keep every hook in `claude/settings.json`, or the next `mb` drops it.
 - **Theme**: Rosé Pine (main) in dark mode, Dawn in light, for every tool. Don't edit the generated
   `claude/mods/rose-pine/hooks/make-colors.js`. Keep `tasks/scaffold/_lib.sh` non-executable.
 - **mise moves fast.** Check https://mise.jdx.dev/bootstrap.html and its subpages (source:
