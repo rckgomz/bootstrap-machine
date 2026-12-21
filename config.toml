@@ -145,6 +145,7 @@ NSFixedPitchFont = "FiraCodeNFM-Reg"
 NSFixedPitchFontSize = 13
 NSFont = "FiraCodeNF-Reg"
 NSFontSize = 13
+RichText = 0 # new documents open as plain text (Settings > New Document > Format)
 
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
