@@ -373,14 +373,6 @@ template = "tera" # {{ env.HOME }} in coworkUserFilesPath, so no home path is ha
 [settings.skills]
 global_dirs = [".claude/skills"]
 
-# Zed's mise extension (hverlin/mise-zed): mise.toml diagnostics, completion and formatting from
-# `mise lsp`, task/tool run buttons. Not in Zed's registry yet, so auto_install_extensions can't
-# fetch it: once per Mac, run `zed: install dev extension` in Zed and pick this folder (Zed builds
-# it with the rust toolchain above). Pinned; bump the ref by hand. When it reaches the registry,
-# add "mise": true to auto_install_extensions in the tracked Zed settings and drop this entry.
-[bootstrap.repos]
-"~/.local/share/zed-dev-extensions/mise-zed" = { url = "https://github.com/hverlin/mise-zed.git", ref = "cb67e14c7cf3f11943bc84abd12303df1f4788df" }
-
 [bootstrap.hooks]
 post-tools = "mise skills sync --global" # idempotent: relinks only what changed
 post-dotfiles = "/opt/homebrew/bin/bat cache --build" # makes bat see bat/themes; safe to repeat
