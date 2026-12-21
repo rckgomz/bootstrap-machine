@@ -356,6 +356,11 @@ mode = "symlink"
 source = "claude/themes/rose-pine-dawn.json"
 mode = "symlink"
 
+# The macOS theme's Claude Code UI (picked by config.theme-macos.toml). Deployed on every Mac.
+[dotfiles."~/.claude/themes/macos.json"]
+source = "claude/themes/macos.json"
+mode = "symlink"
+
 # Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
 # a few global preferences and the user-scope MCP servers. Never put a key here: a server that
 # needs one reads it from fnox (1Password vault "Dev") at connection time, for example through
@@ -432,14 +437,14 @@ exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_St
 mode = "track"
 
 # Theme keys of the tracked files above and below, each its own entry so config.theme-macos.toml
-# can swap it for the tool's stock colors. Rosé Pine sources match what the files already hold.
+# can swap in the macOS palette roles. Rosé Pine sources match what the files already hold.
 # These files sync between Macs: give both Macs the same theme, or the keys flip back and forth.
 [dotfiles."~/.config/starship/starship.toml/theme"]
 source = "starship/rose-pine.toml"
 merge = true
 
 # zsh-syntax-highlighting: the Rosé Pine styles are in the tracked .zshrc; this block (appended
-# after the plugin loads) is empty for Rosé Pine and holds the stock styles for macOS.
+# after the plugin loads) is empty for Rosé Pine and holds the macOS styles for macOS.
 [dotfiles."~/.config/zsh/.zshrc/theme"]
 source = "zsh/rose-pine-highlight.zsh"
 template = "tera"
@@ -473,8 +478,8 @@ mode = "track"
 mode = "track"
 exclude = [".DS_Store"]
 
-[dotfiles."~/.config/lsd/config.yaml/theme"]
-source = "lsd/rose-pine.yaml"
+[dotfiles."~/.config/lsd/colors.yaml/theme"]
+source = "lsd/colors-rose-pine.yaml"
 merge = true
 
 # fnox global config: references to 1Password items (vault "Dev"), never values.

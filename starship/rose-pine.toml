@@ -1,5 +1,7 @@
 # Theme keys of ~/.config/starship/starship.toml (merge entry "theme" in config.toml): the Rosé
-# Pine palette roles, as the tracked file already has them.
+# Pine palette and roles, as the tracked file already has them.
+palette = "rose-pine"
+
 [character]
 success_symbol = "[❯](bold iris)"
 error_symbol = "[❯](bold love)"

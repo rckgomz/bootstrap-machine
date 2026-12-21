@@ -1,5 +1,12 @@
-# macOS theme for ripgrep (RIPGREP_CONFIG_PATH in config.theme-macos.toml): the same defaults as the
-# tracked ~/.config/ripgrep/config, with ripgrep's stock colors. Keep the flags in step with it.
+# macOS theme for ripgrep (RIPGREP_CONFIG_PATH in config.theme-macos.toml): the tracked
+# ~/.config/ripgrep/config's flags (keep them in step) with macOS colors by ANSI number:
+# matches yellow (like Find highlights), paths cyan, line/column numbers gray.
 --smart-case
 --hidden
 --glob=!.git/
+--colors=match:none
+--colors=match:fg:3
+--colors=match:style:bold
+--colors=path:fg:12
+--colors=line:fg:8
+--colors=column:fg:8

@@ -1,19 +1,26 @@
-# macOS theme: the stock macOS Golden Gate look instead of Rosé Pine, for every tool config.toml
-# themes. A mise config environment ("module"): it loads on top of config.toml only on a Mac
-# that selects it, and each key here replaces the same key there. Switch with
-# `mise run theme macos` / `mise run theme rose-pine`, which writes the selection to
-# ~/.config/mise/miserc.local.toml (per Mac, gitignored) and applies it.
+# macOS theme: a palette built from Apple's system colors (the macOS Golden Gate look), applied to
+# every tool config.toml themes with Rosé Pine, the same way: Rex holds the palette, and the
+# terminal tools pick colors by ANSI number so they follow it in dark and light mode.
+# A mise config environment ("module"): it loads on top of config.toml only on a Mac that selects
+# it, and each key here replaces the same key there. Switch with `mise run theme macos` /
+# `mise run theme rose-pine`, which writes the selection to ~/.config/mise/miserc.local.toml (per
+# Mac, gitignored) and applies it.
 #
 # Keep every entry here an override of one in config.toml (same key, same dotfile id): switching
 # back then needs no `mise bootstrap unapply`, config.toml's values just apply again.
 #
-# Terminal tools go back to their own stock colors (Rosé Pine gives each one Rosé Pine roles by
-# ANSI number), shown through Rex's palette.
+# The palette (rex/themes/macOS, macOS Light): Apple's dark-mode system colors, and the
+# increased-contrast light ones so text stays readable on white. ANSI slots:
+#   0 surface (systemGray5)  1 red     2 green   3 yellow  4 blue    5 purple  6 teal
+#   7 label                  8 gray (secondaryLabel)                 9 pink    10 green
+#   11 orange                12 cyan   13 indigo 14 mint   15 white (black in light)
+# Roles follow Xcode and macOS: blue accent (prompt, pointer, links), cyan commands, pink
+# keywords, red strings and errors, yellow matches (like Find), orange changes, gray secondary.
 #
 # Not here, because they live elsewhere:
-# - Rex: Apple System Colors (dark) / Apple System Colors Light, rex/themes/, picked by
-#   scripts/rex-themes.sh.
+# - Rex: picked by scripts/rex-themes.sh.
 # - Wallpaper: the system's Golden Gate wallpaper, set by scripts/wallpaper.sh --set.
+# - The Claude app keeps its stock (native macOS) look: no mod.
 
 # Accent and text selection back to blue. The real default is "Multicolor", which is the
 # preference being absent, and mise never deletes a preference: blue is what Multicolor shows in
@@ -22,37 +29,39 @@
 AppleAccentColor = 4
 AppleHighlightColor = "0.698039 0.843137 1.000000 Blue"
 
-# delta: stock diff colors (no Rosé Pine features), syntax colors from the terminal palette.
+# delta: the macOS palette's diff colors (delta/macos.gitconfig), syntax colors from bat's "ansi"
+# theme, which uses the terminal palette.
 [bootstrap.settings.git]
 include.path = "~/.config/git/themes/macos.gitconfig"
 delta.dark.syntax-theme = "ansi"
 delta.light.syntax-theme = "ansi"
 
 # bat's built-in "ansi" theme uses the terminal's palette, so it matches Rex in light and dark mode.
-# fzf, jq and ripgrep: stock colors (jq's are its built-in defaults; ripgrep reads ripgrep/macos,
-# the tracked config's flags without the colors).
+# fzf, jq and ripgrep by ANSI number (slots above). fzf: matches yellow, pointer blue, marker pink.
+# jq: null gray, booleans pink, numbers yellow, strings red, keys purple (Xcode's roles).
+# ripgrep reads ripgrep/macos: the tracked config's flags with macOS colors.
 [env]
 BAT_THEME_DARK = "ansi"
 BAT_THEME_LIGHT = "ansi"
-FZF_DEFAULT_OPTS = ""
-JQ_COLORS = "0;90:0;39:0;39:0;39:0;32:1;39:1;39:1;34"
+FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:3,fg+:15,bg+:0,hl+:3,border:8,header:6,gutter:-1,spinner:11,info:12,pointer:4,marker:9,prompt:4"
+JQ_COLORS = "0;90:0;91:0;91:0;33:0;31:1;39:1;39:0;35"
 RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/mise/ripgrep/macos"
 
-# Starship, lsd and zsh-syntax-highlighting: stock colors.
+# Starship, lsd and zsh-syntax-highlighting: macOS roles by ANSI number.
 [dotfiles."~/.config/starship/starship.toml/theme"]
 source = "starship/macos.toml"
 merge = true
 
-[dotfiles."~/.config/lsd/config.yaml/theme"]
-source = "lsd/macos.yaml"
+[dotfiles."~/.config/lsd/colors.yaml/theme"]
+source = "lsd/colors-macos.yaml"
 merge = true
 
 [dotfiles."~/.config/zsh/.zshrc/theme"]
 source = "zsh/macos-highlight.zsh"
 template = "tera"
 
-# Claude Code terminal UI follows the terminal's light or dark background ("auto"), and no mod:
-# the Claude apps keep their stock look.
+# Claude Code terminal UI: claude/themes/macos.json (dark; like Rosé Pine, a custom theme doesn't
+# follow light mode). No mod: the Claude apps keep their native look.
 [dotfiles."~/.claude/settings.json/theme"]
 source = "claude/theme/macos.json"
 merge = true

@@ -1,7 +1,42 @@
-# macOS theme for delta: no color features, so delta uses its stock diff colors, and the syntax
-# colors come from bat's "ansi" theme (delta.dark/light.syntax-theme in config.theme-macos.toml),
-# which uses the terminal's palette (Apple System Colors in Rex).
-[delta "dark"]
+# macOS theme for delta: the macOS palette (rex/themes/macOS, macOS Light), in the same layout
+# as the Rosé Pine port. Syntax colors come from bat's "ansi" theme, which uses that palette.
+[delta "macos"]
 	dark = true
-[delta "light"]
+	file-style = "#64d2ff" bold ul
+	file-decoration-style = "#2c2c2e"
+	commit-decoration-style = "#2c2c2e"
+	hunk-header-decoration-style = "#e5e5e5" box
+	hunk-header-line-number-style = "#98989d"
+	hunk-header-style = line-number syntax bold
+	line-numbers-left-style = "#98989d"
+	line-numbers-minus-style = "#ff453a"
+	line-numbers-plus-style = "#32d74b"
+	line-numbers-right-style = "#0a84ff"
+	line-numbers-zero-style = "#98989d"
+	minus-emph-style = syntax bold "#6d2c28"
+	minus-style = syntax "#402422"
+	plus-emph-style = syntax bold "#255f2e"
+	plus-style = syntax "#213a25"
+	whitespace-error-style = "#2c2c2e"
+[delta "macos-light"]
 	light = true
+	file-style = "#0071a4" bold ul
+	file-decoration-style = "#e5e5ea"
+	commit-decoration-style = "#e5e5ea"
+	hunk-header-decoration-style = "#1d1d1f" box
+	hunk-header-line-number-style = "#6c6c70"
+	hunk-header-style = line-number syntax bold
+	line-numbers-left-style = "#6c6c70"
+	line-numbers-minus-style = "#d70015" bold
+	line-numbers-plus-style = "#248a3d" bold
+	line-numbers-right-style = "#0040dd"
+	line-numbers-zero-style = "#6c6c70"
+	minus-emph-style = syntax bold "#f5bfc4"
+	minus-style = syntax "#fbe6e8"
+	plus-emph-style = syntax bold "#c8e2ce"
+	plus-style = syntax "#e9f3ec"
+	whitespace-error-style = "#e5e5ea"
+[delta "dark"]
+	features = macos
+[delta "light"]
+	features = macos-light

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Import the themes in rex/themes/ that Rex doesn't have yet, then pick this Mac's theme pair
-# (dark / light): Rosé Pine / Rosé Pine Dawn, or Apple System Colors / Apple System Colors Light
+# (dark / light): Rosé Pine / Rosé Pine Dawn, or macOS / macOS Light
 # for the macOS theme (`mise run theme`). Runs at the end of every `mise bootstrap`
 # ([bootstrap.hooks.final]). Safe to repeat, and never fails the bootstrap: anything it can't do
 # is printed with the fix.
@@ -39,7 +39,7 @@ theme_id() {
 [ -d /Applications/Rex.app ] && command -v rex >/dev/null || exit 0
 
 case "$(theme_active)" in
-  macos) dark="Apple System Colors"; light="Apple System Colors Light" ;;
+  macos) dark="macOS"; light="macOS Light" ;;
   *) dark="Rosé Pine"; light="Rosé Pine Dawn" ;;
 esac
 

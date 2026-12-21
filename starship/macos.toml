@@ -1,6 +1,24 @@
-# macOS theme for Starship: the same keys back at Starship's stock colors.
+# macOS theme for Starship: the macOS palette by ANSI number, so it follows Rex (macOS /
+# macOS Light). Prompt in the macOS accent blue, folders cyan, branch purple, changes orange
+# (Xcode's warnings), slow commands yellow.
+palette = "macos"
+
+[palettes.macos]
+red = "1"
+green = "2"
+yellow = "3"
+blue = "4"
+purple = "5"
+teal = "6"
+gray = "8"
+pink = "9"
+orange = "11"
+cyan = "12"
+indigo = "13"
+mint = "14"
+
 [character]
-success_symbol = "[❯](bold green)"
+success_symbol = "[❯](bold blue)"
 error_symbol = "[❯](bold red)"
 
 [directory]
@@ -10,7 +28,7 @@ style = "bold cyan"
 style = "bold purple"
 
 [git_status]
-style = "bold red"
+style = "bold orange"
 
 [cmd_duration]
 style = "bold yellow"

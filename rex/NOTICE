@@ -2,7 +2,6 @@ rex/themes/ holds Ghostty-format theme files that scripts/rex-themes.sh imports 
 Each file's name is the theme's name in Rex, so the files carry no comment header.
 
 - "Rosé Pine", "Rosé Pine Dawn": the Rosé Pine palette (https://rosepinetheme.com, MIT).
-- "Apple System Colors", "Apple System Colors Light": https://github.com/mbadolato/iTerm2-Color-Schemes
-  ghostty/ at 81b76079 (MIT, Copyright (c) 2011 to Present Mark Badolato).
-  One change: in the dark file, color 8 (dim gray) is #98989d (Apple's secondary label gray)
-  instead of #464646, so zsh autosuggestions, rg line numbers and fzf borders stay readable.
+- "macOS", "macOS Light": Apple's system colors (dark mode; increased-contrast light mode), laid
+  out in config.theme-macos.toml. Bright slots hold the sibling system colors (9 pink, 11 orange,
+  12 cyan, 13 indigo, 14 mint), so tools can use them by ANSI number.
