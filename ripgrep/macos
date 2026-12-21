@@ -1,6 +1,6 @@
 # macOS theme for ripgrep (RIPGREP_CONFIG_PATH in config.theme-macos.toml): the tracked
-# ~/.config/ripgrep/config's flags (keep them in step) with macOS Classic roles by ANSI number:
-# matches keyword color, paths function color, line/column numbers comment gray.
+# ~/.config/ripgrep/config's flags (keep them in step) with Apple's system colors by ANSI number:
+# matches blue, paths teal, line/column numbers gray.
 --smart-case
 --hidden
 --glob=!.git/

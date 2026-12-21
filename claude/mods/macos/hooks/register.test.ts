@@ -15,5 +15,5 @@ test('session.start sets the theme', async ($, on) => {
   })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-  expect(label).toBe('macOS Classic')
+  expect(label).toBe('macOS System')
 })

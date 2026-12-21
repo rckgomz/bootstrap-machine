@@ -1,42 +1,42 @@
-# macOS theme for delta: the macOS Classic palette (rex/themes/macOS Classic, macOS Classic Light,
-# from huacnlee/zed-theme-macos-classic), in the same layout as the Rosé Pine port. Syntax colors
-# come from bat's "ansi" theme, which uses that palette.
+# macOS theme for delta: Apple's system colors (rex/themes/macOS System Dark, macOS System Light),
+# in the same layout as the Rosé Pine port; diff backgrounds are red and green tinted into the
+# background. Syntax colors come from bat's "ansi" theme, which uses the terminal palette.
 [delta "macos"]
 	dark = true
-	file-style = "#c28b12" bold ul
-	file-decoration-style = "#353436"
-	commit-decoration-style = "#353436"
-	hunk-header-decoration-style = "#caccca" box
-	hunk-header-line-number-style = "#9e9e9e"
+	file-style = "#0091ff" bold ul
+	file-decoration-style = "#2c2c2e"
+	commit-decoration-style = "#2c2c2e"
+	hunk-header-decoration-style = "#dbdbdb" box
+	hunk-header-line-number-style = "#8e8e93"
 	hunk-header-style = line-number syntax bold
-	line-numbers-left-style = "#9e9e9e"
-	line-numbers-minus-style = "#c74028" bold
-	line-numbers-plus-style = "#62ba46" bold
-	line-numbers-right-style = "#fdd888"
-	line-numbers-zero-style = "#9e9e9e"
-	minus-emph-style = syntax bold "#52231a"
-	minus-style = syntax "#2e1a16"
-	plus-emph-style = syntax bold "#2f4d25"
-	plus-style = syntax "#1f2c1b"
-	whitespace-error-style = "#353436"
+	line-numbers-left-style = "#8e8e93"
+	line-numbers-minus-style = "#ff4245" bold
+	line-numbers-plus-style = "#30d158" bold
+	line-numbers-right-style = "#00d2e0"
+	line-numbers-zero-style = "#8e8e93"
+	minus-emph-style = syntax bold "#5d2829"
+	minus-style = syntax "#392223"
+	plus-emph-style = syntax bold "#23502e"
+	plus-style = syntax "#203325"
+	whitespace-error-style = "#2c2c2e"
 [delta "macos-light"]
 	light = true
-	file-style = "#0433ff" bold ul
-	file-decoration-style = "#e8e8e8"
-	commit-decoration-style = "#e8e8e8"
-	hunk-header-decoration-style = "#000000" box
-	hunk-header-line-number-style = "#505050"
+	file-style = "#1e6ef4" bold ul
+	file-decoration-style = "#e5e5ea"
+	commit-decoration-style = "#e5e5ea"
+	hunk-header-decoration-style = "#262626" box
+	hunk-header-line-number-style = "#6c6c70"
 	hunk-header-style = line-number syntax bold
-	line-numbers-left-style = "#505050"
-	line-numbers-minus-style = "#d21f07" bold
-	line-numbers-plus-style = "#036a07" bold
-	line-numbers-right-style = "#0000a2"
-	line-numbers-zero-style = "#505050"
-	minus-emph-style = syntax bold "#f4c7c1"
-	minus-style = syntax "#fae9e6"
-	plus-emph-style = syntax bold "#c0dac1"
-	plus-style = syntax "#e6f0e6"
-	whitespace-error-style = "#e8e8e8"
+	line-numbers-left-style = "#6c6c70"
+	line-numbers-minus-style = "#e9152d" bold
+	line-numbers-plus-style = "#008932" bold
+	line-numbers-right-style = "#008198"
+	line-numbers-zero-style = "#6c6c70"
+	minus-emph-style = syntax bold "#fbd0d5"
+	minus-style = syntax "#fdecee"
+	plus-emph-style = syntax bold "#cce7d6"
+	plus-style = syntax "#ebf6ef"
+	whitespace-error-style = "#e5e5ea"
 [delta "dark"]
 	features = macos
 [delta "light"]

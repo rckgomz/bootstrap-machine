@@ -1,6 +1,6 @@
-# macOS theme for lsd, by ANSI name so it follows Rex (macOS Classic Dark / Light). Slots carry
-# the theme's syntax roles: dark_red errors, dark_green strings, dark_yellow attributes, dark_blue
-# keywords, dark_magenta types, dark_cyan functions, grey text, dark_grey comments.
+# macOS theme for lsd: Apple's system colors by ANSI name, so it follows Rex (macOS System Dark /
+# Light). dark_red red, dark_green green, dark_yellow yellow, dark_blue blue, dark_magenta purple,
+# dark_cyan teal, grey label text, dark_grey systemGray (roles in config.theme-macos.toml).
 user: dark_blue
 group: dark_cyan
 permission:

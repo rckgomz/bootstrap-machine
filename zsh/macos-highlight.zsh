@@ -1,7 +1,6 @@
-# macOS theme for zsh-syntax-highlighting, by ANSI number so it follows Rex (macOS Classic Dark /
-# Light, from huacnlee/zed-theme-macos-classic). Slots follow that theme's syntax roles, in both
-# modes: 1 red (errors), 2 strings, 3 attributes, 4 keywords, 5 types, 6 functions, 7 text,
-# 8 comments. Commands use the function color, keywords the keyword color, strings green.
+# macOS theme for zsh-syntax-highlighting: Apple's system colors by ANSI number, so it follows Rex
+# (macOS System Dark / Light). Roles as in config.theme-macos.toml: commands blue, keywords purple,
+# strings green, options and assignments yellow, redirection teal, comments gray, errors red.
 # Replaces the Rosé Pine styles set earlier in .zshrc.
 ZSH_HIGHLIGHT_STYLES=()
 ZSH_HIGHLIGHT_STYLES+=(
@@ -14,18 +13,18 @@ ZSH_HIGHLIGHT_STYLES+=(
   path_pathseparator 'fg=7,underline'
   path_prefix_pathseparator 'fg=7,underline'
   # commands (functions) and keywords
-  arg0 'fg=6'
-  command 'fg=6'
-  builtin 'fg=6'
-  function 'fg=6'
-  alias 'fg=6'
-  suffix-alias 'fg=6'
-  global-alias 'fg=6'
-  hashed-command 'fg=6'
-  precommand 'fg=6,underline'
+  arg0 'fg=4'
+  command 'fg=4'
+  builtin 'fg=4'
+  function 'fg=4'
+  alias 'fg=4'
+  suffix-alias 'fg=4'
+  global-alias 'fg=4'
+  hashed-command 'fg=4'
+  precommand 'fg=4,underline'
   autodirectory 'fg=7,underline'
-  back-quoted-argument 'fg=6'
-  reserved-word 'fg=4'
+  back-quoted-argument 'fg=4'
+  reserved-word 'fg=5'
   # strings and escapes inside them
   single-quoted-argument 'fg=2'
   double-quoted-argument 'fg=2'
@@ -33,13 +32,13 @@ ZSH_HIGHLIGHT_STYLES+=(
   rc-quote 'fg=2'
   command-substitution-quoted 'fg=2'
   command-substitution-delimiter-quoted 'fg=2'
-  back-double-quoted-argument 'fg=5'
-  back-dollar-quoted-argument 'fg=5'
-  dollar-double-quoted-argument 'fg=5'
+  back-double-quoted-argument 'fg=6'
+  back-dollar-quoted-argument 'fg=6'
+  dollar-double-quoted-argument 'fg=6'
   # redirection
-  redirection 'fg=5'
-  named-fd 'fg=5'
-  numeric-fd 'fg=5'
+  redirection 'fg=6'
+  named-fd 'fg=6'
+  numeric-fd 'fg=6'
   # separators and delimiters, operators
   commandseparator 'fg=8'
   back-quoted-argument-delimiter 'fg=8'
