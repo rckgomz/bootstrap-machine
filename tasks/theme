@@ -31,7 +31,7 @@ if [[ -f "$RC" ]]; then backup="$(cat "$RC")"; fi
 restore() { if [[ -n "$backup" ]]; then printf '%s\n' "$backup" >"$RC"; else rm -f "$RC"; fi; }
 envs="$(sed -n 's/^[[:space:]]*env[[:space:]]*=[[:space:]]*\[\(.*\)\].*/\1/p' "$RC" 2>/dev/null | tr -d '"'"'"' ' | tr ',' '\n' | grep -vx -e '' -e theme-macos || true)"
 [[ "$want" == macos ]] && envs="$(printf '%s\ntheme-macos' "$envs")"
-list="$(printf '%s\n' "$envs" | grep -v '^$' | sed 's/.*/"&"/' | paste -sd, - | sed 's/,/, /g')"
+list="$(printf '%s\n' "$envs" | { grep -v '^$' || true; } | sed 's/.*/"&"/' | paste -sd, - | sed 's/,/, /g')"
 others="$(grep -v '^[[:space:]]*env[[:space:]]*=' "$RC" 2>/dev/null || true)"
 {
   [[ -n "$others" ]] && printf '%s\n' "$others"
