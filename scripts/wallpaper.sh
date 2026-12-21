@@ -28,12 +28,13 @@ force=false
 
 if [ "$(theme_active)" = macos ]; then
   $force || exit 0
-  # The macOS 27 default ships with the system; the name on disk isn't documented, so look for it.
-  pic="$(find "/System/Library/Desktop Pictures" -maxdepth 1 -iname '*golden gate*.heic' 2>/dev/null | sort | head -1)"
+  # The macOS 27 default ships with the system, but not as a file under a known name (27.3 has
+  # none in /System/Library/Desktop Pictures; most there are .madesktop). Use one if it shows up.
+  pic="$(find "/System/Library/Desktop Pictures" -maxdepth 1 -iname '*golden*' 2>/dev/null | sort | head -1)"
   if [ -n "$pic" ]; then
     set_picture "$pic"
   else
-    say "pick Golden Gate in System Settings > Wallpaper (no Golden Gate .heic in /System/Library/Desktop Pictures)"
+    say "pick Golden Gate in System Settings > Wallpaper (macOS doesn't expose it as a file)"
   fi
   exit 0
 fi

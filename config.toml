@@ -244,7 +244,10 @@ FZF_ALT_C_OPTS = "--preview 'lsd --tree --depth 2 --color=always --icon=always {
 # Rosé Pine by ANSI number (1 love, 2 pine, 3 gold, 4 foam, 5 iris, 6 rose, 8 muted; -1 = terminal
 # default), so fzf follows the terminal theme: Rosé Pine in dark mode, Dawn in light.
 FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:6,fg+:15,bg+:0,hl+:6,border:8,header:2,gutter:-1,spinner:3,info:4,pointer:5,marker:1,prompt:8"
-# bat picks one by the terminal background (its default, theme "auto"). Files: bat/themes/.
+# bat picks one by macOS's light/dark appearance ("auto:system"): asking the terminal for its
+# background (bat's default) fails in fzf previews and pipes, and bat then falls back to Monokai.
+# Files: bat/themes/.
+BAT_THEME = "auto:system"
 BAT_THEME_DARK = "rose-pine"
 BAT_THEME_LIGHT = "rose-pine-dawn"
 # less shows archives, folders, PDFs, images' metadata, ... through batpipe (bat-extras), in color.
