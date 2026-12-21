@@ -118,6 +118,10 @@ EnableTiledWindowMargins = false
 # import a random custom-<uuid> id and stores it as binary data, which mise can't write).
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
+# Remote Control (Settings > General): lets the `rex` CLI, scripts and agents (Claude included)
+# drive the app: import themes, change settings, split panes, open files. Off by default in Rex.
+# mise turns it back on if it's switched off by hand.
+"rex.client.remoteControl" = true
 
 # Security state mise can check but not set (needs a password): `mise bootstrap` fails with
 # the fix if a Mac drifts. Power (pmset) is per Mac, so it is NOT here: put it in
