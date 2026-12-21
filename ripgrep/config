@@ -1,0 +1,5 @@
+# ripgrep defaults, read through RIPGREP_CONFIG_PATH (config.toml [env]). One flag per line.
+# Colors stay rg's defaults (ANSI magenta/green/red), which are Rosé Pine iris/pine/love in Rex.
+--smart-case
+--hidden
+--glob=!.git/

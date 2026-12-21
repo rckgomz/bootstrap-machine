@@ -129,6 +129,17 @@ autorestart = true # come back after a power cut (Remote Control, scheduled task
   Bash scripts started by launchd don't read zsh files: use `#!/usr/bin/env zsh` or `mise x -- cmd`.
 - Aliases live in `[shell_alias]` in `config.toml`. Machine-only tweaks: `~/.config/zsh/local.zsh`
   (keep it out of tracking).
+- **CLI tools work together** (all from `config.toml`, nothing in `.zshrc`):
+  - `ls` is `lsd` and `cat` is `bat` (`rcat` is the real `/bin/cat`). bat prints plain text when piped,
+    so scripts and Claude Code see normal `cat` output.
+  - `man` pages render through bat (`MANPAGER`). `batman` (bat-extras) searches all man pages with fzf.
+  - git diffs go through `delta`, with bat's Rosé Pine syntax themes, dark or Dawn by the terminal
+    background. `batdiff` uses delta too. `n`/`N` jump between files.
+  - fzf lists with `fd`; Ctrl-T previews files with bat and folders with `lsd --tree`, Alt-C previews
+    the folder tree (Ctrl-/ toggles the preview).
+  - ripgrep reads [`ripgrep/config`](ripgrep/config) (smart case, hidden files, skips `.git/`);
+    `batgrep` shows its matches through bat.
+  - Also: `jq`, `yq`, and `entr` (used by `batwatch`).
 
 Moving off Oh My Zsh: once `ZDOTDIR` is set, zsh ignores the old `~/.zshrc`. Copy anything personal
 from it into `~/.config/zsh/local.zsh`, then `rm -rf ~/.oh-my-zsh ~/.zshrc`.
