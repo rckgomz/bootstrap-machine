@@ -451,6 +451,11 @@ exclude = [".DS_Store"]
 [dotfiles."~/.config/fnox/config.toml"]
 mode = "track"
 
+# Claude Code's global memory (instructions for every project). Tracked, not deployed: it holds
+# the git identity (an email, so not in this public repo) and /memory edits it in place.
+[dotfiles."~/.claude/CLAUDE.md"]
+mode = "track"
+
 [dotfiles."~/.config/1Password/ssh/agent.toml"]
 mode = "track" # which vaults/items the 1Password SSH agent offers (names only, no keys)
 
