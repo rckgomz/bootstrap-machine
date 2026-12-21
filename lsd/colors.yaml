@@ -1,0 +1,41 @@
+# Rosé Pine through the terminal's own ANSI palette, so it follows dark (Rosé Pine) and light (Dawn).
+# dark_red love, dark_green pine, dark_yellow gold, dark_blue foam, dark_magenta iris,
+# dark_cyan rose, grey text, dark_grey muted.
+user: dark_magenta
+group: dark_blue
+permission:
+  read: dark_green
+  write: dark_yellow
+  exec: dark_red
+  exec-sticky: dark_magenta
+  no-access: dark_grey
+  octal: dark_cyan
+  acl: dark_cyan
+  context: dark_blue
+date:
+  hour-old: dark_cyan
+  day-old: dark_blue
+  older: dark_grey
+size:
+  none: dark_grey
+  small: dark_green
+  medium: dark_yellow
+  large: dark_red
+inode:
+  valid: dark_magenta
+  invalid: dark_grey
+links:
+  valid: dark_magenta
+  invalid: dark_grey
+tree-edge: dark_grey
+git-status:
+  default: grey
+  unmodified: dark_grey
+  ignored: dark_grey
+  new-in-index: dark_green
+  new-in-workdir: dark_blue
+  typechange: dark_yellow
+  deleted: dark_red
+  renamed: dark_magenta
+  modified: dark_yellow
+  conflicted: dark_red

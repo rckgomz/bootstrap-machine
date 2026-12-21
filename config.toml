@@ -203,6 +203,12 @@ export ZDOTDIR="$HOME/.config/zsh"
 FZF_DEFAULT_COMMAND = "fd . {{env.HOME}}"
 FZF_CTRL_T_COMMAND = "{{env.FZF_DEFAULT_COMMAND}}"
 FZF_ALT_C_COMMAND = "fd -t d . {{env.HOME}}"
+# Rosé Pine by ANSI number (1 love, 2 pine, 3 gold, 4 foam, 5 iris, 6 rose, 8 muted; -1 = terminal
+# default), so fzf follows the terminal theme: Rosé Pine in dark mode, Dawn in light.
+FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:6,fg+:15,bg+:0,hl+:6,border:8,header:2,gutter:-1,spinner:3,info:4,pointer:5,marker:1,prompt:8"
+# bat picks one by the terminal background (its default, theme "auto"). Files: bat/themes/.
+BAT_THEME_DARK = "rose-pine"
+BAT_THEME_LIGHT = "rose-pine-dawn"
 
 # Global shell aliases (set by mise in any directory; projects can override)
 [shell_alias]
@@ -279,6 +285,17 @@ d64 = "base64 --decode"
 source = "claude/settings.json"
 merge = true
 
+# Rosé Pine for the Claude Code terminal UI ("theme" in claude/settings.json picks the dark one;
+# a custom theme doesn't follow light mode). The Claude apps are themed by claude/mods/rose-pine,
+# loaded through CLAUDE_CODE_PLUGIN_DIRS in the same file.
+[dotfiles."~/.claude/themes/rose-pine.json"]
+source = "claude/themes/rose-pine.json"
+mode = "symlink"
+
+[dotfiles."~/.claude/themes/rose-pine-dawn.json"]
+source = "claude/themes/rose-pine-dawn.json"
+mode = "symlink"
+
 # Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
 # a few global preferences and the user-scope MCP servers. Never put a key here: a server that
 # needs one reads it from fnox (1Password vault "Dev") at connection time, for example through
@@ -309,12 +326,31 @@ global_dirs = [".claude/skills"]
 
 [bootstrap.hooks]
 post-tools = "mise skills sync --global" # idempotent: relinks only what changed
+post-dotfiles = "/opt/homebrew/bin/bat cache --build" # makes bat see bat/themes; safe to repeat
 
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
 # Declared here so every Mac tracks the same set; the watcher saves edits and
 # syncs them to the origin. Never track ~/.config/mise (this repo syncs it via git).
 # ---------------------------------------------------------------------------
+# Rosé Pine for bat (official rose-pine/tm-theme files) and lsd (ANSI names, follows the terminal)
+[dotfiles."~/.config/bat/themes/rose-pine.tmTheme"]
+source = "bat/themes/rose-pine.tmTheme"
+mode = "symlink"
+
+[dotfiles."~/.config/bat/themes/rose-pine-dawn.tmTheme"]
+source = "bat/themes/rose-pine-dawn.tmTheme"
+mode = "symlink"
+
+# copy, not symlink: it replaces an old link left at the target without --force-dotfiles
+[dotfiles."~/.config/lsd/config.yaml"]
+source = "lsd/config.yaml"
+mode = "copy"
+
+[dotfiles."~/.config/lsd/colors.yaml"]
+source = "lsd/colors.yaml"
+mode = "copy"
+
 [dotfiles."~/.config/zsh"]
 mode = "track"
 exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_Store"] # machine-only tweaks, shell history (may hold pasted tokens), completion cache and macOS junk stay local

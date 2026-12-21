@@ -87,6 +87,12 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
   (dark) and Rosé Pine Dawn (light). Import them once per Mac in Rex > Settings > Theme > Import;
   importing selects each for its mode. mise can't do this: Rex stores imported themes as binary data
   under a random id per Mac. Import each file once only, or Rex lists it twice.
+- **Rosé Pine everywhere else**: Rosé Pine in dark mode, Dawn in light. Starship, zsh highlighting,
+  fzf and lsd use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
+  official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`
+  hook rebuilds its cache. Zed installs the `rose-pine-theme` extension itself. Starship, zsh and Zed
+  live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
+  from the Chrome Web Store (links in [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome)).
 - **Host checks** (`[bootstrap.settings.macos.expect]`): FileVault on, no automatic login, password
   after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
 
@@ -247,7 +253,7 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   so the agent gets the project's tool versions and `[env]`, and follows `cd` between projects,
   without `mise x --`. Restart Claude Code sessions after the first `mb`.
 - **Shared settings.** The same merge entry sets what both Macs share: `model`, `effortLevel`,
-  `alwaysThinkingEnabled`, `tui`, the notification flags and
+  `alwaysThinkingEnabled`, `tui`, `theme`, `env`, the notification flags and
   `extraKnownMarketplaces`. Objects merge key by key, so a plugin enabled on one Mac only stays
   enabled there; it is only turned off everywhere if `claude/settings.json` sets it to `false`.
   Only plugins wanted in every project belong here. Context7 is a claude.ai connector
@@ -261,6 +267,11 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
 - **Never synced:** `~/.claude.json` (OAuth and app state, user MCP servers), `.credentials.json`,
   `history.jsonl`, `projects/` (sessions, per-project memory). Connectors and synced skills/plugins
   follow the claude.ai account on their own.
+- **Rosé Pine.** Two parts, both switched on in `claude/settings.json`. The Claude desktop app is
+  themed by a mod, [`claude/mods/rose-pine`](claude/mods/rose-pine) (dark and Dawn, follows the
+  app's mode), loaded through `CLAUDE_CODE_PLUGIN_DIRS`; it draws nothing in a terminal. The terminal
+  UI uses [`claude/themes/`](claude/themes), linked into `~/.claude/themes`. `theme` selects the dark one and
+  doesn't follow light mode: `/theme` switches to Dawn until the next `mb`. Start a new session to see either.
 - **Desktop app.** A second merge entry sets the desktop app's shared preferences in
   `~/Library/Application Support/Claude/claude_desktop_config.json` (keys in
   [`claude/desktop.json`](claude/desktop.json)): dictation shortcut, Cowork browser and web search,
