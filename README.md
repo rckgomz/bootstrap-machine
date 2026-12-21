@@ -120,6 +120,11 @@ the next `mb` if Rex isn't open. Zed, Starship, lsd and `.zshrc` sync between Ma
 Macs the same theme. **By hand** after switching: the wallpaper (Golden Gate) and Chrome once per profile: [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome),
 or Settings > Appearance > Reset to default for macOS (Chrome then follows the system).
 
+**Fonts**: FiraCode Nerd Font (Mono for code) at 13 in Rex, Zed and Terminal. Terminal's is set by a
+`final` hook (`scripts/terminal-font.sh`); quit Terminal before `mb`, or the hook skips it.
+TextEdit by hand (Settings > New Document): its settings are in a protected container, which
+mise could only write if Rex had Full Disk Access.
+
 ## Mac to Mac
 
 `ssh studio` / `ssh air` go over Tailscale with the 1Password "SSH: Mac to Mac" key.

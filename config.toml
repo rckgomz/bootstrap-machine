@@ -406,10 +406,12 @@ run = "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/dotfiles-pull.sh\""
 # Both follow the theme this Mac picked (`mise run theme`): rex-themes.sh imports missing Rex themes,
 # and wallpaper.sh sets the Rosé Pine wallpaper only when it first downloads it.
 [bootstrap.hooks.final]
-description = "Theme: import missing Rex themes, first-time wallpaper"
+description = "Theme: import missing Rex themes, first-time wallpaper; Terminal font"
 run = [
   "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/rex-themes.sh\"",
   "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/wallpaper.sh\"",
+  # Terminal.app's font is binary data, which macOS defaults entries can't hold.
+  "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/terminal-font.sh\"",
 ]
 
 # ---------------------------------------------------------------------------
