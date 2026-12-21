@@ -100,9 +100,8 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
   fzf, lsd, ripgrep and jq use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
   official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`
   hook rebuilds its cache. Zed installs its extensions itself (`auto_install_extensions`: Rosé Pine,
-  icons, TOML/Tombi, Dart, Docker, git files). The mise extension
-  ([hverlin/mise-zed](https://github.com/hverlin/mise-zed)) isn't in Zed's registry yet: `mb` clones it
-  to `~/.local/share/zed-dev-extensions/mise-zed`, then once per Mac run `zed: install dev extension` and pick that folder. Starship, zsh, lsd, ripgrep and Zed live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
+  icons, TOML/Tombi, Dart, Docker, git files, and `mise` from
+  [hverlin/mise-zed](https://github.com/hverlin/mise-zed), which installs itself once it is in Zed's registry). Starship, zsh, lsd, ripgrep and Zed live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
   from the Chrome Web Store (links in [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome)).
 - **Host checks** (`[bootstrap.settings.macos.expect]`): FileVault on, no automatic login, password
   after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
