@@ -1,0 +1,43 @@
+# macOS theme for delta: Apple's system colors (rex/themes/macOS System Dark, macOS System Light),
+# in the same layout as the Rosé Pine port; diff backgrounds are red and green tinted into the
+# background. Syntax colors come from bat's "ansi" theme, which uses the terminal palette.
+[delta "macos"]
+	dark = true
+	file-style = "#0091ff" bold ul
+	file-decoration-style = "#2c2c2e"
+	commit-decoration-style = "#2c2c2e"
+	hunk-header-decoration-style = "#dbdbdb" box
+	hunk-header-line-number-style = "#8e8e93"
+	hunk-header-style = line-number syntax bold
+	line-numbers-left-style = "#8e8e93"
+	line-numbers-minus-style = "#ff4245" bold
+	line-numbers-plus-style = "#30d158" bold
+	line-numbers-right-style = "#00d2e0"
+	line-numbers-zero-style = "#8e8e93"
+	minus-emph-style = syntax bold "#5d2829"
+	minus-style = syntax "#392223"
+	plus-emph-style = syntax bold "#23502e"
+	plus-style = syntax "#203325"
+	whitespace-error-style = "#2c2c2e"
+[delta "macos-light"]
+	light = true
+	file-style = "#1e6ef4" bold ul
+	file-decoration-style = "#e5e5ea"
+	commit-decoration-style = "#e5e5ea"
+	hunk-header-decoration-style = "#262626" box
+	hunk-header-line-number-style = "#6c6c70"
+	hunk-header-style = line-number syntax bold
+	line-numbers-left-style = "#6c6c70"
+	line-numbers-minus-style = "#e9152d" bold
+	line-numbers-plus-style = "#008932" bold
+	line-numbers-right-style = "#008198"
+	line-numbers-zero-style = "#6c6c70"
+	minus-emph-style = syntax bold "#fbd0d5"
+	minus-style = syntax "#fdecee"
+	plus-emph-style = syntax bold "#cce7d6"
+	plus-style = syntax "#ebf6ef"
+	whitespace-error-style = "#e5e5ea"
+[delta "dark"]
+	features = macos
+[delta "light"]
+	features = macos-light

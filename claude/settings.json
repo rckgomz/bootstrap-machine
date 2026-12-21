@@ -3,10 +3,8 @@
   "effortLevel": "medium",
   "alwaysThinkingEnabled": true,
   "tui": "fullscreen",
-  "theme": "custom:rose-pine",
   "env": {
-    "DISABLE_AUTOUPDATER": "1",
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/.config/mise/claude/mods/rose-pine"
+    "DISABLE_AUTOUPDATER": "1"
   },
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,

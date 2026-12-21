@@ -14,10 +14,11 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 ## Key files
 
 - `config.toml`: everything, in run order. `config.local.toml`: per Mac, gitignored.
-- `scripts/`: bootstrap hooks (`dotfiles-pull`, `rex-themes`, `wallpaper`) and one-time `brew-handover`.
+  `config.theme-macos.toml`: the macOS theme module (selected in `miserc.local.toml`).
+- `scripts/`: bootstrap hooks (`dotfiles-pull`, `rex-themes`, `wallpaper`, `terminal-font`, with `_theme.sh`) and one-time `brew-handover`.
 - `claude/`: sources for the merge entries (`settings.json`, `claude.json`, `desktop.json`), the mod and themes.
-- `tasks/scaffold/`: `scaffold:<lang>` tasks, helpers in `_lib.sh`.
-- `bat/`, `delta/`, `rex/`, `git/`: theme and signer files linked or imported by `config.toml`.
+- `tasks/scaffold/`: `scaffold:<lang>` tasks, helpers in `_lib.sh`. `tasks/theme`: the theme switch.
+- `bat/`, `delta/`, `rex/`, `zed/`, `starship/`, `lsd/`, `ripgrep/`, `zsh/`, `git/`: theme and signer files linked or imported by `config.toml`.
 
 ## Targets
 
@@ -39,7 +40,9 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
   `~/.config/zsh/.zshrc` activates mise. Never let bootstrap write `~/.zshrc` or `~/.zprofile`.
 - **Merge entries replace arrays.** `merge = true` owns only its keys, but a list such as
   `hooks.SessionStart` is replaced whole: keep every hook in `claude/settings.json`, or the next `mb` drops it.
-- **Theme**: Rosé Pine (main) in dark mode, Dawn in light, for every tool. Don't edit the generated
+- **Theme**: Rosé Pine (main) in dark mode, Dawn in light, for every tool; or the macOS theme
+  (`config.theme-macos.toml`, switched by `mise run theme`). Theme a new tool in both, and keep
+  every entry in `config.theme-macos.toml` an override of a `config.toml` key or dotfile id. Don't edit the generated
   `claude/mods/rose-pine/hooks/make-colors.js`. Keep `tasks/scaffold/_lib.sh` non-executable.
 - **mise moves fast.** Check https://mise.jdx.dev/bootstrap.html and its subpages (source:
   `jdx/mise` `docs/`) before using a key or flag from memory.

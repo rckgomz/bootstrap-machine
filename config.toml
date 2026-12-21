@@ -118,7 +118,8 @@ preferred_view_style = "list"
 AppleInterfaceStyle = "Dark"
 AppleKeyboardUIMode = 2 # Tab moves focus between all controls (keyboard navigation)
 # Rosé Pine: accent purple (closest built-in to iris; macOS has no custom accent) and text
-# selection in iris #c4a7e7. Apps pick these up when they restart (or log out and in).
+# selection in iris #c4a7e7 (config.theme-macos.toml sets blue). Apps pick these up when they
+# restart (or log out and in).
 AppleAccentColor = 5
 AppleHighlightColor = "0.768627 0.654902 0.905882 Other"
 
@@ -132,14 +133,31 @@ EnableTiledWindowMargins = false
 # Rex keeps its settings in this prefs domain (there is no ~/.config/rex, and
 # ~/Library/Application Support/rex is state, sockets and keys: never track it).
 # Only the choices worth sharing; window frames, servers and update state stay per Mac.
-# Themes are NOT set here: Rosé Pine is imported once per Mac by scripts/rex-themes.sh (Rex gives each
-# import a random custom-<uuid> id and stores it as binary data, which mise can't write).
+# Themes are NOT set here: scripts/rex-themes.sh imports rex/themes/ once per Mac and picks the
+# pair for this Mac's theme (Rex gives each import a random custom-<uuid> id and stores the list
+# as binary data, which mise can't write).
+# TextEdit: FiraCode Nerd Font Mono for plain text, FiraCode Nerd Font for rich text, 13 (PostScript
+# names). TextEdit is sandboxed: mise writes its container, which needs Full Disk Access for the
+# terminal running `mb` (Rex: System Settings > Privacy & Security > Full Disk Access, then restart
+# Rex). Without it, mise writes everything else and ends with an error naming these keys.
+[bootstrap.settings.macos.defaults."com.apple.TextEdit"]
+NSFixedPitchFont = "FiraCodeNFM-Reg"
+NSFixedPitchFontSize = 13
+NSFont = "FiraCodeNF-Reg"
+NSFontSize = 13
+RichText = 0 # new documents open as plain text (Settings > New Document > Format)
+
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
 # Remote Control (Settings > General): lets the `rex` CLI, scripts and agents (Claude included)
 # drive the app: import themes, change settings, split panes, open files. Off by default in Rex.
 # mise turns it back on if it's switched off by hand.
 "rex.client.remoteControl" = true
+# Fonts: FiraCode Nerd Font Mono at 13, like Zed (the font-fira-code-nerd-font cask above). Rex
+# has no font choice for its sidebar, tabs or menus, only the sidebar text size.
+"Workspace.terminalFontName" = "FiraCode Nerd Font Mono"
+"Workspace.terminalFontPointSize" = 13.0
+"Workspace.sidebarTextPointSize" = 13.0
 
 # Security state mise can check but not set (needs a password): `mise bootstrap` fails with
 # the fix if a Mac drifts. Power (pmset) is per Mac, so it is NOT here: put it in
@@ -242,7 +260,10 @@ FZF_ALT_C_OPTS = "--preview 'lsd --tree --depth 2 --color=always --icon=always {
 # Rosé Pine by ANSI number (1 love, 2 pine, 3 gold, 4 foam, 5 iris, 6 rose, 8 muted; -1 = terminal
 # default), so fzf follows the terminal theme: Rosé Pine in dark mode, Dawn in light.
 FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,hl:6,fg+:15,bg+:0,hl+:6,border:8,header:2,gutter:-1,spinner:3,info:4,pointer:5,marker:1,prompt:8"
-# bat picks one by the terminal background (its default, theme "auto"). Files: bat/themes/.
+# bat picks one by macOS's light/dark appearance ("auto:system"): asking the terminal for its
+# background (bat's default) fails in fzf previews and pipes, and bat then falls back to Monokai.
+# Files: bat/themes/.
+BAT_THEME = "auto:system"
 BAT_THEME_DARK = "rose-pine"
 BAT_THEME_LIGHT = "rose-pine-dawn"
 # less shows archives, folders, PDFs, images' metadata, ... through batpipe (bat-extras), in color.
@@ -339,15 +360,24 @@ d64 = "base64 --decode"
 source = "claude/settings.json"
 merge = true
 
-# Rosé Pine for the Claude Code terminal UI ("theme" in claude/settings.json picks the dark one;
-# a custom theme doesn't follow light mode). The Claude apps are themed by claude/mods/rose-pine,
-# loaded through CLAUDE_CODE_PLUGIN_DIRS in the same file.
+# Theme keys of the same file, in their own entry so config.theme-macos.toml can swap them:
+# "theme" (Rosé Pine for the Claude Code terminal UI; a custom theme doesn't follow light mode) and
+# CLAUDE_CODE_PLUGIN_DIRS, which loads claude/mods/rose-pine to theme the Claude apps.
+[dotfiles."~/.claude/settings.json/theme"]
+source = "claude/theme/rose-pine.json"
+merge = true
+
 [dotfiles."~/.claude/themes/rose-pine.json"]
 source = "claude/themes/rose-pine.json"
 mode = "symlink"
 
 [dotfiles."~/.claude/themes/rose-pine-dawn.json"]
 source = "claude/themes/rose-pine-dawn.json"
+mode = "symlink"
+
+# The macOS theme's Claude Code UI (picked by config.theme-macos.toml). Deployed on every Mac.
+[dotfiles."~/.claude/themes/macos.json"]
+source = "claude/themes/macos.json"
 mode = "symlink"
 
 # Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
@@ -378,18 +408,33 @@ global_dirs = [".claude/skills"]
 post-tools = "mise skills sync --global" # idempotent: relinks only what changed
 post-dotfiles = "/opt/homebrew/bin/bat cache --build" # makes bat see bat/themes; safe to repeat
 
+# TextEdit's container only exists after its first launch; mise skips sandboxed apps without one.
+# Opens TextEdit in the background only when the container is missing (a new Mac), then waits.
+[bootstrap.hooks.pre-defaults]
+description = "Create TextEdit's container on a new Mac"
+run = '''
+if [ "$(uname -s)" = Darwin ] && [ ! -d ~/Library/Containers/com.apple.TextEdit ]; then
+  open -gj -b com.apple.TextEdit || true
+  for _ in $(seq 20); do [ -d ~/Library/Containers/com.apple.TextEdit ] && break; sleep 0.5; done
+fi
+true
+'''
+
 # Tracked dotfiles from the other Mac land before the dotfiles step. Warns, never stops the run.
 [bootstrap.hooks.pre-dotfiles]
 description = "Pull tracked dotfiles from the dotfiles origin"
 run = "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/dotfiles-pull.sh\""
 
 # Last, after the defaults step turned on Rex's Remote Control. Each warns, never stops the run.
-# wallpaper.sh downloads the Rosé Pine wallpaper once and sets it only that first time.
+# Both follow the theme this Mac picked (`mise run theme`): rex-themes.sh imports missing Rex themes,
+# and wallpaper.sh sets the Rosé Pine wallpaper only when it first downloads it.
 [bootstrap.hooks.final]
-description = "Rosé Pine: import missing Rex themes, first-time wallpaper"
+description = "Theme: import missing Rex themes, first-time wallpaper; Terminal font"
 run = [
   "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/rex-themes.sh\"",
   "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/wallpaper.sh\"",
+  # Terminal.app's font is binary data, which macOS defaults entries can't hold.
+  "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/terminal-font.sh\"",
 ]
 
 # ---------------------------------------------------------------------------
@@ -411,12 +456,31 @@ mode = "symlink"
 source = "delta/rose-pine.gitconfig"
 mode = "symlink"
 
+# The macOS theme's delta file (included instead by config.theme-macos.toml). Deployed on every
+# Mac, so switching themes only changes include.path.
+[dotfiles."~/.config/git/themes/macos.gitconfig"]
+source = "delta/macos.gitconfig"
+mode = "symlink"
+
 [dotfiles."~/.config/zsh"]
 mode = "track" # also cli-wrappers.zsh, the fnox-wrapped CLIs (gh, ...). Not "secrets.zsh": mise skips files named like credential stores
 exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_Store"] # machine-only tweaks, shell history (may hold pasted tokens), completion cache and macOS junk stay local
 
 [dotfiles."~/.config/starship/starship.toml"]
 mode = "track"
+
+# Theme keys of the tracked files above and below, each its own entry so config.theme-macos.toml
+# can swap in the macOS palette roles. Rosé Pine sources match what the files already hold.
+# These files sync between Macs: give both Macs the same theme, or the keys flip back and forth.
+[dotfiles."~/.config/starship/starship.toml/theme"]
+source = "starship/rose-pine.toml"
+merge = true
+
+# zsh-syntax-highlighting: the Rosé Pine styles are in the tracked .zshrc; this block (appended
+# after the plugin loads) is empty for Rosé Pine and holds the macOS styles for macOS.
+[dotfiles."~/.config/zsh/.zshrc/theme"]
+source = "zsh/rose-pine-highlight.zsh"
+template = "tera"
 
 [dotfiles."~/.gitconfig"]
 mode = "track"
@@ -430,6 +494,14 @@ mode = "track" # NOT hosts.yml: that one holds the gh auth token
 [dotfiles."~/.config/zed/settings.json"]
 mode = "track"
 
+# Zed's theme keys (JSONC: mise keeps the file's comments). Its own entry, so the macOS theme can
+# swap it. The file is synced between Macs, so give both Macs the same theme or this key flips
+# back and forth in its history.
+[dotfiles."~/.config/zed/settings.json/theme"]
+source = "zed/rose-pine.json"
+merge = true
+format = "jsonc"
+
 # ripgrep defaults (RIPGREP_CONFIG_PATH in [env]); batgrep and fzf previews inherit them
 [dotfiles."~/.config/ripgrep/config"]
 mode = "track"
@@ -438,6 +510,10 @@ mode = "track"
 [dotfiles."~/.config/lsd"]
 mode = "track"
 exclude = [".DS_Store"]
+
+[dotfiles."~/.config/lsd/colors.yaml/theme"]
+source = "lsd/colors-rose-pine.yaml"
+merge = true
 
 # fnox global config: references to 1Password items (vault "Dev"), never values.
 # Tracked because `fnox set` writes to it.

@@ -1,0 +1,9 @@
+rex/themes/ holds Ghostty-format theme files that scripts/rex-themes.sh imports into Rex.
+Each file's name is the theme's name in Rex, so the files carry no comment header.
+
+- "Rosé Pine", "Rosé Pine Dawn": the Rosé Pine palette (https://rosepinetheme.com, MIT).
+- "macOS System Dark", "macOS System Light": Apple's system colors from the Human Interface
+  Guidelines (developer.apple.com/design/human-interface-guidelines/color, June 2025 values):
+  the default dark set on #1e1e1e, and the increased-contrast light set on white (the default
+  light yellow, orange, green and mint fall below 4.5:1 on white). Every text color is at least
+  4.5:1 against the background. Slots and roles are listed in config.theme-macos.toml.

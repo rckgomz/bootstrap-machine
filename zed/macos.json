@@ -1,0 +1,11 @@
+{
+  "auto_install_extensions": {
+    "rose-pine-theme": true,
+    "macos-classic": true
+  },
+  "theme": {
+    "mode": "system",
+    "dark": "macOS Classic Dark",
+    "light": "macOS Classic Light"
+  }
+}

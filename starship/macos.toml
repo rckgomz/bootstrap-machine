@@ -1,0 +1,28 @@
+# macOS theme for Starship: Apple's system colors by ANSI number, so it follows Rex (macOS System
+# Dark / Light). Slots and roles are listed in config.theme-macos.toml.
+palette = "macos"
+
+[palettes.macos]
+red = "1"
+green = "2"
+yellow = "3"
+blue = "4"
+purple = "5"
+teal = "6"
+gray = "8"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+style = "bold blue"
+
+[git_branch]
+style = "bold purple"
+
+[git_status]
+style = "bold red"
+
+[cmd_duration]
+style = "bold yellow"
