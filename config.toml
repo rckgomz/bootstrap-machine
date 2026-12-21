@@ -114,7 +114,7 @@ EnableTiledWindowMargins = false
 # Rex keeps its settings in this prefs domain (there is no ~/.config/rex, and
 # ~/Library/Application Support/rex is state, sockets and keys: never track it).
 # Only the choices worth sharing; window frames, servers and update state stay per Mac.
-# Themes are NOT set here: Rosé Pine is imported once per Mac from rex/themes/ (Rex gives each
+# Themes are NOT set here: Rosé Pine is imported once per Mac by scripts/rex-themes.sh (Rex gives each
 # import a random custom-<uuid> id and stores it as binary data, which mise can't write).
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
@@ -327,6 +327,16 @@ global_dirs = [".claude/skills"]
 [bootstrap.hooks]
 post-tools = "mise skills sync --global" # idempotent: relinks only what changed
 post-dotfiles = "/opt/homebrew/bin/bat cache --build" # makes bat see bat/themes; safe to repeat
+
+# Tracked dotfiles from the other Mac land before the dotfiles step. Warns, never stops the run.
+[bootstrap.hooks.pre-dotfiles]
+description = "Pull tracked dotfiles from the dotfiles origin"
+run = "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/dotfiles-pull.sh\""
+
+# Last, after the defaults step turned on Rex's Remote Control. Warns, never stops the run.
+[bootstrap.hooks.final]
+description = "Import the Rosé Pine themes Rex doesn't have yet"
+run = "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/rex-themes.sh\""
 
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git
