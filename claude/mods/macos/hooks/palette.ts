@@ -6,6 +6,8 @@ import { makeColors } from './make-colors.js'
 // read on white. Blue is the macOS accent.
 export const { theme, problems } = makeColors({
   label: 'macOS',
+  // Code blocks: GitHub's light/dark code themes, the closest built-in to Xcode's defaults.
+  codeTheme: { light: 'github-light', dark: 'github-dark' },
   dark: {
     gray: {
       anchors: {
