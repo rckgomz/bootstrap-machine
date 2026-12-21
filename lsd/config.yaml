@@ -1,4 +1,0 @@
-# lsd: only what differs from the defaults. Colors: colors.yaml next to this file.
-color:
-  when: auto
-  theme: custom

@@ -40,9 +40,9 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
   hook for Claude Code). Merge entry, so Claude Code keeps the rest of that file.
 - `claude/mods/rose-pine`, `claude/themes/`: Rosé Pine for the Claude apps (a mod; don't edit the generated
   `make-colors.js`) and for the Claude Code terminal UI.
-- `ripgrep/config`: rg defaults and colors (via `RIPGREP_CONFIG_PATH`). `delta/`: official Rosé Pine port for delta,
+- `delta/`: official Rosé Pine port for delta,
   included from `~/.gitconfig` (`include.path`).
-- `bat/themes/`, `lsd/`, `rex/themes/`: Rosé Pine files. Theme choice for every tool: **Rosé Pine (main) in
+- `bat/themes/`, `rex/themes/`: Rosé Pine files. Theme choice for every tool: **Rosé Pine (main) in
   dark mode, Dawn in light**. Terminal tools use ANSI color numbers where they can, so they follow Rex.
 - `.gitignore`: `*.local.toml` (machine-only overrides), never committed.
 

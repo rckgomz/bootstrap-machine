@@ -55,7 +55,8 @@ exec zsh -l                    # new shell: picks up ZDOTDIR, mise activate and 
 
 Tracked dotfiles are declared in `config.toml` (`[dotfiles]` entries with `mode = "track"`):
 `~/.config/zsh`, `~/.config/starship/starship.toml`, `~/.gitconfig`, `~/.config/git/ignore`,
-`~/.config/gh/config.yml`, `~/.config/zed/settings.json`, `~/.config/1Password/ssh/agent.toml`. To track another file, add an entry there
+`~/.config/gh/config.yml`, `~/.config/zed/settings.json`, `~/.config/1Password/ssh/agent.toml`,
+`~/.config/ripgrep/config`, `~/.config/lsd`, `~/.config/fnox/config.toml`. To track another file, add an entry there
 and push (no `mise dot track`). The history watcher saves edits and syncs them to the private
 `rckgomz/dotfiles` origin. `mise dot status` shows what is tracked.
 
@@ -98,8 +99,10 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
 - **Rosé Pine everywhere else**: Rosé Pine in dark mode, Dawn in light. Starship, zsh highlighting,
   fzf, lsd, ripgrep and jq use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
   official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`
-  hook rebuilds its cache. Zed installs the `rose-pine-theme` extension itself. Starship, zsh and Zed
-  live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
+  hook rebuilds its cache. Zed installs its extensions itself (`auto_install_extensions`: Rosé Pine,
+  icons, TOML/Tombi, Dart, Docker, git files). The mise extension
+  ([hverlin/mise-zed](https://github.com/hverlin/mise-zed)) isn't in Zed's registry yet: `mb` clones it
+  to `~/.local/share/zed-dev-extensions/mise-zed`, then once per Mac run `zed: install dev extension` and pick that folder. Starship, zsh, lsd, ripgrep and Zed live in tracked dotfiles, not here. **Chrome is manual**, once per Chrome profile: install Rosé Pine
   from the Chrome Web Store (links in [rose-pine/google-chrome](https://github.com/rose-pine/google-chrome)).
 - **Host checks** (`[bootstrap.settings.macos.expect]`): FileVault on, no automatic login, password
   after sleep. mise can't set these; `mise bootstrap` fails and prints the fix if one drifts.
@@ -142,7 +145,7 @@ autorestart = true # come back after a power cut (Remote Control, scheduled task
     black, rustfmt) plus `clang-format` from brew. A project's `mise.toml` can pin other versions.
   - fzf lists from the current folder with `fd` (hidden files too, never `.git`); Ctrl-T previews files with bat and folders with `lsd --tree`, Alt-C previews
     the folder tree (Ctrl-/ toggles the preview).
-  - ripgrep reads [`ripgrep/config`](ripgrep/config) (smart case, hidden files, skips `.git/`);
+  - ripgrep reads `~/.config/ripgrep/config`, a tracked dotfile (smart case, hidden files, skips `.git/`);
     `batgrep` shows its matches through bat. ripgrep and jq (`JQ_COLORS`) have no official Rosé Pine port,
     so they use the palette by ANSI number, like fzf, and follow the terminal.
   - Also: `jq`, `yq`, and `entr` (used by `batwatch`).
@@ -307,13 +310,13 @@ Configured from `config.toml` following [mise's agent docs](https://mise.jdx.dev
   `autoUpdates`, `showSpinnerTree`) and the user-scope MCP servers in `~/.claude.json`
   ([`claude/claude.json`](claude/claude.json)); the rest is Claude Code's own state. No keys go
   in it.
-- **Secrets (fnox + 1Password).** fnox's global config ([`fnox/config.toml`](fnox/config.toml),
-  linked to `~/.config/fnox/config.toml`) maps names to API Credential items in the 1Password
+- **Secrets (fnox + 1Password).** fnox's global config (`~/.config/fnox/config.toml`, a tracked
+  dotfile, since `fnox set` writes to it) maps names to API Credential items in the 1Password
   **Dev** vault; it holds references, never values. Today: `GH_TOKEN`. CLIs get their token per command through wrappers in
-  [`shell/secrets.zsh`](shell/secrets.zsh) (`gh() { fnox exec -- gh ...; }`), sourced from
-  `~/.config/zsh/.zshenv` (tracked dotfile) so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
+  `~/.config/zsh/cli-wrappers.zsh` (`gh() { fnox exec -- gh ...; }`), tracked with the rest of
+  `~/.config/zsh` and sourced from its `.zshenv` so Claude Code's non-interactive shells have them too. fnox's daemon caches values in
   memory for 8h, so 1Password asks for Touch ID only now and then. To add a CLI: put its token in
-  Dev, add it to `fnox/config.toml`, and add one wrapper line. Nothing in bootstrap reads a secret,
+  Dev, add it to `~/.config/fnox/config.toml`, and add one wrapper line. Nothing in bootstrap reads a secret,
   so a fresh Mac never waits on 1Password; before sign-in the wrapped CLI just runs without a token.
   Plan for cloud envs: the same fnox references with `OP_SERVICE_ACCOUNT_TOKEN` (a Dev-only service account). Use a secret only where
   it is needed (`fnox exec -- <command>`, `fnox get NAME`) rather than exporting it into

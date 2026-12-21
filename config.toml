@@ -22,7 +22,7 @@ flutter = "3.50.3-stable" # latest stable (2026-12-10); bump by hand, projects p
 prettier = "latest" # JS/TS, CSS, Markdown, HTML, JSON, YAML (npm package, runs on node above)
 shfmt = "latest"    # shell
 black = "latest"    # Python (prettybat only knows black; projects format with ruff)
-fnox = "latest" # secrets: resolves references to 1Password (see fnox/config.toml)
+fnox = "latest" # secrets: resolves references to 1Password (~/.config/fnox/config.toml, tracked)
 
 # ---------------------------------------------------------------------------
 # macOS host setup
@@ -37,7 +37,7 @@ adopt = true # take over apps that are already in /Applications instead of repla
 # --- general CLIs ---
 "brew:bat" = "latest"
 "brew:bat-extras" = "latest" # batgrep, batman, batdiff, batwatch, batpipe, prettybat (needs the four below)
-"brew:ripgrep" = "latest"    # rg; batgrep runs it. Defaults: ripgrep/config (RIPGREP_CONFIG_PATH)
+"brew:ripgrep" = "latest"    # rg; batgrep runs it. Defaults: ~/.config/ripgrep/config (tracked, RIPGREP_CONFIG_PATH)
 "brew:git-delta" = "latest"  # delta: git's pager (see [bootstrap.settings.git]); batdiff uses it
 "brew:entr" = "latest"       # batwatch reruns on file change through entr
 "brew:cloc" = "latest"
@@ -357,10 +357,6 @@ mode = "symlink"
 source = "claude/claude.json"
 merge = true
 
-# fnox global config: references to 1Password items, no values.
-[dotfiles."~/.config/fnox/config.toml"]
-source = "fnox/config.toml"
-mode = "symlink"
 
 # Claude desktop app preferences shared by both Macs (dictation shortcut, Cowork browser and
 # web search, scheduled tasks, keep-awake, Code tab editor and PR defaults). The app writes the
@@ -376,6 +372,14 @@ template = "tera" # {{ env.HOME }} in coworkUserFilesPath, so no home path is ha
 # skills.auto_sync stays off so mise never writes skill links into project checkouts.
 [settings.skills]
 global_dirs = [".claude/skills"]
+
+# Zed's mise extension (hverlin/mise-zed): mise.toml diagnostics, completion and formatting from
+# `mise lsp`, task/tool run buttons. Not in Zed's registry yet, so auto_install_extensions can't
+# fetch it: once per Mac, run `zed: install dev extension` in Zed and pick this folder (Zed builds
+# it with the rust toolchain above). Pinned; bump the ref by hand. When it reaches the registry,
+# add "mise": true to auto_install_extensions in the tracked Zed settings and drop this entry.
+[bootstrap.repos]
+"~/.local/share/zed-dev-extensions/mise-zed" = { url = "https://github.com/hverlin/mise-zed.git", ref = "cb67e14c7cf3f11943bc84abd12303df1f4788df" }
 
 [bootstrap.hooks]
 post-tools = "mise skills sync --global" # idempotent: relinks only what changed
@@ -400,7 +404,7 @@ run = [
 # Declared here so every Mac tracks the same set; the watcher saves edits and
 # syncs them to the origin. Never track ~/.config/mise (this repo syncs it via git).
 # ---------------------------------------------------------------------------
-# Rosé Pine for bat (official rose-pine/tm-theme files) and lsd (ANSI names, follows the terminal)
+# Rosé Pine for bat (official rose-pine/tm-theme files)
 [dotfiles."~/.config/bat/themes/rose-pine.tmTheme"]
 source = "bat/themes/rose-pine.tmTheme"
 mode = "symlink"
@@ -414,22 +418,8 @@ mode = "symlink"
 source = "delta/rose-pine.gitconfig"
 mode = "symlink"
 
-# ripgrep defaults (RIPGREP_CONFIG_PATH in [env]); batgrep and fzf previews inherit them
-[dotfiles."~/.config/ripgrep/config"]
-source = "ripgrep/config"
-mode = "symlink"
-
-# copy, not symlink: it replaces an old link left at the target without --force-dotfiles
-[dotfiles."~/.config/lsd/config.yaml"]
-source = "lsd/config.yaml"
-mode = "copy"
-
-[dotfiles."~/.config/lsd/colors.yaml"]
-source = "lsd/colors.yaml"
-mode = "copy"
-
 [dotfiles."~/.config/zsh"]
-mode = "track"
+mode = "track" # also cli-wrappers.zsh, the fnox-wrapped CLIs (gh, ...). Not "secrets.zsh": mise skips files named like credential stores
 exclude = ["local.zsh", ".zsh_sessions", ".zsh_history*", ".zcompdump*", ".DS_Store"] # machine-only tweaks, shell history (may hold pasted tokens), completion cache and macOS junk stay local
 
 [dotfiles."~/.config/starship/starship.toml"]
@@ -445,6 +435,20 @@ mode = "track"
 mode = "track" # NOT hosts.yml: that one holds the gh auth token
 
 [dotfiles."~/.config/zed/settings.json"]
+mode = "track"
+
+# ripgrep defaults (RIPGREP_CONFIG_PATH in [env]); batgrep and fzf previews inherit them
+[dotfiles."~/.config/ripgrep/config"]
+mode = "track"
+
+# lsd: config.yaml plus colors.yaml (Rosé Pine by ANSI names, so it follows the terminal)
+[dotfiles."~/.config/lsd"]
+mode = "track"
+exclude = [".DS_Store"]
+
+# fnox global config: references to 1Password items (vault "Dev"), never values.
+# Tracked because `fnox set` writes to it.
+[dotfiles."~/.config/fnox/config.toml"]
 mode = "track"
 
 [dotfiles."~/.config/1Password/ssh/agent.toml"]
