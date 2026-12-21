@@ -89,7 +89,6 @@ adopt = true # take over apps that are already in /Applications instead of repla
 "brew-cask:anomalyco/tap/spaceman" = "latest" # Anomaly's tiling window manager (anoma.ly/spaceman); bare `spaceman` is a different app
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-fira-mono-nerd-font" = "latest"
-"brew-cask:font-meslo-lg-nerd-font" = "latest" # Menlo with Nerd Font icons: MesloLGS (small line gap) is closest to Menlo; Rex and Zed use it
 
 # ---------------------------------------------------------------------------
 # macOS settings (both Macs). Taken from the Studio on 2026-12-20: only values it sets that
@@ -143,9 +142,9 @@ EnableTiledWindowMargins = false
 # drive the app: import themes, change settings, split panes, open files. Off by default in Rex.
 # mise turns it back on if it's switched off by hand.
 "rex.client.remoteControl" = true
-# Fonts: MesloLGS Nerd Font Mono at 13 (Menlo with Nerd Font icons, font-meslo-lg-nerd-font
-# above), like Zed. Rex has no font choice for its sidebar, tabs or menus, only the sidebar text size.
-"Workspace.terminalFontName" = "MesloLGS Nerd Font Mono"
+# Fonts: FiraCode Nerd Font Mono at 13, like Zed (the font-fira-code-nerd-font cask above). Rex
+# has no font choice for its sidebar, tabs or menus, only the sidebar text size.
+"Workspace.terminalFontName" = "FiraCode Nerd Font Mono"
 "Workspace.terminalFontPointSize" = 13.0
 "Workspace.sidebarTextPointSize" = 13.0
 
