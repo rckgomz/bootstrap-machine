@@ -33,6 +33,10 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 - `git/allowed_signers`: public signing key(s) for local signature checks (linked to `~/.config/git/allowed_signers`).
 - `claude/settings.json`: keys merged into `~/.claude/settings.json` (mise `hook-env` SessionStart
   hook for Claude Code). Merge entry, so Claude Code keeps the rest of that file.
+- `claude/mods/rose-pine`, `claude/themes/`: Rosé Pine for the Claude apps (a mod; don't edit the generated
+  `make-colors.js`) and for the Claude Code terminal UI.
+- `bat/themes/`, `lsd/`, `rex/themes/`: Rosé Pine files. Theme choice for every tool: **Rosé Pine (main) in
+  dark mode, Dawn in light**. Terminal tools use ANSI color numbers where they can, so they follow Rex.
 - `.gitignore`: `*.local.toml` (machine-only overrides), never committed.
 
 ## Targets
