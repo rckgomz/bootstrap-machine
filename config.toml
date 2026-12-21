@@ -136,6 +136,16 @@ EnableTiledWindowMargins = false
 # Themes are NOT set here: scripts/rex-themes.sh imports rex/themes/ once per Mac and picks the
 # pair for this Mac's theme (Rex gives each import a random custom-<uuid> id and stores the list
 # as binary data, which mise can't write).
+# TextEdit: FiraCode Nerd Font Mono for plain text, FiraCode Nerd Font for rich text, 13 (PostScript
+# names). TextEdit is sandboxed: mise writes its container, which needs Full Disk Access for the
+# terminal running `mb` (Rex: System Settings > Privacy & Security > Full Disk Access, then restart
+# Rex). Without it, mise writes everything else and ends with an error naming these keys.
+[bootstrap.settings.macos.defaults."com.apple.TextEdit"]
+NSFixedPitchFont = "FiraCodeNFM-Reg"
+NSFixedPitchFontSize = 13
+NSFont = "FiraCodeNF-Reg"
+NSFontSize = 13
+
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.sshAgentChoice" = "1password"
 # Remote Control (Settings > General): lets the `rex` CLI, scripts and agents (Claude included)
@@ -396,6 +406,18 @@ global_dirs = [".claude/skills"]
 [bootstrap.hooks]
 post-tools = "mise skills sync --global" # idempotent: relinks only what changed
 post-dotfiles = "/opt/homebrew/bin/bat cache --build" # makes bat see bat/themes; safe to repeat
+
+# TextEdit's container only exists after its first launch; mise skips sandboxed apps without one.
+# Opens TextEdit in the background only when the container is missing (a new Mac), then waits.
+[bootstrap.hooks.pre-defaults]
+description = "Create TextEdit's container on a new Mac"
+run = '''
+if [ "$(uname -s)" = Darwin ] && [ ! -d ~/Library/Containers/com.apple.TextEdit ]; then
+  open -gj -b com.apple.TextEdit || true
+  for _ in $(seq 20); do [ -d ~/Library/Containers/com.apple.TextEdit ] && break; sleep 0.5; done
+fi
+true
+'''
 
 # Tracked dotfiles from the other Mac land before the dotfiles step. Warns, never stops the run.
 [bootstrap.hooks.pre-dotfiles]

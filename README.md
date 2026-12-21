@@ -122,8 +122,10 @@ or Settings > Appearance > Reset to default for macOS (Chrome then follows the s
 
 **Fonts**: FiraCode Nerd Font (Mono for code) at 13 in Rex, Zed and Terminal. Terminal's is set by a
 `final` hook (`scripts/terminal-font.sh`); quit Terminal before `mb`, or the hook skips it.
-TextEdit by hand (Settings > New Document): its settings are in a protected container, which
-mise could only write if Rex had Full Disk Access.
+TextEdit's fonts are macOS defaults in `config.toml`, but TextEdit keeps them in a protected
+container, so **give Rex Full Disk Access once per Mac** (System Settings > Privacy & Security >
+Full Disk Access, add Rex, restart it). Without it, `mb` sets everything else and ends with an
+error naming the TextEdit keys.
 
 ## Mac to Mac
 
