@@ -45,7 +45,7 @@ mise dot save          # first checkpoint (the watcher saves later edits)
 mise dot status        # confirm it is tracked and synced to the origin
 ```
 
-The other Mac gets the file on its next `mb`. Update the tracked-files list in `README.md`.
+The other Mac gets the file on its next `mb`.
 
 ## Stop tracking
 
