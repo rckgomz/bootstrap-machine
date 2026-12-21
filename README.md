@@ -84,9 +84,13 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
   macOS edge-drag tiling off (Spaceman tiles); Rex's SSH agent (1Password) and Remote Control on (so the `rex` CLI and agents can drive it). Rex keeps
   its settings in the `com.superlogical.rex` prefs domain, so there is no Rex dotfile to track.
 - **Rex theme (Rosé Pine)**: [`rex/themes/`](rex/themes) holds Ghostty-format files for Rosé Pine
-  (dark) and Rosé Pine Dawn (light). Import them once per Mac in Rex > Settings > Theme > Import;
-  importing selects each for its mode. mise can't do this: Rex stores imported themes as binary data
-  under a random id per Mac. Import each file once only, or Rex lists it twice.
+  (dark) and Rosé Pine Dawn (light). mise can't write them to Rex's preferences (binary data, random id
+  per Mac), so `mb` ends with [`scripts/rex-themes.sh`](scripts/rex-themes.sh), which imports
+  the ones Rex doesn't have; an import also selects the theme. Rex must be open with Remote Control on
+  (this config turns it on). If not, `mb` says so and the next run tries again.
+- **Dotfiles from the other Mac**: before the dotfiles step, [`scripts/dotfiles-pull.sh`](scripts/dotfiles-pull.sh) runs `mise dot sync` and `mise dot pull`, so one `mb`
+  brings everything. It needs 1Password unlocked, waits up to a minute, and never overwrites a
+  conflict: it prints what to run instead.
 - **Rosé Pine everywhere else**: Rosé Pine in dark mode, Dawn in light. Starship, zsh highlighting,
   fzf and lsd use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
   official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`

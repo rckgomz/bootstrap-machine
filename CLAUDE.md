@@ -28,6 +28,9 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
   Helpers in `_lib.sh` (keep it non-executable). New languages follow the same task names.
 - `scripts/brew-handover.sh`: one-time, dry-run-by-default handover of Homebrew-installed
   packages to mise. Writes a marker so it never runs twice without `--force`.
+- `scripts/dotfiles-pull.sh` (`pre-dotfiles` hook: `mise dot sync` + `pull`) and `scripts/rex-themes.sh`
+  (`final` hook: imports the `rex/themes/` files Rex lacks). Both run on every `mb`, so they must stay
+  safe to repeat and always exit 0.
 - `cloud/setup.sh`: setup script for Claude Cloud envs (Linux). Cloud does **not** adopt this
   config; it installs mise and runs `mise install` per project `mise.toml`.
 - `git/allowed_signers`: public signing key(s) for local signature checks (linked to `~/.config/git/allowed_signers`).
@@ -77,7 +80,7 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 
 ```sh
 python3 -c 'import tomllib,sys; tomllib.load(open("config.toml","rb")); print("ok")'
-bash -n scripts/brew-handover.sh cloud/setup.sh
+for f in scripts/*.sh cloud/setup.sh; do bash -n "$f"; done
 ```
 
 Then ask Erryk to run `mbd` on the Studio and share the output before merging anything that
