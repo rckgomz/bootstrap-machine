@@ -69,10 +69,18 @@ mise bootstrap status --missing                     # anything drifted?
 `--yes` is per command on purpose: the global `yes = true` setting would also auto-trust any
 cloned project's `mise.toml`, which can run code from it.
 
-Change `config.toml`, run `mbd` then `mb`, commit and push. The other Mac picks it up on its next `mb`.
+### Changing the config
+
+1. Branch, edit `config.toml` (the `/add-package` and `/track-dotfile` skills know where things go).
+2. On the Studio, with the branch checked out in `~/.config/mise`: `mbd`, check the preview, then `mb`.
+3. Open a PR and **squash-merge** it. The other Mac picks it up on its next `mb`.
+
+From a cloud session, where `mise bootstrap` can't run, at least check the TOML
+(`python3 -c 'import tomllib; tomllib.load(open("config.toml","rb"))'`) and run `mbd` on the
+Studio before merging.
 
 - **Dotfiles**: declared as `[dotfiles]` entries with `mode = "track"`; `mise dot status` lists them.
-  To track another file, add an entry and push (no `mise dot track`). Never track `~/.config/mise`.
+  To track another file, add an entry (no `mise dot track`). Never track `~/.config/mise`.
   `mb` runs `mise dot sync` + `pull` first ([`scripts/dotfiles-pull.sh`](scripts/dotfiles-pull.sh)),
   so edits from the other Mac arrive too; it never overwrites a conflict and prints what to run.
 - **Removing a package**: deleting the line doesn't uninstall it. Formulae:
