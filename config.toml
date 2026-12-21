@@ -103,6 +103,10 @@ preferred_view_style = "list"
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
 AppleInterfaceStyle = "Dark"
 AppleKeyboardUIMode = 2 # Tab moves focus between all controls (keyboard navigation)
+# Rosé Pine: accent purple (closest built-in to iris; macOS has no custom accent) and text
+# selection in iris #c4a7e7. Apps pick these up when they restart (or log out and in).
+AppleAccentColor = 5
+AppleHighlightColor = "0.768627 0.654902 0.905882 Other"
 
 # macOS window tiling off: Spaceman does the tiling, and edge-drag tiling fights it.
 [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
@@ -333,10 +337,14 @@ post-dotfiles = "/opt/homebrew/bin/bat cache --build" # makes bat see bat/themes
 description = "Pull tracked dotfiles from the dotfiles origin"
 run = "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/dotfiles-pull.sh\""
 
-# Last, after the defaults step turned on Rex's Remote Control. Warns, never stops the run.
+# Last, after the defaults step turned on Rex's Remote Control. Each warns, never stops the run.
+# wallpaper.sh downloads the Rosé Pine wallpaper once and sets it only that first time.
 [bootstrap.hooks.final]
-description = "Import the Rosé Pine themes Rex doesn't have yet"
-run = "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/rex-themes.sh\""
+description = "Rosé Pine: import missing Rex themes, first-time wallpaper"
+run = [
+  "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/rex-themes.sh\"",
+  "\"${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/wallpaper.sh\"",
+]
 
 # ---------------------------------------------------------------------------
 # Dotfiles: tracked in place, history synced to git@github.com:rckgomz/dotfiles.git

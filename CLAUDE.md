@@ -31,6 +31,8 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 - `scripts/dotfiles-pull.sh` (`pre-dotfiles` hook: `mise dot sync` + `pull`) and `scripts/rex-themes.sh`
   (`final` hook: imports the `rex/themes/` files Rex lacks). Both run on every `mb`, so they must stay
   safe to repeat and always exit 0.
+- `scripts/wallpaper.sh` (`final` hook): downloads the Rosé Pine wallpaper once (pinned, sha256) and sets it
+  only on that first download.
 - `cloud/setup.sh`: setup script for Claude Cloud envs (Linux). Cloud does **not** adopt this
   config; it installs mise and runs `mise install` per project `mise.toml`.
 - `git/allowed_signers`: public signing key(s) for local signature checks (linked to `~/.config/git/allowed_signers`).

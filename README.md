@@ -91,6 +91,10 @@ Do **not** track `~/.config/mise`: this repo syncs it through git.
 - **Dotfiles from the other Mac**: before the dotfiles step, [`scripts/dotfiles-pull.sh`](scripts/dotfiles-pull.sh) runs `mise dot sync` and `mise dot pull`, so one `mb`
   brings everything. It needs 1Password unlocked, waits up to a minute, and never overwrites a
   conflict: it prints what to run instead.
+- **macOS (Rosé Pine)**: purple accent, iris text selection, and the dynamic "leafy" wallpaper from
+  [rose-pine/wallpapers](https://github.com/rose-pine/wallpapers) (CC0), which follows light and dark.
+  [`scripts/wallpaper.sh`](scripts/wallpaper.sh) downloads it once to `~/Pictures/Wallpapers` (pinned commit,
+  sha256 checked) and sets it only that first time, so a wallpaper you pick later stays.
 - **Rosé Pine everywhere else**: Rosé Pine in dark mode, Dawn in light. Starship, zsh highlighting,
   fzf and lsd use ANSI color numbers, so they follow whatever theme the terminal has. bat has both
   official themes ([`bat/themes/`](bat/themes)) and picks by the terminal background; a `post-dotfiles`
