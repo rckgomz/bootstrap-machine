@@ -380,11 +380,11 @@ mode = "symlink"
 source = "claude/themes/macos.json"
 mode = "symlink"
 
-# Global instructions for every project. Claude Code loads ~/.claude/rules/*.md next to
-# ~/.claude/CLAUDE.md. Here and not in that tracked file, so changes go through PRs and
-# cloud/setup.sh can fetch them. Public: private notes stay in ~/.claude/CLAUDE.md.
-[dotfiles."~/.claude/rules/global.md"]
-source = "claude/rules/global.md"
+# Global instructions for every project (Claude Code's user memory). Linked, not tracked, so changes
+# go through PRs and cloud/setup.sh can fetch the file. Public: the git email stays in ~/.gitconfig.
+# Named global.md so Claude Code doesn't also load it as this repo's own claude/CLAUDE.md.
+[dotfiles."~/.claude/CLAUDE.md"]
+source = "claude/global.md"
 mode = "symlink"
 
 # Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
@@ -525,12 +525,6 @@ merge = true
 # fnox global config: references to 1Password items (vault "Dev"), never values.
 # Tracked because `fnox set` writes to it.
 [dotfiles."~/.config/fnox/config.toml"]
-mode = "track"
-
-# Claude Code's private global memory. Tracked, not deployed: it holds the git identity (an email,
-# so not in this public repo) and /memory edits it in place. The shared instructions are in
-# claude/rules/global.md (see "Coding agents"); Claude Code loads both.
-[dotfiles."~/.claude/CLAUDE.md"]
 mode = "track"
 
 [dotfiles."~/.config/1Password/ssh/agent.toml"]

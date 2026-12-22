@@ -1,7 +1,6 @@
-<!-- Global Claude Code instructions, linked to ~/.claude/rules/global.md on every Mac and copied
-     there in Claude Cloud by cloud/setup.sh. Public repo: no email, no secrets, no client names.
-     Private notes go in ~/.claude/CLAUDE.md (tracked dotfile). Every line costs context in every
-     session: keep it under 60 lines, and put language rules in the project. -->
+<!-- Claude's instructions for every project: linked to ~/.claude/CLAUDE.md on the Macs, copied there
+     in Claude Cloud by cloud/setup.sh. Public repo: no email, secrets or client names. Every line
+     costs context in every session: keep it under 60 lines; language rules go in the project. -->
 # Global instructions
 
 A project's own CLAUDE.md, tasks and conventions win over the defaults here.
@@ -20,6 +19,7 @@ A project's own CLAUDE.md, tasks and conventions win over the defaults here.
 
 - Domain model before tech stack: agree on the entities, rules and names first.
 - Go for backends, TypeScript for web, Flutter for mobile, Python for scripts and data.
+- Go CLIs use [Cobra](https://github.com/spf13/cobra) for commands.
 - Bun over Node for new JS/TS. uv for Python, never bare pip.
 - Start from `mise run scaffold:<go|python|bun|node|rust|flutter> <name>` where that task exists.
 - Prefer the standard library and what the project already uses. Say why before adding a dependency.
@@ -42,9 +42,13 @@ A project's own CLAUDE.md, tasks and conventions win over the defaults here.
 
 ## Git and PRs
 
-- Work on a branch (`feat/…`, `fix/…`, `chore/…`, unless the session names one), never on `main`.
+- [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`, imperative and
+  lowercase, with `!` for a breaking change. Types: feat, fix, docs, refactor, perf, test, build, ci, chore.
+- PR titles follow it too: I squash-merge, so the title becomes the commit on `main`.
+- Work on a branch (`feat/…`, `fix/…`, unless the session names one), never on `main`.
 - One concern per PR. The description says why, and how it was checked.
 - Never force-push a shared branch or rewrite commits that aren't yours.
+- Use the git identity already configured; never set `user.name` or `user.email`.
 - Commits on my Macs are signed and wait for Touch ID. If signing times out, tell me; never turn it off.
 
 ## Secrets

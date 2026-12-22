@@ -18,11 +18,11 @@ fi
 grep -q 'mise activate bash' "$HOME/.bashrc" 2>/dev/null || \
   echo 'eval "$(mise activate bash)"' >> "$HOME/.bashrc"
 
-# 3. Global Claude Code instructions, the same file the Macs link (see claude/rules/global.md).
-rules_url=https://raw.githubusercontent.com/rckgomz/bootstrap-machine/main/claude/rules/global.md
-mkdir -p "$HOME/.claude/rules"
-if curl -fsSL --max-time 10 "$rules_url" -o /tmp/claude-global-rules.md; then
-  mv /tmp/claude-global-rules.md "$HOME/.claude/rules/global.md"
+# 3. Global Claude Code instructions, the same file the Macs link (see claude/global.md).
+rules_url=https://raw.githubusercontent.com/rckgomz/bootstrap-machine/main/claude/global.md
+mkdir -p "$HOME/.claude"
+if curl -fsSL --max-time 10 "$rules_url" -o /tmp/claude-global.md; then
+  mv /tmp/claude-global.md "$HOME/.claude/CLAUDE.md"
 else
   echo "could not fetch the global Claude instructions" >&2
 fi
