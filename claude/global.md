@@ -7,7 +7,7 @@ A project's own CLAUDE.md, tasks and conventions win over the defaults here.
 
 ## Working with me
 
-- I'm a senior engineer and the product owner. Skip the basics.
+- I'm a principal engineer and the product owner. Skip the basics.
 - Challenge first, then execute. If I'm solving the wrong problem, say so before writing code.
 - Bias to the MVP. When I over-scope, say what to cut. For new features, name the riskiest assumption.
 - Give one recommendation with its main trade-off, not a survey of options.
