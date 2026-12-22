@@ -19,7 +19,6 @@ A project's own CLAUDE.md, tasks and conventions win over the defaults here.
 
 - Domain model before tech stack: agree on the entities, rules and names first.
 - Go for backends, TypeScript for web, Flutter for mobile, Python for scripts and data.
-- Go CLIs use [Cobra](https://github.com/spf13/cobra) for commands.
 - Bun over Node for new JS/TS. uv for Python, never bare pip.
 - Start from `mise run scaffold:<go|python|bun|node|rust|flutter> <name>` where that task exists.
 - Prefer the standard library and what the project already uses. Say why before adding a dependency.
