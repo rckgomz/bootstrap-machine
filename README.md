@@ -183,6 +183,9 @@ Following [mise's agent docs](https://mise.jdx.dev/agents.html):
 - Secrets: fnox maps names to 1Password **Dev** vault items (`~/.config/fnox/config.toml`, a
   tracked dotfile, references only). CLIs get tokens per command through wrappers in
   `~/.config/zsh/cli-wrappers.zsh`. To add one: item in Dev, line in fnox config, one wrapper.
+- Claude can't read or edit `.env*` or `mise.local.toml` in any project (`.env.example`, `.env.sample` and
+  `.env.template` are allowed): deny rules in [`claude/settings.json`](claude/settings.json). They cover
+  its file tools and commands like `cat`, not a script that opens the file itself.
 - A `post-tools` hook links mise's own skill into `~/.claude/skills/mise`.
 
 ## Claude Cloud environments

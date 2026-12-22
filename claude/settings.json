@@ -6,6 +6,16 @@
   "env": {
     "DISABLE_AUTOUPDATER": "1"
   },
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/mise.local.toml)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(!.env.sample)",
+      "Read(!.env.template)"
+    ]
+  },
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "extraKnownMarketplaces": {
