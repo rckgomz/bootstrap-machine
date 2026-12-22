@@ -380,6 +380,13 @@ mode = "symlink"
 source = "claude/themes/macos.json"
 mode = "symlink"
 
+# Global instructions for every project. Claude Code loads ~/.claude/rules/*.md next to
+# ~/.claude/CLAUDE.md. Here and not in that tracked file, so changes go through PRs and
+# cloud/setup.sh can fetch them. Public: private notes stay in ~/.claude/CLAUDE.md.
+[dotfiles."~/.claude/rules/global.md"]
+source = "claude/rules/global.md"
+mode = "symlink"
+
 # Shared keys of ~/.claude.json (Claude Code's own state file: merge owns only these keys):
 # a few global preferences and the user-scope MCP servers. Never put a key here: a server that
 # needs one reads it from fnox (1Password vault "Dev") at connection time, for example through
@@ -520,8 +527,9 @@ merge = true
 [dotfiles."~/.config/fnox/config.toml"]
 mode = "track"
 
-# Claude Code's global memory (instructions for every project). Tracked, not deployed: it holds
-# the git identity (an email, so not in this public repo) and /memory edits it in place.
+# Claude Code's private global memory. Tracked, not deployed: it holds the git identity (an email,
+# so not in this public repo) and /memory edits it in place. The shared instructions are in
+# claude/rules/global.md (see "Coding agents"); Claude Code loads both.
 [dotfiles."~/.claude/CLAUDE.md"]
 mode = "track"
 

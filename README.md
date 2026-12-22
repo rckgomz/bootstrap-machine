@@ -178,7 +178,10 @@ Following [mise's agent docs](https://mise.jdx.dev/agents.html):
   [`claude/claude.json`](claude/claude.json) (`~/.claude.json` prefs and user MCP servers) and
   [`claude/desktop.json`](claude/desktop.json) (desktop app). Merge owns only those keys. Quit the
   desktop app before the first `mb` on a new Mac. Only plugins wanted in every project go here.
-- `~/.claude/CLAUDE.md` is a tracked dotfile (it holds the git identity, so not in this repo).
+- Global instructions, loaded in every project (`/memory` lists both files):
+  - [`claude/rules/global.md`](claude/rules/global.md), linked to `~/.claude/rules/global.md`: how to
+    work with me, stack defaults, mise, git and secrets rules. Change it with a PR.
+  - `~/.claude/CLAUDE.md`, a tracked dotfile, for what can't be public (the git identity). Edit in place.
   Credentials, history and sessions are never synced.
 - Secrets: fnox maps names to 1Password **Dev** vault items (`~/.config/fnox/config.toml`, a
   tracked dotfile, references only). CLIs get tokens per command through wrappers in
@@ -189,5 +192,7 @@ Following [mise's agent docs](https://mise.jdx.dev/agents.html):
 
 Cloud envs don't adopt this config. Paste [`cloud/setup.sh`](cloud/setup.sh) into the environment's
 setup script: it installs mise (from `mise.run`, or npm when that is blocked) and runs `mise install`
-per project. Tools download from their own hosts, so the network policy must allow them. Secrets,
+per project. It also copies the global instructions
+([`claude/rules/global.md`](claude/rules/global.md)) from `main`; the environment is cached, so an edit
+shows up when the cache is rebuilt. Tools download from their own hosts, so the network policy must allow them. Secrets,
 only when a project needs them: fnox with a Dev-only `OP_SERVICE_ACCOUNT_TOKEN`.
