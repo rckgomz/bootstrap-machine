@@ -16,7 +16,8 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 - `config.toml`: everything, in run order. `config.local.toml`: per Mac, gitignored.
   `config.theme-macos.toml`: the macOS theme module (selected in `miserc.local.toml`).
 - `scripts/`: bootstrap hooks (`dotfiles-pull`, `rex-themes`, `wallpaper`, `terminal-font`, with `_theme.sh`) and one-time `brew-handover`.
-- `claude/`: sources for the merge entries (`settings.json`, `claude.json`, `desktop.json`), the mod and themes.
+- `claude/`: sources for the merge entries (`settings.json`, `claude.json`, `desktop.json`), the mod, themes and
+  `global.md` (Claude's instructions for every project, Macs and cloud: public, under 60 lines).
 - `tasks/scaffold/`: `scaffold:<lang>` tasks, helpers in `_lib.sh`. `tasks/theme`: the theme switch.
 - `bat/`, `delta/`, `rex/`, `zed/`, `starship/`, `lsd/`, `ripgrep/`, `zsh/`, `git/`: theme and signer files linked or imported by `config.toml`.
 
