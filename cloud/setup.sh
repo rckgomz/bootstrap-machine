@@ -27,7 +27,15 @@ else
   echo "could not fetch the global Claude instructions" >&2
 fi
 
-# 4. Install each cloned project's tools and [bootstrap.packages] (apt in cloud) from its mise.toml.
+# 4. CLI tools Claude uses that the cloud image lacks (rg, jq, yq and gh are already there).
+# Ubuntu names fd "fdfind", so link it. A failure only warns.
+if apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fd-find fzf shellcheck shfmt >/dev/null; then
+  ln -sf "$(command -v fdfind)" /usr/local/bin/fd
+else
+  echo "could not install the CLI tools with apt" >&2
+fi
+
+# 5. Install each cloned project's tools and [bootstrap.packages] (apt in cloud) from its mise.toml.
 for dir in "$PWD" /home/user/*/; do
   if [ -f "$dir/mise.toml" ] || [ -f "$dir/.mise.toml" ]; then
     (cd "$dir" && mise trust --yes && mise install --yes && mise bootstrap packages apply --yes) || echo "mise install failed in $dir" >&2

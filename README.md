@@ -193,5 +193,6 @@ Cloud envs don't adopt this config. Paste [`cloud/setup.sh`](cloud/setup.sh) int
 setup script: it installs mise (from `mise.run`, or npm when that is blocked) and runs `mise install`
 per project. It also copies the global instructions
 ([`claude/global.md`](claude/global.md)) from `main`; the environment is cached, so an edit
-shows up when the cache is rebuilt. Tools download from their own hosts, so the network policy must allow them. Secrets,
+shows up when the cache is rebuilt. It adds `fd`, `fzf`, `shellcheck` and `shfmt` with apt (`rg`, `jq`, `yq`
+and `gh` are in the image; its `yq` isn't the Homebrew one). Project tools download from their own hosts, so the network policy must allow them. Secrets,
 only when a project needs them: fnox with a Dev-only `OP_SERVICE_ACCOUNT_TOKEN`.

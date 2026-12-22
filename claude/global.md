@@ -38,7 +38,7 @@ A project's own CLAUDE.md and conventions win over the defaults here.
 - Install nothing globally (brew, pip, npm -g, go install, curl | sh): my machines are declared in
   rckgomz/bootstrap-machine. Tell me what's missing and I'll add it there.
 - Prefer `rg` to grep, `fd` to find, and `jq` / `yq` for JSON, YAML and TOML. `fzf` needs a terminal: use
-  `fzf --filter`. All are on my Macs; cloud sessions may lack `fd` and `fzf`.
+  `fzf --filter`. In cloud sessions `yq` is a different program with jq syntax, so check `yq --help`.
 - Check current docs for fast-moving tools (mise, Claude Code, SDKs) before using a flag from memory.
 
 ## Git and secrets
