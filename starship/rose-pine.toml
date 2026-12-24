@@ -1,4 +1,4 @@
-# Theme keys of ~/.config/starship/starship.toml (merge entry "theme" in config.toml): the Rosé
+# Theme keys of ~/.config/starship/starship.toml (merge entry "theme" in config.macos.toml): the Rosé
 # Pine palette and roles, as the tracked file already has them.
 palette = "rose-pine"
 

@@ -1,0 +1,4 @@
+# Loads config.macos.toml or config.linux.toml next to config.toml, by platform. It has to be here:
+# mise picks its config files before it reads config.toml. Per-Mac choices, such as the theme, go in
+# miserc.local.toml. https://mise.jdx.dev/configuration/environments.html#platform-environments
+auto_env = true

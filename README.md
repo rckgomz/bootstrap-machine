@@ -1,7 +1,7 @@
 # bootstrap-machine
 
 My global [mise](https://mise.jdx.dev/) config. It lives at `~/.config/mise` on every Mac
-and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.html).
+and in Claude Cloud, and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.html).
 
 | Repo | Role |
 | --- | --- |
@@ -10,7 +10,15 @@ and sets the machine up with [`mise bootstrap`](https://mise.jdx.dev/bootstrap.h
 
 **brew** (`[bootstrap.packages]`) for apps and general CLIs, **mise** (`[tools]`) for dev
 toolchains (Go, Python/uv, Bun, Rust, Node, Flutter). Projects pin their own versions in `mise.toml`.
-The `config.toml` comments explain each setting; this file covers the workflows.
+The config comments explain each setting; this file covers the workflows.
+
+| File | Loads on |
+| --- | --- |
+| `config.toml` | Every machine (Claude's global instructions) |
+| `config.macos.toml` | The Macs: toolchains, brew packages, apps, macOS settings, shell, themes, dotfiles |
+| `config.linux.toml` | Claude Cloud (Ubuntu): CLI tools with apt, nothing else |
+
+`auto_env` in `miserc.toml` picks the platform file.
 
 ## New Mac (Studio or Air, same setup)
 
@@ -71,12 +79,12 @@ cloned project's `mise.toml`, which can run code from it.
 
 ### Changing the config
 
-1. Branch, edit `config.toml` (the `/add-package` and `/track-dotfile` skills know where things go).
+1. Branch, edit `config.macos.toml` or `config.linux.toml` (the `/add-package` and `/track-dotfile` skills know where things go).
 2. On the Studio, with the branch checked out in `~/.config/mise`: `mbd`, check the preview, then `mb`.
 3. Open a PR and **squash-merge** it. The other Mac picks it up on its next `mb`.
 
-From a cloud session, where `mise bootstrap` can't run, at least check the TOML
-(`python3 -c 'import tomllib; tomllib.load(open("config.toml","rb"))'`) and run `mbd` on the
+A cloud session can only run the Linux part. For a Mac change, check the TOML there
+(`python3 -c 'import tomllib; tomllib.load(open("config.macos.toml","rb"))'`) and run `mbd` on the
 Studio before merging.
 
 - **Dotfiles**: declared as `[dotfiles]` entries with `mode = "track"`; `mise dot status` lists them.
@@ -110,7 +118,7 @@ mise run theme rose-pine
 ```
 
 The macOS theme is the config environment `theme-macos` (`config.theme-macos.toml`, loaded on top of
-`config.toml`); the task selects it in `~/.config/mise/miserc.local.toml`, so `mb` keeps each Mac's
+`config.macos.toml`); the task selects it in `~/.config/mise/miserc.local.toml`, so `mb` keeps each Mac's
 choice. Rex holds each palette (Rosé Pine / Dawn, or macOS System Dark / Light), and fzf, lsd, Starship,
 zsh highlighting, rg and jq pick colors by ANSI number with each theme's roles, so they follow it
 in dark and light mode. bat uses the Rosé Pine files or its `ansi` theme, delta, Claude Code and
@@ -122,7 +130,7 @@ or Settings > Appearance > Reset to default for macOS (Chrome then follows the s
 
 **Fonts**: FiraCode Nerd Font (Mono for code) at 13 in Rex, Zed and Terminal. Terminal's is set by a
 `final` hook (`scripts/terminal-font.sh`); quit Terminal before `mb`, or the hook skips it.
-TextEdit's fonts are macOS defaults in `config.toml`, but TextEdit keeps them in a protected
+TextEdit's fonts are macOS defaults in `config.macos.toml`, but TextEdit keeps them in a protected
 container, so **give Rex Full Disk Access once per Mac** (System Settings > Privacy & Security >
 Full Disk Access, add Rex, restart it). Without it, `mb` sets everything else and ends with an
 error naming the TextEdit keys.
@@ -148,7 +156,7 @@ If a Mac is stolen or compromised, from another device:
 2. **GitHub**: Settings > Sessions, sign it out. Delete the signing and SSH auth keys. Revoke the
    `GH_TOKEN` in the 1Password Dev vault and make a new one.
 3. **Rotate keys**: new signing key in 1Password, public half into `user.signingkey` in
-   `config.toml` and `git/allowed_signers`, add it on GitHub as a Signing Key, commit, `mb` on the
+   `config.macos.toml` and `git/allowed_signers`, add it on GitHub as a Signing Key, commit, `mb` on the
    other Mac. Same for the SSH auth key (Authentication Key).
 4. Lock or erase the Mac from Find My.
 
@@ -189,10 +197,15 @@ Following [mise's agent docs](https://mise.jdx.dev/agents.html):
 
 ## Claude Cloud environments
 
-Cloud envs don't adopt this config. Paste [`cloud/setup.sh`](cloud/setup.sh) into the environment's
-setup script: it installs mise (from `mise.run`, or npm when that is blocked) and runs `mise install`
-per project. It also copies the global instructions
-([`claude/global.md`](claude/global.md)) from `main`; the environment is cached, so an edit
-shows up when the cache is rebuilt. It adds `fd`, `fzf`, `shellcheck` and `shfmt` with apt (`rg`, `jq`, `yq`
-and `gh` are in the image; its `yq` isn't the Homebrew one). Project tools download from their own hosts, so the network policy must allow them. Secrets,
-only when a project needs them: fnox with a Dev-only `OP_SERVICE_ACCOUNT_TOKEN`.
+Cloud sessions run the same `mise bootstrap`, which on Linux installs only the CLI tools in
+[`config.linux.toml`](config.linux.toml) (`rg`, `fd`, `fzf`, `jq`, `yq`, `shellcheck`, `shfmt`) and links
+Claude's global instructions. Put this one line in the environment's setup script:
+
+```sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/rckgomz/bootstrap-machine/main/cloud/setup.sh)"
+```
+
+[`cloud/setup.sh`](cloud/setup.sh) installs mise (from `mise.run`, or npm when that is blocked), adopts
+this repo and bootstraps, then runs `mise install` per project. The environment is cached, so changes here
+arrive when its cache is rebuilt. Project tools download from their own hosts, so the network policy must
+allow them. Secrets, only when a project needs them: fnox with a Dev-only `OP_SERVICE_ACCOUNT_TOKEN`.

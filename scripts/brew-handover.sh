@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Hand packages over from Homebrew to mise: uninstall, via brew, every brew:/brew-cask:
-# package that config.toml declares, so `mise bootstrap` reinstalls them as mise-owned.
+# package that config.macos.toml declares, so `mise bootstrap` reinstalls them as mise-owned.
 #
 #   scripts/brew-handover.sh            # dry run: list what would be removed (default)
 #   scripts/brew-handover.sh --apply    # uninstall them, then `brew autoremove`
@@ -23,9 +23,9 @@ for arg in "$@"; do
   esac
 done
 
-CONFIG="${MISE_CONFIG_DIR:-$HOME/.config/mise}/config.toml"
-[ -f "$CONFIG" ] || CONFIG="$(cd "$(dirname "$0")/.." && pwd)/config.toml"
-[ -f "$CONFIG" ] || { echo "config.toml not found" >&2; exit 1; }
+CONFIG="${MISE_CONFIG_DIR:-$HOME/.config/mise}/config.macos.toml"
+[ -f "$CONFIG" ] || CONFIG="$(cd "$(dirname "$0")/.." && pwd)/config.macos.toml"
+[ -f "$CONFIG" ] || { echo "config.macos.toml not found" >&2; exit 1; }
 
 MARKER="${XDG_STATE_HOME:-$HOME/.local/state}/bootstrap-machine/brew-handover.done"
 if [ -f "$MARKER" ] && [ "$FORCE" -eq 0 ]; then

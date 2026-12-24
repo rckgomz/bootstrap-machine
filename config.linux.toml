@@ -1,0 +1,19 @@
+# Linux, meaning Claude Cloud sessions (Ubuntu): the CLI tools Claude uses, and nothing else.
+# No apps, themes, shell setup, tracked dotfiles or secrets. Toolchains come from the cloud image or
+# from each project's mise.toml.
+#
+# apt, because it installs in seconds and the cloud network allows it. gh isn't here: the image has
+# its own, set up for the session's GitHub access.
+[bootstrap.packages]
+"apt:fd-find" = "latest"    # fd (linked below)
+"apt:fzf" = "latest"
+"apt:jq" = "latest"
+"apt:ripgrep" = "latest"    # rg
+"apt:shellcheck" = "latest"
+"apt:shfmt" = "latest"
+"apt:yq" = "latest"         # not the Homebrew yq: this one wraps jq and uses its syntax
+
+# Debian and Ubuntu name fd's program fdfind.
+[dotfiles."~/.local/bin/fd"]
+source = "/usr/bin/fdfind"
+mode = "symlink"

@@ -1,17 +1,20 @@
 ---
 name: add-package
-description: Add (or remove) a CLI, GUI app, font, or dev toolchain to the Mac setup in config.toml, choosing brew:/brew-cask: vs mise [tools] by the repo rule. Use when asked to install, add, or drop a tool or app.
+description: Add (or remove) a CLI, GUI app, font, or dev toolchain to the Mac setup (config.macos.toml) or the cloud one (config.linux.toml), choosing brew:/brew-cask:, apt: or mise [tools] by the repo rule. Use when asked to install, add, or drop a tool or app.
 ---
 
 # Add a package or tool
 
 ## 1. Decide where it goes
 
+Mac entries go in `config.macos.toml`, cloud ones in `config.linux.toml`. Cloud gets CLI tools only.
+
 | It is... | Goes in | Key format |
 | --- | --- | --- |
 | A GUI app or font | `[bootstrap.packages]`, apps block | `"brew-cask:<cask>" = "latest"` |
 | A general CLI (bat, gh, jq, ...) | `[bootstrap.packages]`, matching comment group | `"brew:<formula>" = "latest"` |
 | A dev toolchain used in most projects (Go, Python, uv, Bun, Rust, Node, Flutter) | `[tools]` | `<tool> = "<version or latest>"` |
+| A CLI Claude needs in cloud sessions | `config.linux.toml`, `[bootstrap.packages]` | `"apt:<package>" = "latest"` |
 | A tool only some projects use (terraform, sqlc, goreleaser, cloud CLIs) | **That project's `mise.toml`**, not here. Say so and stop. | |
 
 If unsure between brew and `[tools]`: does a project ever need to pin its version? Yes means `[tools]`
@@ -26,19 +29,19 @@ If unsure between brew and `[tools]`: does a project ever need to pin its versio
 - For `[tools]`, the mise registry name (e.g. `uv`, `bun`). Check https://mise.jdx.dev/registry.html
   when unsure.
 
-## 3. Edit config.toml
+## 3. Edit the platform file
 
 - Insert in the right comment group, keep alphabetical order inside the group where it already is.
 - Add a short trailing comment only when the reason is not obvious (e.g. keg-only, replaces X).
 - Keg-only formulae (like `libpq`) need their `bin` on PATH in `~/.config/zsh/.zshenv`, which is a
   tracked dotfile, not in this repo. Point that out.
-- Alternative on the Mac: `mise bootstrap packages use -g brew-cask:<name>` writes the entry and
-  installs it. Still move the line into its group afterwards.
+- Alternative on the Mac: `mise bootstrap packages use -g brew-cask:<name>` writes the entry to
+  `config.toml` and installs it. Move the line into its group in `config.macos.toml` afterwards.
 
 ## 4. Validate and preview
 
 ```sh
-python3 -c 'import tomllib; tomllib.load(open("config.toml","rb")); print("ok")'
+python3 -c 'import tomllib; tomllib.load(open("config.macos.toml","rb")); print("ok")'
 ```
 
 On the Mac: `mise bootstrap --only packages --dry-run` (or `--only tools`), then `/bootstrap-apply`.

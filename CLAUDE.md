@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-Erryk's **global mise config**, cloned into `~/.config/mise` on every Mac
-(`mise bootstrap --adopt`). No build, no app: the product is `config.toml` plus a few scripts.
-`README.md` has the workflows; `config.toml` comments explain each setting.
+Erryk's **global mise config**, cloned into `~/.config/mise` on every Mac and in Claude Cloud
+(`mise bootstrap --adopt`). No build, no app: the product is the `config*.toml` files plus a few scripts.
+`README.md` has the workflows; the config comments explain each setting.
 
 | Repo | Role |
 | --- | --- |
@@ -13,20 +13,23 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 
 ## Key files
 
-- `config.toml`: everything, in run order. `config.local.toml`: per Mac, gitignored.
+- `config.toml`: shared by every machine. `config.macos.toml`: the Macs, nearly everything, in run order.
+  `config.linux.toml`: Claude Cloud, CLI tools only. `miserc.toml` (`auto_env`) picks the platform file.
+- `config.local.toml`: per Mac, gitignored.
   `config.theme-macos.toml`: the macOS theme module (selected in `miserc.local.toml`).
 - `scripts/`: bootstrap hooks (`dotfiles-pull`, `rex-themes`, `wallpaper`, `terminal-font`, with `_theme.sh`) and one-time `brew-handover`.
 - `claude/`: sources for the merge entries (`settings.json`, `claude.json`, `desktop.json`), the mod, themes and
   `global.md` (Claude's instructions for every project, Macs and cloud: public, under 60 lines).
 - `tasks/scaffold/`: `scaffold:<lang>` tasks, helpers in `_lib.sh`. `tasks/theme`: the theme switch.
-- `bat/`, `delta/`, `rex/`, `zed/`, `starship/`, `lsd/`, `ripgrep/`, `zsh/`, `git/`: theme and signer files linked or imported by `config.toml`.
+- `bat/`, `delta/`, `rex/`, `zed/`, `starship/`, `lsd/`, `ripgrep/`, `zsh/`, `git/`: theme and signer files linked or imported by `config.macos.toml`.
 
 ## Targets
 
-- Mac Studio (primary) and MacBook Air: identical, both use `config.toml`. Per-Mac values
+- Mac Studio (primary) and MacBook Air: identical, both use `config.macos.toml`. Per-Mac values
   (power, `[history] machine`) go in the uncommitted `config.local.toml`.
-- Claude Cloud envs: don't adopt this config; `cloud/setup.sh` runs `mise install` per project.
-  If a platform split is ever needed, use `config.macos.toml` / `config.linux.toml`, not conditionals.
+- Claude Cloud envs (Ubuntu): `cloud/setup.sh` adopts this config and runs `mise bootstrap`, then
+  `mise install` per project. CLI tools (`apt:`) and Claude's instructions only: no apps, themes, shell
+  setup, tracked dotfiles or secrets. Split by platform file, not with conditionals.
 
 ## Rules for changes
 
@@ -43,7 +46,7 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
   `hooks.SessionStart` is replaced whole: keep every hook in `claude/settings.json`, or the next `mb` drops it.
 - **Theme**: Rosé Pine (main) in dark mode, Dawn in light, for every tool; or the macOS theme
   (`config.theme-macos.toml`, switched by `mise run theme`). Theme a new tool in both, and keep
-  every entry in `config.theme-macos.toml` an override of a `config.toml` key or dotfile id. Don't edit the generated
+  every entry in `config.theme-macos.toml` an override of a `config.macos.toml` key or dotfile id. Don't edit the generated
   `claude/mods/rose-pine/hooks/make-colors.js`. Keep `tasks/scaffold/_lib.sh` non-executable.
 - **mise moves fast.** Check https://mise.jdx.dev/bootstrap.html and its subpages (source:
   `jdx/mise` `docs/`) before using a key or flag from memory.
@@ -52,10 +55,11 @@ Rule: mise config lives here, dotfile *contents* live in the dotfiles origin.
 
 ## Validating without a Mac
 
-`mise bootstrap` only really runs on the Macs. In a cloud container, at least check:
+The Mac part of `mise bootstrap` only runs on the Macs; the Linux part runs in a cloud container
+(try it with a throwaway `HOME`). There, at least check:
 
 ```sh
-python3 -c 'import tomllib; tomllib.load(open("config.toml","rb")); print("ok")'
+python3 -c 'import tomllib,glob; [tomllib.load(open(f,"rb")) for f in glob.glob("*.toml")]; print("ok")'
 for f in scripts/*.sh cloud/setup.sh; do bash -n "$f"; done
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: bootstrap-apply
-description: Run the safe mise bootstrap loop on a Mac: pull, dry-run, review the diff, apply with --yes, then verify drift. Use before and after any config.toml change, or when asked to bootstrap, sync, or upgrade a machine.
+description: Run the safe mise bootstrap loop on a Mac: pull, dry-run, review the diff, apply with --yes, then verify drift. Use before and after any config change, or when asked to bootstrap, sync, or upgrade a machine.
 ---
 
 # Preview, apply, verify

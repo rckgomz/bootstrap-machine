@@ -1,13 +1,13 @@
 # macOS theme: Apple's system colors (Human Interface Guidelines, Color, June 2025 values),
-# applied to every tool config.toml themes with Rosé Pine, the same way: Rex holds the palette, and
+# applied to every tool config.macos.toml themes with Rosé Pine, the same way: Rex holds the palette, and
 # the terminal tools pick colors by ANSI number so they follow it in dark and light mode.
-# A mise config environment ("module"): it loads on top of config.toml only on a Mac that selects
+# A mise config environment ("module"): it loads on top of config.macos.toml only on a Mac that selects
 # it, and each key here replaces the same key there. Switch with `mise run theme macos` /
 # `mise run theme rose-pine`, which writes the selection to ~/.config/mise/miserc.local.toml (per
 # Mac, gitignored) and applies it.
 #
-# Keep every entry here an override of one in config.toml (same key, same dotfile id): switching
-# back then needs no `mise bootstrap unapply`, config.toml's values just apply again.
+# Keep every entry here an override of one in config.macos.toml (same key, same dotfile id): switching
+# back then needs no `mise bootstrap unapply`, config.macos.toml's values just apply again.
 #
 # The palette (rex/themes/macOS System Dark, macOS System Light): the default dark system colors
 # on #1e1e1e, the increased-contrast light ones on white (the default light yellow, orange, green

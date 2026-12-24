@@ -1,4 +1,4 @@
-# Theme keys of ~/.config/lsd/colors.yaml (merge entry "theme" in config.toml): the Rosé Pine
+# Theme keys of ~/.config/lsd/colors.yaml (merge entry "theme" in config.macos.toml): the Rosé Pine
 # roles, as the tracked file already has them.
 user: dark_magenta
 group: dark_blue

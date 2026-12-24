@@ -1,6 +1,6 @@
 ---
 name: track-dotfile
-description: Start (or stop) tracking a dotfile so its history syncs to the private rckgomz/dotfiles origin, declared as a [dotfiles] mode="track" entry in config.toml. Use when asked to track, sync, or back up a config file across Macs.
+description: Start (or stop) tracking a dotfile so its history syncs to the private rckgomz/dotfiles origin, declared as a [dotfiles] mode="track" entry in config.macos.toml. Use when asked to track, sync, or back up a config file across Macs.
 ---
 
 # Track a dotfile
@@ -17,7 +17,7 @@ Every Mac tracks the same set, and the history watcher service saves and syncs e
   or machine state. For a directory, add an `exclude` list (see the `~/.config/zsh` entry).
 - Machine-only tweaks belong in an excluded file (like `~/.config/zsh/local.zsh`), not in tracking.
 
-## 2. Declare it in config.toml
+## 2. Declare it in config.macos.toml
 
 Add an entry in the Dotfiles section, next to the others:
 
@@ -33,7 +33,7 @@ repo is the source of truth. Check https://mise.jdx.dev/dotfiles.html if a key l
 ## 3. Validate, ship, apply
 
 ```sh
-python3 -c 'import tomllib; tomllib.load(open("config.toml","rb")); print("ok")'
+python3 -c 'import tomllib; tomllib.load(open("config.macos.toml","rb")); print("ok")'
 ```
 
 Open a PR on this repo. After merge, on the Mac that has the file:
