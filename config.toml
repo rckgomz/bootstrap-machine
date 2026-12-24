@@ -353,12 +353,9 @@ d64 = "base64 --decode"
 # follows `cd` between projects. The same file also carries the settings shared by every Mac
 # (model, effort, thinking, TUI, notifications, enabled plugins, extra marketplaces).
 # merge = true owns only the keys in claude/settings.json; everything else Claude Code writes
-# to ~/.claude/settings.json stays its own (statusLine, modelSettings, permissions.allow, ...).
-# permissions.deny keeps .env* and mise.local.toml away from Claude in every project. The .env.*
-# rule has no // prefix because only relative rules can have exceptions (!.env.example), and those
-# must come after it. A script Claude runs can still open these files.
-# Note: arrays are replaced, so this owns the whole hooks.SessionStart and permissions.deny lists:
-# keep every SessionStart hook (Rex's included) and deny rule there, or the next apply drops it.
+# to ~/.claude/settings.json stays its own (statusLine, permissions, modelSettings, ...).
+# Note: arrays are replaced, so this owns the whole hooks.SessionStart list: keep every
+# SessionStart hook there (Rex's included), or the next apply drops it.
 [dotfiles."~/.claude/settings.json/mise"]
 source = "claude/settings.json"
 merge = true
